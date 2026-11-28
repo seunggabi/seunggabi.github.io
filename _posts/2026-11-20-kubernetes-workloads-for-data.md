@@ -6,7 +6,7 @@ tags: [kubernetes, helm, statefulset, cronjob, jvm, concept]
 description: "Pod 하나로 띄운 릴레이는 노드가 죽으면 돌아오지 않는다. Pod가 사라졌을 때 누가 다시 만드는지를 기준으로 Deployment, StatefulSet, Job, CronJob을 고르는 방법을 정리한다."
 ---
 
-Pod 하나로 띄운 릴레이는 프로세스가 죽으면 다시 뜨지만, 노드가 죽으면 돌아오지 않는다. [Logstash Kafka 릴레이 글](/posts/logstash-kafka-relay/)의 릴레이가 Deployment 없이 Pod 하나로 돌았고, 그 글은 이 점을 매니페스트를 몇 줄로 끝낸 대가로 적었다. 워크로드 객체마다 무엇이 죽었을 때 무엇을 다시 만들어 주는지가 다르고, 데이터 컴포넌트에 맞는 객체도 그 차이로 고른다.
+Pod 하나로 띄운 릴레이는 프로세스가 죽으면 다시 뜨지만, 노드가 죽으면 돌아오지 않는다. 워크로드 객체마다 무엇이 죽었을 때 무엇을 다시 만들어 주는지가 다르고, 데이터 컴포넌트에 맞는 객체도 그 차이로 고른다.
 
 버전은 Kubernetes 1.37, JDK 21 문서 기준이다.
 
@@ -112,4 +112,4 @@ containers:
 
 ## English summary
 
-Choosing a Kubernetes workload for a data component comes down to what gets recreated when a Pod disappears: the kubelet restarts a dead container in place, but only a controller replaces a lost Pod. A Deployment gives a new Pod with a new name, while a StatefulSet brings back the same name and the same PVC and waits rather than run two Pods with one identity. Jobs and CronJobs can start the same work twice, so the work must be idempotent. The Logstash relay I ran as a single Pod kept its read position in Kafka, so a Deployment would have added node failure recovery at the cost of a longer manifest. In the ad platform build I set up, one shared Dockerfile gave the JVM heap 75% of container memory, which fits every service with one file but leaves only 25% for memory outside the heap.
+Choosing a Kubernetes workload for a data component comes down to what gets recreated when a Pod disappears: the kubelet restarts a dead container in place, but only a controller replaces a lost Pod. A Deployment gives a new Pod with a new name, while a StatefulSet brings back the same name and the same PVC and waits rather than run two Pods with one identity. Jobs and CronJobs can start the same work twice, so the work must be idempotent. In the ad platform build I set up, one shared Dockerfile gave the JVM heap 75% of container memory, which fits every service with one file but leaves only 25% for memory outside the heap.

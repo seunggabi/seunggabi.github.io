@@ -29,7 +29,7 @@ description: "메시지 큐는 ack를 받으면 메시지를 지우고 분산 �
 
 ## 로그는 소비자마다 숫자 하나만 기억한다
 
-Kafka 컨슈머는 브로커에서 fetch로 가져가는 pull 방식이다. 컨슈머 그룹은 파티션마다 "여기까지 처리했다"는 오프셋 하나를 `__consumer_offsets`에 커밋한다. 레코드 자체에는 누가 읽었는지가 적히지 않는다. 그래서 세 가지가 따라온다. 첫째, fan-out에 추가 저장 비용이 없다. 컨슈머 그룹을 하나 더 붙이면 오프셋 몇 개가 늘 뿐이고 레코드는 복사되지 않는다. [Logstash 릴레이 글](/posts/logstash-kafka-relay/)의 Logstash도 [로그 수집 API](/posts/log-collection-api/)가 보낸 토픽으로 보이는 두 토픽을 자기 그룹으로 구독했고, 그래서 같은 토픽을 읽는 다른 컨슈머 그룹과 상관없이 모든 메시지를 따로 받는다.
+Kafka 컨슈머는 브로커에서 fetch로 가져가는 pull 방식이다. 컨슈머 그룹은 파티션마다 "여기까지 처리했다"는 오프셋 하나를 `__consumer_offsets`에 커밋한다. 레코드 자체에는 누가 읽었는지가 적히지 않는다. 그래서 세 가지가 따라온다. 첫째, fan-out에 추가 저장 비용이 없다. 컨슈머 그룹을 하나 더 붙이면 오프셋 몇 개가 늘 뿐이고 레코드는 복사되지 않는다.
 
 둘째, replay가 오프셋을 옮기는 일로 끝난다. 그룹이 멈춘 상태에서 시각으로 되돌리면 된다.
 
@@ -115,7 +115,7 @@ bin/kafka-share-groups.sh --bootstrap-server localhost:9092 --describe --group w
 | 건마다 오래 걸리고 실패한 건만 다시 돌린다 | SQS, RabbitMQ quorum queue, Kafka share group, Kinesis queue | 메시지마다 잠금과 배달 횟수를 센다 |
 | 끝내 실패한 건을 따로 모은다 | SQS redrive, quorum queue + DLX, Pulsar DLQ, share group DLQ(4.4) | 내장 DLQ가 있다 |
 
-Spark Streaming 적재는 수집 API가 보낸 토픽을 읽었고, Logstash 릴레이는 그 토픽으로 보이는 토픽을 자기 그룹으로 따로 읽었다. 복구 모드는 다른 그룹으로 처음부터 다시 읽는다. 둘 다 로그 쪽 성질이다. 스트리밍은 오프셋을 자동 커밋에 맡겼고, 재시작이나 복구로 겹친 줄은 매일 도는 배치가 `dropDuplicates()`로 지웠다.
+Spark Streaming 적재는 수집 API가 보낸 토픽을 읽었다. 복구 모드는 다른 그룹으로 처음부터 다시 읽는다. 둘 다 로그 쪽 성질이다. 스트리밍은 오프셋을 자동 커밋에 맡겼고, 재시작이나 복구로 겹친 줄은 매일 도는 배치가 `dropDuplicates()`로 지웠다.
 
 어느 쪽을 골라도 기본 배달 보장은 at-least-once다. SQS FIFO의 중복 제거는 보내는 쪽 5분 창에 한정되고, 소비 쪽 중복은 처리 로직이 견뎌야 한다. 커밋 순서와 중복의 관계는 [Kafka 전달 보장 글](/posts/kafka-delivery-guarantees/)에 있다. Kafka share group, Kinesis queue, RabbitMQ stream처럼 양쪽이 상대 동작을 들여오고 있지만 share group은 순서를 포기한 대가로 병렬성을 얻고, RabbitMQ stream은 retention을 직접 정해야 한다는 제약은 남는다.
 
@@ -138,4 +138,4 @@ Spark Streaming 적재는 수집 API가 보낸 토픽을 읽었고, Logstash 릴
 
 ## English summary
 
-A message queue keeps state per message and deletes it once a consumer acknowledges it, while a distributed log keeps every record and stores only a position per consumer. That is why Kafka gives cheap fan-out and replay but ties ordering and parallelism to partitions, while RabbitMQ quorum queues and SQS give per-message acks, redelivery limits and dead-letter queues. In the music service pipeline I worked on, a Spark Streaming loader read the collection API's topics, a Logstash relay read what appear to be the same topics with its own consumer group, and the loader's recovery mode could reread a topic from the start under a separate consumer group, which are log properties. The systems now borrow from each other: Kafka share groups became production-ready in 4.2 and gained a DLQ in 4.4, Kinesis added queues, and RabbitMQ has streams. The trade-off remains that queue-style consumption buys parallelism per record by giving up ordering.
+A message queue keeps state per message and deletes it once a consumer acknowledges it, while a distributed log keeps every record and stores only a position per consumer. That is why Kafka gives cheap fan-out and replay but ties ordering and parallelism to partitions, while RabbitMQ quorum queues and SQS give per-message acks, redelivery limits and dead-letter queues. In the music service pipeline I worked on, a Spark Streaming loader read the collection API's topics, and the loader's recovery mode could reread a topic from the start under a separate consumer group, which are log properties. The systems now borrow from each other: Kafka share groups became production-ready in 4.2 and gained a DLQ in 4.4, Kinesis added queues, and RabbitMQ has streams. The trade-off remains that queue-style consumption buys parallelism per record by giving up ordering.
