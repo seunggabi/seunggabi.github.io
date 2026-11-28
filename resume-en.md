@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261129)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261129b)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -43,10 +43,20 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 
 ## Open Source
 
+84 pull requests to 48 repositories since 2018, 34 merged.
+
 - **Apache Superset** (4 merged): `epoch_us` dataset time format, MCP API key scope limits, CI fixes; proposed SIP-230 (download reason logging)
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix
-- **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix · **Apache Iceberg**: Kafka Connect improvement in review
+- **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
+- In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns`
+
+## Side Projects & Writing
+
+- [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go, Bubble Tea, tmux), shipped on Homebrew, 40 GitHub stars
+- [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI desktop app (Electron, React, TypeScript) with a backup before every write
+- [Branch Tab Title](https://plugins.jetbrains.com/plugin/35988-branch-tab-title): IntelliJ plugin showing the git branch and terminal status in window tabs, on JetBrains Marketplace
+- [Tech blog](https://seunggabi.github.io/), 100+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
 
 ## Skills
 
