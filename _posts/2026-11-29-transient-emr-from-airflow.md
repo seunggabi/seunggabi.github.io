@@ -41,13 +41,14 @@ EMR에서는 Kotlin으로 쓴 Spark 잡과 마트 SQL이 돈다. 대표적인 �
 
 ## Airflow는 클러스터를 어떻게 띄우나
 
-클러스터 설정은 DAG마다 적지 않는다. 기본값을 담은 공용 EMR 생성 오퍼레이터 하나를 모든 DAG가 같이 쓴다. 릴리스 라벨, 로그를 남길 S3 경로, 태그, 잡이 끝나면 클러스터를 내리는 설정이 여기 들어 있고, DAG는 잡 이름과 인자, 필요하면 인스턴스 크기만 넘긴다. EMR 릴리스나 태그 규칙을 바꿀 때는 이 오퍼레이터 파일 하나만 고친다.
+클러스터 설정은 DAG마다 적지 않는다. 기본값을 담은 공용 EMR 생성 오퍼레이터 하나를 모든 DAG가 같이 쓴다. 릴리스 라벨, 로그를 남길 S3 경로, 태그, 잡이 끝나면 클러스터를 내리는 설정, 일이 없으면 스스로 꺼지는 유휴 종료 설정이 여기 들어 있고, DAG는 잡 이름과 인자, 필요하면 인스턴스 크기만 넘긴다. EMR 릴리스나 태그 규칙을 바꿀 때는 이 오퍼레이터 파일 하나만 고친다.
 
 ```mermaid
 flowchart LR
     AF["Airflow DAG"] -->|"공용 오퍼레이터로 생성"| C["EMR 클러스터"]
     C -->|"Kotlin Spark 잡"| OUT["Hive 마트 · Iceberg"]
     C -->|"잡 종료"| T["클러스터 종료"]
+    C -.->|"20분 유휴"| T
     L["알람 Lambda (주기 실행)"] -.->|"오래 남은 클러스터 확인"| C
 ```
 
@@ -55,8 +56,10 @@ flowchart LR
 
 이 구조에서 비용이 새는 곳이 바로 여기다. 잡이 실패한 뒤 정리 단계가 돌지 않거나, Airflow 작업이 중간에 죽으면 클러스터가 그대로 남는다. 일하지 않는 클러스터도 떠 있는 시간만큼 요금이 나간다.
 
-그래서 EMR 알람용 Lambda가 주기적으로 돌며 오래 떠 있는 클러스터를 찾고, 있으면 Slack으로 알린다. 이 Lambda와 알람은 Terraform으로 관리하고, 다른 알람과 함께 [알람 글](/posts/data-platform-alarms/)에 정리했다.
+그래서 두 겹으로 막는다. 첫째는 EMR의 유휴 자동 종료(auto-termination)다. 클러스터에 아무 일도 없는 상태가 정해진 시간 이어지면 EMR이 클러스터를 스스로 내린다. 이 시간을 20분으로 뒀다. 잡이 끝난 뒤 정리 단계가 돌지 않아도, 20분 뒤에는 클러스터가 꺼진다. 짧게 잡으면 다음 단계를 준비하는 사이에 꺼질 수 있고, 길게 잡으면 그만큼 요금이 나간다.
+
+유휴 종료는 클러스터가 정말 놀고 있을 때만 동작한다. 스텝이 멈춘 채 실행 중으로 남아 있으면 일하는 것으로 보여 꺼지지 않는다. 그래서 둘째로 EMR 알람용 Lambda가 주기적으로 돌며 오래 떠 있는 클러스터를 찾고, 있으면 Slack으로 알린다. 이 Lambda와 알람은 Terraform으로 관리하고, 다른 알람과 함께 [알람 글](/posts/data-platform-alarms/)에 정리했다.
 
 ## English summary
 
-There is no long-running EMR cluster on this platform. Airflow starts a cluster for each Spark job and shuts it down when the job ends. I chose this because batch work runs only a few hours a day. Each job also gets its own cluster, so one job cannot slow down another. The downside is a few minutes of start-up time, so short queries go to Athena instead. A Lambda regularly checks for clusters that did not shut down, because an idle cluster is where this design leaks money.
+There is no long-running EMR cluster on this platform. Airflow starts a cluster for each Spark job and shuts it down when the job ends. I chose this because batch work runs only a few hours a day. Each job also gets its own cluster, so one job cannot slow down another. The downside is a few minutes of start-up time, so short queries go to Athena instead. Each cluster also shuts itself down after 20 minutes of idle time, and a Lambda regularly checks for clusters that did not shut down, because an idle cluster is where this design leaks money.
