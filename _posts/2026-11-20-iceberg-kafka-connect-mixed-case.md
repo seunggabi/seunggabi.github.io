@@ -11,7 +11,7 @@ image:
 pin: true
 ---
 
-Iceberg Kafka Connect 싱크 태스크가 `NullPointerException` 한 줄을 남기고 죽었다. 어느 테이블인지, 어느 컬럼인지는 로그 어디에도 없었다. 태스크는 손으로 재시작해야 했고, 그 태스크가 맡은 다른 테이블도 같이 멈췄다.
+Iceberg Kafka Connect 싱크 태스크(Kafka 토픽을 읽어 Iceberg 테이블에 쓰는 작업 단위)가 `NullPointerException` 한 줄을 남기고 죽었다. 어느 테이블인지, 어느 컬럼인지는 로그 어디에도 없었다. 태스크는 손으로 재시작해야 했고, 그 태스크가 맡은 다른 테이블도 같이 멈췄다.
 
 파고들어 보니 대문자가 섞인 이름이 원인이었다. 이슈는 [#348](https://github.com/databricks/iceberg-kafka-connect/issues/348), 고친 코드는 [#349](https://github.com/databricks/iceberg-kafka-connect/pull/349)에 있다.
 
@@ -20,7 +20,9 @@ _[databricks/iceberg-kafka-connect#349](https://github.com/databricks/iceberg-ka
 
 ## NPE는 식별자 컬럼 조회에서 났다
 
-upsert나 delete를 하려면 커넥터가 어떤 컬럼이 키인지 알아야 한다. 설정에 적힌 식별자 컬럼(id columns) 이름으로 Iceberg 스키마에서 필드를 찾는데, 코드가 이랬다.
+upsert(키가 있으면 덮어쓰고 없으면 넣기)나 delete를 하려면 커넥터가 어떤 컬럼이 키인지 알아야 한다. 같은 키의 기존 행을 찾아야 덮어쓰거나 지울 수 있어서다. 예를 들어 `id=7`인 레코드가 다시 들어오면, 기존 `id=7` 행을 지우고 새 값을 쓴다.
+
+이 키 컬럼을 식별자 컬럼(id columns)이라고 하고, 설정의 `id-columns`에 이름을 적는다. 커넥터는 그 이름으로 Iceberg 스키마에서 필드를 찾는데, 코드가 이랬다.
 
 ```java
 identifierFieldIds =
@@ -29,13 +31,15 @@ identifierFieldIds =
         .collect(toSet());
 ```
 
+설정에 적은 컬럼 이름마다 스키마에서 필드를 찾고, 그 필드의 ID를 모으는 코드다. 찾지 못한 경우를 따로 처리하지 않는다.
+
 `Schema.findField(String)`는 대소문자를 구분한다. 설정에는 `supplyPlan`이라고 썼는데 스키마에는 `supplyplan`으로 들어가 있으면 `null`이 돌아온다. 거기에 바로 `.fieldId()`를 부르니 NPE가 난다.
 
-CDC 파이프라인에서는 원천 DB의 이름 규칙이 정리되지 않은 채 넘어오는 경우가 흔하다. 이름을 한쪽으로 통일해 두지 않았다면 언제든 만날 수 있다.
+CDC(원천 DB의 변경을 이벤트로 뽑아 옮기는 방식) 파이프라인에서는 원천 DB의 이름 규칙이 정리되지 않은 채 넘어오는 경우가 흔하다. 이름을 한쪽으로 통일해 두지 않았다면 언제든 만날 수 있다.
 
 ## 테이블 이름은 소문자로 바뀌고 있었다
 
-조사하다가 다른 문제도 하나 찾았다. 동적 라우팅은 레코드의 특정 필드 값으로 적재할 테이블을 고르는 기능이다. 커넥터가 이 값을 무조건 소문자로 바꾸고 있었다.
+조사하다가 다른 문제도 하나 찾았다. 동적 라우팅은 레코드의 특정 필드 값으로 적재할 테이블을 고르는 기능이다. 그 필드 값이 `db.orders`면 `db.orders` 테이블에 쓰는 식이다. 커넥터가 이 값을 무조건 소문자로 바꾸고 있었다.
 
 ```java
 String tableName = routeValue.toLowerCase();
@@ -81,9 +85,15 @@ if (field == null) {
 iceberg.tables.table-name-case-insensitive=false
 ```
 
+이 값을 `false`로 두면 레코드에 든 테이블 이름의 대소문자를 그대로 살려 테이블을 찾는다.
+
 중간 커밋에서는 소문자 변환을 아예 뺀 적도 있다. 그런데 그러면 레코드에는 대문자가 들어오고 테이블은 소문자로 만들어 쓰던 사람들이 바로 깨진다. 그래서 하위 호환을 위해 기존 동작을 기본값으로 두고 옵션을 추가했다. 처음엔 `dynamic-table-name-case-sensitive`(기본 false)라는 이름이었다가 `table-name-case-insensitive`(기본 true)로 바꿨다.
 
-컬럼 이름에는 원래 `iceberg.tables.schema-case-insensitive` 옵션이 있다. 그런데 이 옵션은 레코드 필드를 테이블 컬럼에 맞출 때(`RecordConverter`)만 쓰이고, 식별자 컬럼 조회는 이 옵션을 타지 않았다. 테이블 이름에는 그런 옵션 자체가 없었다.
+정리하면 커넥터가 이름의 대소문자를 다루는 곳은 세 군데이고, 사정이 저마다 달랐다.
+
+- 레코드 필드를 테이블 컬럼에 맞출 때(`RecordConverter`): 원래 `iceberg.tables.schema-case-insensitive` 옵션이 있다.
+- 식별자 컬럼을 찾을 때: 같은 컬럼 이름인데도 이 옵션을 타지 않고, 늘 대소문자를 구분했다.
+- 동적 라우팅으로 테이블 이름을 고를 때: 그런 옵션 자체가 없고, 늘 소문자로 바꿨다.
 
 그 밖에 레코드를 쓰다 실패하면 토픽, 파티션, 오프셋, 테이블 이름을 로그에 남기게 했다. 테스트는 `WorkerTest`에 대소문자를 유지하는 경우와 소문자로 바꾸는 경우를 나눠 추가했다.
 
@@ -111,7 +121,7 @@ NPE는 사라졌지만 대소문자 문제 자체는 남아 있었다. 에러 �
 | 문서 | `schema-case-insensitive` 설명에 식별자 컬럼에도 적용된다고 적었다 |
 | 테스트 | `TestRecordUtils`에 대소문자가 다를 때 실패하는 경우와, 옵션을 켜면 `ID`가 `id`로 찾아지는 경우를 추가했다 |
 
-옵션을 켜면 레코드의 `ID` 필드는 이미 `id` 컬럼에 써지는데, `id-columns=ID`만 실패하던 어긋남을 맞춘 것이다. 2026년 11월 20일에 올렸고, 지금은 리뷰를 기다리고 있다. 동적 라우팅의 소문자 변환은 이 PR에 넣지 않았다.
+원래는 옵션을 켜면 레코드의 `ID` 필드는 이미 `id` 컬럼에 써졌다. 그런데 키를 `id-columns=ID`로 적으면 그 컬럼을 찾지 못해 실패했다. 같은 옵션 아래에서 데이터와 키가 다르게 동작하던 이 어긋남을 맞춘 것이다. 2026년 11월 20일에 올렸고, 지금은 리뷰를 기다리고 있다. 동적 라우팅의 소문자 변환은 이 PR에 넣지 않았다.
 
 설정에는 `supplyPlan`, 테이블에는 `supplyplan`인 같은 상황이 시점마다 이렇게 끝난다.
 
