@@ -11,7 +11,7 @@ image:
 
 등산 모임 단톡방에 안 읽은 메시지가 330개 쌓여 있었다. Claude Code에 "안 읽은 메시지 읽고 정리해서 나와의 채팅으로 보내줘"라고 시켰다. 요약은 금방 왔고, 나와의 채팅에도 잘 들어갔다. 그런데 요약에 들어간 건 마지막 60개뿐이었다.
 
-이 한 줄 요청이 돌아가려면 에이전트가 카카오톡을 읽고, 쓰고, 방을 열 수 있어야 한다. 그 도구가 [agent-kakao](https://github.com/seunggabi/agent-kakao)다. 터미널에서 치는 CLI이자, 에이전트가 도구로 부르는 MCP(Model Context Protocol) 서버이고, MIT 라이선스로 공개했다.
+이 한 줄 요청이 돌아가려면 에이전트가 카카오톡을 읽고, 쓰고, 방을 열 수 있어야 한다. 그 도구가 [agent-kakao](https://github.com/seunggabi/agent-kakao)다. 터미널에서 치는 CLI이자, 에이전트가 도구로 부르는 MCP(Model Context Protocol) 서버이고, MIT 라이선스로 공개했고, GeekNews에도 [Show GN 글](https://news.hada.io/topic?id=38055)로 소개했다.
 
 ![GitHub의 agent-kakao 저장소](/assets/img/posts/agent-kakao/repo.webp)
 
@@ -65,7 +65,7 @@ Windows에서는 채팅창마다 Win32 창 클래스가 정해져 있다. 채팅
 
 ## 330개 중 60개만 읽은 이유
 
-놓친 메시지를 돌려주는 `missed`는 응답 하나가 너무 커지지 않게 방마다 최근 100개만 보내고, 잘린 개수는 `omitted` 필드에만 적는다. 에이전트는 그 숫자를 보지 않고 요약을 시작했다.
+에이전트는 최근 60개만 골라 읽고 요약을 시작했다. 전부 읽으라는 신호가 도구 쪽에 약했다. 놓친 메시지를 돌려주는 `missed`도 응답 하나가 너무 커지지 않게 방마다 최근 100개만 보내고, 잘린 개수는 `omitted` 필드에만 적었다.
 
 v0.8.0에서 세 가지를 바꿨다.
 
@@ -77,7 +77,9 @@ v0.8.0에서 세 가지를 바꿨다.
 
 ## macOS는 왜 다르게 만들었나
 
-Mac 카카오톡은 접근성 API에 메시지 목록과 입력창이 드러난다. Windows 앱은 이 둘을 드러내지 않아 클립보드를 썼다. 그래서 macOS 백엔드는 읽기, 글 보내기, 목록 메뉴에서 클립보드도, 키 입력도, 창 활성화도 쓰지 않는다. 카카오톡이 뒤에 있거나 다른 데스크톱에 있어도 동작한다. 파일 보내기와 사진 저장처럼 클릭이 꼭 필요한 명령만 창을 앞으로 가져온다. 명령, 출력 형식, 안전장치는 Windows와 같고, 실행할 때 OS를 보고 백엔드를 고른다. 명령 33개 중 30개가 macOS에서 되고, 방 나가기 셋은 Windows에서만 된다.
+Mac 카카오톡은 접근성 API에 메시지 목록과 입력창이 드러난다. Windows 앱은 이 둘을 드러내지 않아 클립보드를 썼다. 그래서 macOS 백엔드는 세 명령을 빼면 클립보드도, 키 입력도, 창 활성화도 쓰지 않는다. 카카오톡이 뒤에 있거나 다른 데스크톱에 있어도 동작한다. 예외인 `send-file`, `full`, `photo`만 카카오톡을 잠깐 앞으로 가져온다. `send-file`은 클립보드에 파일을 올려 붙여넣고, `full`과 `photo`는 실제 마우스로 한 번 누른다.
+
+명령, 출력 형식, 안전장치는 Windows와 같고, 실행할 때 OS를 보고 백엔드를 고른다. 채널방 목록(`channels`)과 방 나가기(`leave`, `leave-channels`)만 아직 Windows에서만 된다.
 
 ## 코드는 어떻게 나눴나
 
@@ -110,6 +112,7 @@ Mac 작업을 합친 뒤 Windows에서 실제 카톡으로 `selftest`(보내기,
 - [missed --all PR](https://github.com/seunggabi/agent-kakao/pull/13), [모듈 분리 PR](https://github.com/seunggabi/agent-kakao/pull/17), [macOS 지원 이슈](https://github.com/seunggabi/agent-kakao/issues/5)
 - [카카오 디벨로퍼스: 카카오톡 메시지 API](https://developers.kakao.com/docs/latest/ko/kakaotalk-message/common)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
+- [GeekNews Show GN: agent-kakao](https://news.hada.io/topic?id=38055)
 
 ## English summary
 
