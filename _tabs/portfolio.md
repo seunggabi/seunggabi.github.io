@@ -55,6 +55,7 @@ title: Portfolio
 | 프로젝트 | 내용 | 기술 |
 |---|---|---|
 | [claude-dashboard](https://github.com/seunggabi/claude-dashboard) | Claude Code 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. Homebrew로 배포, v0.15.0 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
+| [agent-kakao](https://github.com/seunggabi/agent-kakao) | AI 에이전트가 카카오톡 데스크톱 앱(Windows, macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버. 허용 목록, 전송 제한, 확인 못 하면 누르지 않고 멈추는 픽셀 메뉴 인식, Windows·macOS CI. v0.8.1 | Python, Win32, macOS Accessibility, MCP ([글](/posts/agent-kakao/)) |
 | [cron-manager](https://github.com/seunggabi/cron-manager) | crontab을 GUI로 다루는 Electron 앱. 쓰기 전 백업, 실행 잠금 | TypeScript, Electron ([글](/posts/cron-manager/)) |
 
 ## 다루는 기술
