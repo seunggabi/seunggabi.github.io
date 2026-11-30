@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261130)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261201)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -44,9 +44,9 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 
 ## Open Source
 
-92 pull requests to 48 repositories since 2018, 37 merged.
+94 pull requests to 49 repositories since 2018, 38 merged.
 
-- **Apache Superset** (7 merged): `epoch_us` dataset time format, MCP API key scope limits, CI fixes; proposed SIP-230 (download reason logging)
+- **Apache Superset** (8 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, CI fixes; proposed SIP-230 (download reason logging)
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix

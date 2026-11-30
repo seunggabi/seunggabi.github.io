@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261130) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261130)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261201) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261201)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 48개 저장소에 PR 92개를 보냈고 37개가 머지됐습니다. 그중 데이터 도구 쪽 기여만 추렸습니다.
+2018년부터 49개 저장소에 PR 94개를 보냈고 38개가 머지됐습니다. 그중 데이터 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -33,6 +33,7 @@ title: Portfolio
 | Apache Superset | master CI를 깨뜨린 import 누락과 번역 템플릿 수정 | 2026-09 머지 | [글](/posts/superset-download-reason-sip/) |
 | Apache Superset | 두 PR이 엇갈려 master 린트를 깨뜨린 `redux-mock-store` import 이름 수정 | 2026-11 머지 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | ag-grid 표 pager 포커스 복구와 antd 6.7 테스트 수정(#46669), 번역 템플릿의 python-format 오탐 수정(#46647), 범위 필터 연쇄 초기화 테스트 정리(#46633) | 2026-11 머지 | [#46669](https://github.com/apache/superset/pull/46669) |
+| Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 푸터까지 남은 공간을 보고 위로 열도록 수정(#46572) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
@@ -45,7 +46,7 @@ title: Portfolio
 | Apache Superset | 다운로드 사유 기록 기능 제안(SIP-230), dev@ 논의와 투표 진행 | 투표 중 | [글](/posts/superset-download-reason-sip/) |
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화(#77603), 다중 스케줄러에서 DAG 행 잠금(#77604). 같은 정렬 문제를 #64109에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
-| Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 위로 열고 멀티 셀렉트에 Done 추가(#46572) | 승인, 머지 대기 | [글](/posts/superset-select-modal-footer/) |
+| Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. #46572에서 분리(#46717) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정. 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 리뷰 대기 | [#46239](https://github.com/apache/superset/pull/46239) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, #77622) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게(#77649), 이름을 줄이는 길이를 사용자가 고르게(#77650) | 리뷰 대기 | [#77649](https://github.com/apache/airflow/pull/77649) |
