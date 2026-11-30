@@ -59,7 +59,7 @@ title: Portfolio
 |---|---|---|
 | [claude-dashboard](https://github.com/seunggabi/claude-dashboard) | Claude Code 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. Homebrew로 배포, v0.15.0 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
 | [agent-kakao](https://github.com/seunggabi/agent-kakao) | AI 에이전트가 카카오톡 데스크톱 앱(Windows, macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버. 허용 목록, 전송 제한, 확인 못 하면 누르지 않고 멈추는 픽셀 메뉴 인식, Windows·macOS CI. v0.8.1 | Python, Win32, macOS Accessibility, MCP ([글](/posts/agent-kakao/)) |
-| [mac-ops](https://github.com/seunggabi/mac-ops) | launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI. 지운 것은 자체 휴지통에 72시간 두어 항목별, 실행별로 되돌리고, 위험한 정리는 보고만 한다. Homebrew 배포, v2.0.0 | zsh, launchd, MCP ([글](/posts/mac-ops-and-mac-optimize/)) |
+| [mac-ops](https://github.com/seunggabi/mac-ops) | launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI. 지운 것은 자체 휴지통에 72시간 두어 항목별, 실행별로 되돌리고, 위험한 정리는 보고만 한다. Homebrew 배포, v2.0.1 | zsh, launchd, MCP ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [mac-optimize](https://github.com/seunggabi/mac-optimize) | Mac을 진단하고 다섯 에이전트가 병렬로 점검한 뒤, 사람이 고른 것만 정리하고 전후 리포트를 내는 Claude Code 스킬. 파괴적인 명령은 가드 훅이 막는다 | Claude Code, Python ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [cron-manager](https://github.com/seunggabi/cron-manager) | crontab을 GUI로 다루는 Electron 앱. 쓰기 전 백업, 실행 잠금 | TypeScript, Electron ([글](/posts/cron-manager/)) |
 
