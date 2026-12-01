@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 49개 저장소에 PR 94개를 보냈고 38개가 머지됐습니다. 그중 데이터 도구 쪽 기여만 추렸습니다.
+2018년부터 49개 저장소에 PR 94개를 보냈고 38개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -37,6 +37,7 @@ title: Portfolio
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
+| oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시(#258)와 버전·업데이트 알림(#527) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정(#803) | 2026-02 머지 | [글](/posts/oh-my-claudecode-prs/) |
 | Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안 | 저장소 이관으로 닫음 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
 
 진행 중인 제안도 있습니다.
