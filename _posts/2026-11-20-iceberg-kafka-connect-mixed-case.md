@@ -129,7 +129,7 @@ NPE는 사라졌지만 대소문자 문제 자체는 남아 있었다. 에러 �
 |---|---|
 | databricks 커넥터 | NPE로 태스크가 죽는다. 어느 테이블, 어느 컬럼인지 로그에 없다 |
 | Apache Iceberg main | `ID column not found: supplyPlan`으로 실패한다. 이유는 보이지만 여전히 죽는다 |
-| #19042 머지 후 | `schema-case-insensitive=true`면 `supplyplan`을 찾아 정상으로 돈다. 옵션을 끄면 테이블 이름과 컬럼 목록이 담긴 에러로 실패한다 |
+| [#19042](https://github.com/apache/iceberg/pull/19042) 머지 후 | `schema-case-insensitive=true`면 `supplyplan`을 찾아 정상으로 돈다. 옵션을 끄면 테이블 이름과 컬럼 목록이 담긴 에러로 실패한다 |
 
 기본값은 대소문자 구분 그대로라서, 옵션을 켜지 않은 사용자에게 바뀌는 건 에러 메시지뿐이다.
 

@@ -28,13 +28,13 @@ Claude Code 화면 맨 아래에는 상태 줄(statusline)이 있다. Claude Cod
 
 | PR | 내용 |
 |---|---|
-| #258 | HUD에 저장소 이름과 브랜치 표시 |
-| #527 | HUD에 OMC 버전과 업데이트 알림 표시 |
-| #801, #803 | 설치 마지막의 GitHub 별 질문을, 이미 별을 누른 사람에게는 건너뛰기 |
+| [#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258) | HUD에 저장소 이름과 브랜치 표시 |
+| [#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527) | HUD에 OMC 버전과 업데이트 알림 표시 |
+| [#801](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/801), [#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803) | 설치 마지막의 GitHub 별 질문을, 이미 별을 누른 사람에게는 건너뛰기 |
 
 ## 저장소와 브랜치를 HUD에 어떻게 띄웠나
 
-저장소를 여러 개 오가며 Claude Code를 띄우면, 지금 창이 어느 저장소의 어느 브랜치인지 헷갈린다. 이 불편을 이슈 #257에 적고 #258에서 HUD 요소 두 개를 더했다.
+저장소를 여러 개 오가며 Claude Code를 띄우면, 지금 창이 어느 저장소의 어느 브랜치인지 헷갈린다. 이 불편을 이슈 [#257](https://github.com/Yeachan-Heo/oh-my-claudecode/issues/257)에 적고 [#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258)에서 HUD 요소 두 개를 더했다.
 
 | 요소 | 값을 얻는 명령 |
 |---|---|
@@ -43,7 +43,7 @@ Claude Code 화면 맨 아래에는 상태 줄(statusline)이 있다. Claude Cod
 
 원격 주소는 `https://github.com/user/repo.git`과 `git@github.com:user/repo.git` 두 모양이 있어서 둘 다 처리했다. git 저장소가 아니거나 명령이 실패하면 그 요소는 그리지 않는다. 경로, 저장소, 브랜치는 `[OMC]`로 시작하는 줄 위에 한 줄로 따로 모았다.
 
-PR을 올리자 메인테이너가 이 요소들을 켜고 끌 수 있게 해 달라고 했다. 켜고 끄는 값을 어디에 둘지가 다음 문제였다. 원래 HUD 설정은 `~/.claude/.omc/hud-config.json`이라는 별도 파일에만 있었는데, 이슈 #257에 적었듯 따로 찾아 열기가 번거로웠다. Claude Code 설정 파일 `~/.claude/settings.json`의 `omcHud` 키를 먼저 읽고, 없으면 예전 파일, 그것도 없으면 기본값을 쓰게 했다. 예전 파일을 쓰던 사람은 아무것도 바꾸지 않아도 된다.
+PR을 올리자 메인테이너가 이 요소들을 켜고 끌 수 있게 해 달라고 했다. 켜고 끄는 값을 어디에 둘지가 다음 문제였다. 원래 HUD 설정은 `~/.claude/.omc/hud-config.json`이라는 별도 파일에만 있었는데, 이슈 [#257](https://github.com/Yeachan-Heo/oh-my-claudecode/issues/257)에 적었듯 따로 찾아 열기가 번거로웠다. Claude Code 설정 파일 `~/.claude/settings.json`의 `omcHud` 키를 먼저 읽고, 없으면 예전 파일, 그것도 없으면 기본값을 쓰게 했다. 예전 파일을 쓰던 사람은 아무것도 바꾸지 않아도 된다.
 
 ```json
 {
@@ -57,7 +57,7 @@ PR을 올리자 메인테이너가 이 요소들을 켜고 끌 수 있게 해 �
 
 ## 버전과 업데이트 알림은 어디서 오나
 
-#527은 HUD 맨 앞의 `[OMC]`에 설치된 버전을 붙이고, 새 버전이 있으면 업데이트 명령까지 보여 준다.
+[#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)은 HUD 맨 앞의 `[OMC]`에 설치된 버전을 붙이고, 새 버전이 있으면 업데이트 명령까지 보여 준다.
 
 ```text
 [OMC#4.1.10]
@@ -72,9 +72,9 @@ PR을 올리자 메인테이너가 이 요소들을 켜고 끌 수 있게 해 �
 
 `/omc-setup`은 마지막에 GitHub 별을 눌러 줄지 묻는다. 이미 별을 누른 사람도 매번 이 질문을 받았다.
 
-처음 낸 #801은 설치 때 실행되는 TypeScript 훅에서 `gh api`로 별 상태를 확인했다. 그런데 이 훅에는 사용자에게 묻는 단계가 없어서, 별을 누르지 않은 사람에게는 묻지 않고 바로 별을 눌렀다. 별은 사용자 계정에 공개로 남는다. 머지되고 38분 뒤 되돌리기 PR #802를 열었다. 그 뒤 질문을 살린 #803에 되돌리기를 함께 넣고 #802는 닫았다.
+처음 낸 [#801](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/801)은 설치 때 실행되는 TypeScript 훅에서 `gh api`로 별 상태를 확인했다. 그런데 이 훅에는 사용자에게 묻는 단계가 없어서, 별을 누르지 않은 사람에게는 묻지 않고 바로 별을 눌렀다. 별은 사용자 계정에 공개로 남는다. 머지되고 38분 뒤 되돌리기 PR [#802](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/802)를 열었다. 그 뒤 질문을 살린 [#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)에 되돌리기를 함께 넣고 [#802](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/802)는 닫았다.
 
-묻는 일은 이미 설치 스킬이 Claude Code의 질문 도구로 하고 있었다. 질문은 그대로 스킬에 두고, 그 앞에 확인 하나만 넣으면 됐다. #803은 스킬 문서의 그 단계에 이 명령을 더했다.
+묻는 일은 이미 설치 스킬이 Claude Code의 질문 도구로 하고 있었다. 질문은 그대로 스킬에 두고, 그 앞에 확인 하나만 넣으면 됐다. [#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)은 스킬 문서의 그 단계에 이 명령을 더했다.
 
 ```bash
 gh api user/starred/Yeachan-Heo/oh-my-claudecode &>/dev/null
@@ -84,7 +84,7 @@ gh api user/starred/Yeachan-Heo/oh-my-claudecode &>/dev/null
 
 ![머지된 oh-my-claudecode PR #803](/assets/img/posts/oh-my-claudecode-prs/pr803.webp)
 
-#803은 문서에 24줄을 더하고, #801이 더한 1,067줄(훅, 테스트, package-lock)을 되돌렸다. 지금 OMC 설치 스킬의 마지막 단계에도 이 확인이 그대로 있다.
+[#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)은 문서에 24줄을 더하고, [#801](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/801)이 더한 1,067줄(훅, 테스트, package-lock)을 되돌렸다. 지금 OMC 설치 스킬의 마지막 단계에도 이 확인이 그대로 있다.
 
 ## 참고 자료
 

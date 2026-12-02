@@ -32,27 +32,27 @@ title: Portfolio
 | Apache Superset | MCP API 키 화면이 발급 가능한 범위만 보여 주도록 수정, 500을 400으로 | 2026-11 머지 | [글](/posts/superset-api-key-scopes/) |
 | Apache Superset | master CI를 깨뜨린 import 누락과 번역 템플릿 수정 | 2026-09 머지 | [글](/posts/superset-download-reason-sip/) |
 | Apache Superset | 두 PR이 엇갈려 master 린트를 깨뜨린 `redux-mock-store` import 이름 수정 | 2026-11 머지 | [글](/posts/superset-select-modal-footer/) |
-| Apache Superset | ag-grid 표 pager 포커스 복구와 antd 6.7 테스트 수정(#46669), 번역 템플릿의 python-format 오탐 수정(#46647), 범위 필터 연쇄 초기화 테스트 정리(#46633) | 2026-11 머지 | [#46669](https://github.com/apache/superset/pull/46669) |
-| Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 푸터까지 남은 공간을 보고 위로 열도록 수정(#46572) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
-| Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가(#77649) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
+| Apache Superset | ag-grid 표 pager 포커스 복구와 antd 6.7 테스트 수정([#46669](https://github.com/apache/superset/pull/46669)), 번역 템플릿의 python-format 오탐 수정([#46647](https://github.com/apache/superset/pull/46647)), 범위 필터 연쇄 초기화 테스트 정리([#46633](https://github.com/apache/superset/pull/46633)) | 2026-11 머지 | [#46669](https://github.com/apache/superset/pull/46669) |
+| Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 푸터까지 남은 공간을 보고 위로 열도록 수정([#46572](https://github.com/apache/superset/pull/46572)) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
+| Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
-| oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시(#258)와 버전·업데이트 알림(#527) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정(#803) | 2026-02 머지 | [글](/posts/oh-my-claudecode-prs/) |
+| oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)) | 2026-02 머지 | [글](/posts/oh-my-claudecode-prs/) |
 | Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안 | 저장소 이관으로 닫음 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
 
 진행 중인 제안도 있습니다.
 
 | 프로젝트 | 내용 | 상태 | 글 |
 |---|---|---|---|
-| Apache Superset | 다운로드 사유 기록 기능 제안(SIP-230). 2026년 12월 투표 통과, 구현 PR(#44499) 리뷰 대기 | 리뷰 대기 | [글](/posts/superset-download-reason-sip/) |
+| Apache Superset | 다운로드 사유 기록 기능 제안(SIP-230). 2026년 12월 투표 통과, 구현 PR([#44499](https://github.com/apache/superset/pull/44499)) 리뷰 대기 | 리뷰 대기 | [글](/posts/superset-download-reason-sip/) |
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
-| Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화(#77603), 다중 스케줄러에서 DAG 행 잠금(#77604). 같은 정렬 문제를 #64109에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
-| Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. #46572에서 분리(#46717) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
+| Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
+| Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정. 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 리뷰 대기 | [#46239](https://github.com/apache/superset/pull/46239) |
-| Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, #77622) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
-| Apache Superset | 목록 화면 열 너비 조절(#46632), 태그 칩을 너비에 맞춰 말줄임(#46631), 태그 다중 선택 필터(#46630) | 리뷰 대기 | [#46632](https://github.com/apache/superset/pull/46632) |
-| Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록(#30140, FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
+| Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
+| Apache Superset | 목록 화면 열 너비 조절([#46632](https://github.com/apache/superset/pull/46632)), 태그 칩을 너비에 맞춰 말줄임([#46631](https://github.com/apache/superset/pull/46631)), 태그 다중 선택 필터([#46630](https://github.com/apache/superset/pull/46630)) | 리뷰 대기 | [#46632](https://github.com/apache/superset/pull/46632) |
+| Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
 | AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |
 
 ## 사이드 프로젝트

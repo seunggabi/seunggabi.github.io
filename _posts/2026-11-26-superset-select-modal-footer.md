@@ -75,18 +75,18 @@ _머지한 코드를 Storybook(컴포넌트를 따로 띄워 보는 개발 도�
 
 이 버튼은 화면을 많이 바꾼다. 모달 밖의 필터를 포함해 모든 멀티 셀렉트 팝업에 Done이 생긴다. 리뷰어도 이 점을 짚었다. 보고된 겹침은 방향 변경만으로 해결되니 Done은 나누자는 의견이었고, 그대로 따랐다. [#46572](https://github.com/apache/superset/pull/46572)에는 방향 결정만 남겼고, 이 PR은 2026년 12월 1일(한국 시간)에 머지됐다. Done은 [#46717](https://github.com/apache/superset/pull/46717)로 옮겼다.
 
-Done만 넣어서는 닫히지 않는다. Done 버튼은 팝업 안에 있다. 버튼을 누르면 팝업 안에서 mousedown(마우스 버튼을 누르는 순간의 이벤트)이 일어나고, antd는 이때 팝업을 다시 연다. 그래서 #46717은 열림 여부를 antd에 맡기지 않고 컴포넌트가 직접 쥔다. 코드로는 `open={isDropdownVisible}`이다. 호출하는 쪽이 `open`을 직접 넘기면 뒤에 오는 `{...props}`가 덮어써서 그 값이 이긴다.
+Done만 넣어서는 닫히지 않는다. Done 버튼은 팝업 안에 있다. 버튼을 누르면 팝업 안에서 mousedown(마우스 버튼을 누르는 순간의 이벤트)이 일어나고, antd는 이때 팝업을 다시 연다. 그래서 [#46717](https://github.com/apache/superset/pull/46717)은 열림 여부를 antd에 맡기지 않고 컴포넌트가 직접 쥔다. 코드로는 `open={isDropdownVisible}`이다. 호출하는 쪽이 `open`을 직접 넘기면 뒤에 오는 `{...props}`가 덮어써서 그 값이 이긴다.
 
 상태를 직접 쥐면 빈틈이 하나 생긴다. 열린 채로 셀렉트가 disabled가 되면 antd가 닫힘을 알려 주지 않는다. 그래서 disabled가 켜지는 순간 직접 닫는다. disabled는 `disabled` prop 말고 antd context(상위 컴포넌트가 내려 주는 설정)로도 켜진다. `ConfigProvider componentDisabled`나 `Form disabled`가 그렇다. 이 값은 공개 API인 `ConfigProvider.useConfig()`로 읽는다.
 
 푸터 버튼 간격도 함께 고쳤다. 원래 스타일은 첫 버튼(`:first-of-type`)과 마지막 버튼(`:last-of-type`)에 padding을 따로 줬다. 버튼이 정확히 두 개라고 가정한 것이다. 버튼이 하나이거나 셋이 되면 간격이 어긋난다. 그래서 모든 버튼에 같은 padding을 주고, 버튼 사이 간격은 `gap`에 맡겼다.
 
 ![Done을 누르면 드롭다운이 닫히고 선택은 남는다](/assets/img/posts/superset-select-modal-footer/after-done.webp){: width="640" height="664" }
-_처음 PR에서 Done을 누른 화면. Done은 지금 #46717에 있다_
+_처음 PR에서 Done을 누른 화면. Done은 지금 [#46717](https://github.com/apache/superset/pull/46717)에 있다_
 
 ## Esc와 바깥 클릭으로도 닫힌다
 
-#46717 리뷰에서는 Esc나 바깥 클릭이 이미 있는데 버튼이 필요한지 묻는 의견이 나왔다. Storybook에 모달과 멀티 셀렉트를 만들고, Done이 없는 master에서 Edge로 확인했다.
+[#46717](https://github.com/apache/superset/pull/46717) 리뷰에서는 Esc나 바깥 클릭이 이미 있는데 버튼이 필요한지 묻는 의견이 나왔다. Storybook에 모달과 멀티 셀렉트를 만들고, Done이 없는 master에서 Edge로 확인했다.
 
 | 동작 | 드롭다운 | 모달 |
 |---|---|---|
@@ -95,7 +95,7 @@ _처음 PR에서 Done을 누른 화면. Done은 지금 #46717에 있다_
 | 모달 안 빈 곳 클릭 | 닫힘 | 유지 |
 | 모달 바깥 클릭 | - | 닫힘 |
 
-#46717 브랜치에서도 결과는 같았다. 닫는 방법은 이미 있다. 다만 Esc를 한 번 더 누르거나 모달 바깥을 누르면 저장하지 않은 채 모달이 닫힌다. Done은 이 동작을 바꾸지 않고, 화면에 보이는 닫기 버튼을 하나 더할 뿐이다. #46717은 이 글을 고치는 시점에 아직 열려 있다.
+[#46717](https://github.com/apache/superset/pull/46717) 브랜치에서도 결과는 같았다. 닫는 방법은 이미 있다. 다만 Esc를 한 번 더 누르거나 모달 바깥을 누르면 저장하지 않은 채 모달이 닫힌다. Done은 이 동작을 바꾸지 않고, 화면에 보이는 닫기 버튼을 하나 더할 뿐이다. [#46717](https://github.com/apache/superset/pull/46717)은 이 글을 고치는 시점에 아직 열려 있다.
 
 Done은 마우스용이다. Tab을 누르면 포커스가 Done에 닿기 전에 팝업이 닫히는데, 기존 Select all, Clear도 같다.
 
@@ -103,16 +103,16 @@ Done은 마우스용이다. Tab을 누르면 포커스가 Done에 닿기 전에 
 
 프런트엔드 테스트는 jsdom(Node에서 브라우저 DOM을 흉내 내는 라이브러리)에서 돈다. jsdom은 레이아웃을 계산하지 않아서 `getBoundingClientRect()`가 모두 0을 돌려준다. 게다가 antd가 팝업 위치를 다시 맞춘다. 그래서 컴포넌트를 그려 놓고 팝업이 어디 떴는지 보는 테스트는 의미가 없다.
 
-대신 방향 판단은 헬퍼 함수 단위로 테스트했다. #46572 리뷰에서는 컴포넌트에서 `placement`를 지워도 테스트가 모두 통과한다는 점이 나왔다. 그래서 팝업을 열 때 `getPopupPlacement`가 불리는지 spy(함수 호출을 기록하는 테스트 도구)로 확인하는 테스트를 더했다. 이 테스트는 호출 여부만 본다. 계산한 값이 antd에 전달되는지는 보지 못한다.
+대신 방향 판단은 헬퍼 함수 단위로 테스트했다. [#46572](https://github.com/apache/superset/pull/46572) 리뷰에서는 컴포넌트에서 `placement`를 지워도 테스트가 모두 통과한다는 점이 나왔다. 그래서 팝업을 열 때 `getPopupPlacement`가 불리는지 spy(함수 호출을 기록하는 테스트 도구)로 확인하는 테스트를 더했다. 이 테스트는 호출 여부만 본다. 계산한 값이 antd에 전달되는지는 보지 못한다.
 
-#46717의 `popupFooter.test.tsx`는 Select와 AsyncSelect 각각에서 이런 것을 본다.
+[#46717](https://github.com/apache/superset/pull/46717)의 `popupFooter.test.tsx`는 Select와 AsyncSelect 각각에서 이런 것을 본다.
 
 - Done이 팝업을 닫고 선택을 유지하는지
 - 단일 선택에는 Done이 없는지
 - 닫은 뒤 클릭이나 입력으로 다시 열리는지
 - prop이나 antd context로 disabled가 되면 닫히고, 다시 켜도 닫혀 있는지
 
-#46572의 실제 배치는 사용자 편집 모달과 비슷한 구성을 Storybook에 만들어 1280×900 브라우저에서 확인했다.
+[#46572](https://github.com/apache/superset/pull/46572)의 실제 배치는 사용자 편집 모달과 비슷한 구성을 Storybook에 만들어 1280×900 브라우저에서 확인했다.
 
 ## CI를 막은 건 master였다
 
@@ -136,4 +136,4 @@ Found 2292 warnings and 1 error.
 
 ## English summary
 
-In Superset's user edit modal, the Roles multi-select dropdown covered the Cancel and Save buttons. Inside a modal, the popup renders in the modal container, which also holds the footer. The popup stays inside the viewport, so antd never flips it. My PR #46572 measures the space between the select and the footer when the popup opens. If the popup does not fit below and there is more room above, it opens upward. I measure the direction only once per open, so the list does not jump while someone picks options. The PR is merged. At first it also added a Done button to multi-select popups. A reviewer suggested a split, so Done moved to #46717, which is still open. A lint error on master blocked CI, so I fixed it in #46582, which is now merged.
+In Superset's user edit modal, the Roles multi-select dropdown covered the Cancel and Save buttons. Inside a modal, the popup renders in the modal container, which also holds the footer. The popup stays inside the viewport, so antd never flips it. My PR [#46572](https://github.com/apache/superset/pull/46572) measures the space between the select and the footer when the popup opens. If the popup does not fit below and there is more room above, it opens upward. I measure the direction only once per open, so the list does not jump while someone picks options. The PR is merged. At first it also added a Done button to multi-select popups. A reviewer suggested a split, so Done moved to [#46717](https://github.com/apache/superset/pull/46717), which is still open. A lint error on master blocked CI, so I fixed it in [#46582](https://github.com/apache/superset/pull/46582), which is now merged.

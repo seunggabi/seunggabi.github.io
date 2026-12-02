@@ -74,7 +74,7 @@ try {
 [PR #26](https://github.com/seunggabi/cron-manager/pull/26)은 위 코드의 `hasChanged` 비교를 넣었다. 앞뒤 공백을 뗀 현재 내용과 새 내용이 같으면 백업을 건너뛴다. 변경은 9줄 추가, 3줄 삭제였고 v0.7.13으로 나갔다.
 
 ![Cron Manager 백업 관리 화면](/assets/img/posts/cron-manager/m3_backup.png)
-_README의 v0.7.5 화면. #26보다 앞선 버전이라 몇 초 간격으로 찍힌 백업이 보인다._
+_README의 v0.7.5 화면. [#26](https://github.com/seunggabi/cron-manager/pull/26)보다 앞선 버전이라 몇 초 간격으로 찍힌 백업이 보인다._
 
 ## 백업을 얼마나 남길지
 
@@ -87,7 +87,7 @@ _README의 v0.7.5 화면. #26보다 앞선 버전이라 몇 초 간격으로 찍
 | `maxBackups` | 10 | 최신 N개는 날짜와 상관없이 남긴다 |
 | `maxBackupDays` | 7 | N개를 넘는 것 중 이 날짜보다 오래된 것만 지운다 |
 
-오래 손대지 않은 crontab이어도 최근 백업 N개는 항상 남는다. #28은 일수 최솟값을 1에서 0으로 낮췄다. 0으로 두면 사실상 "최근 N개만 남기기"가 된다. 위 화면은 최소 3개, 1일로 설정한 상태라 네 번째 줄부터 삭제 예정 시각이 붙어 있다.
+오래 손대지 않은 crontab이어도 최근 백업 N개는 항상 남는다. [#28](https://github.com/seunggabi/cron-manager/pull/28)은 일수 최솟값을 1에서 0으로 낮췄다. 0으로 두면 사실상 "최근 N개만 남기기"가 된다. 위 화면은 최소 3개, 1일로 설정한 상태라 네 번째 줄부터 삭제 예정 시각이 붙어 있다.
 
 ## 복원과 비교
 
@@ -108,7 +108,7 @@ _README의 비교 화면. 작업 하나를 끈 차이가 `#` 한 글자로 보�
 | [#94](https://github.com/seunggabi/cron-manager/pull/94) | 실행 중에 앱이 강제로 꺼지면 잠금 파일이 남는다. 앱 시작 시 잠금 파일을 전부 지운다 |
 | [#98](https://github.com/seunggabi/cron-manager/pull/98) | 그 정리가 비동기였고 생성자에서 기다리지 않아, 시작 직후 누르면 남은 잠금에 걸렸다. `readdirSync`, `unlinkSync`로 바꿔 생성자 안에서 끝낸다 |
 
-#94의 근거는 PR 본문에 있다. 앱이 막 켜졌다면 이전 세션의 즉시 실행은 돌고 있을 수 없으니, 잠금을 전부 지워도 안전하다는 것이다. 잠금 TTL 5분은 즉시 실행의 `exec` 타임아웃 300000ms와 같은 길이다.
+[#94](https://github.com/seunggabi/cron-manager/pull/94)의 근거는 PR 본문에 있다. 앱이 막 켜졌다면 이전 세션의 즉시 실행은 돌고 있을 수 없으니, 잠금을 전부 지워도 안전하다는 것이다. 잠금 TTL 5분은 즉시 실행의 `exec` 타임아웃 300000ms와 같은 길이다.
 
 ## English summary
 

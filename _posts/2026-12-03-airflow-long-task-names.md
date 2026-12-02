@@ -80,15 +80,15 @@ _세 방식을 같은 이름으로 그린 예시 화면_
 ![사용자 설정의 Long task names 항목](/assets/img/posts/airflow-long-task-names/settings.webp){: width="601" height="217" }
 _#77650의 설정 화면. 머지되지 않아 Airflow에는 없다_
 
-#77650은 #77649 위에 쌓은 PR이었다. #77649는 2026년 12월 2일(UTC)에 승인되어 머지됐다. 머지한 메인테이너는 #77650에 일단 첫 PR로 가자며, 모든 것을 완벽하게 설정으로 만들 수는 없다고 적었다. #77650은 닫았다.
+[#77650](https://github.com/apache/airflow/pull/77650)은 [#77649](https://github.com/apache/airflow/pull/77649) 위에 쌓은 PR이었다. [#77649](https://github.com/apache/airflow/pull/77649)는 2026년 12월 2일(UTC)에 승인되어 머지됐다. 머지한 메인테이너는 [#77650](https://github.com/apache/airflow/pull/77650)에 일단 첫 PR로 가자며, 모든 것을 완벽하게 설정으로 만들 수는 없다고 적었다. [#77650](https://github.com/apache/airflow/pull/77650)은 닫았다.
 
-| | #77649 | #77650 |
+| | [#77649](https://github.com/apache/airflow/pull/77649) | [#77650](https://github.com/apache/airflow/pull/77650) |
 |---|---|---|
 | 바꾸는 것 | 기본 표시 방식 | 사용자가 고르는 설정 |
-| 파일과 줄 수 | 2개, +111 -13 | 11개, +379 -56 (#77649 커밋 포함) |
+| 파일과 줄 수 | 2개, +111 -13 | 11개, +379 -56 ([#77649](https://github.com/apache/airflow/pull/77649) 커밋 포함) |
 | 결과 | 머지, Airflow 3.4.2 마일스톤 | 닫음 |
 
-설정이 하나 늘면 설정 화면, 번역 키, 저장 값, 접두어 계산 코드와 그 테스트가 함께 따라온다. 줄마다 같은 글자로 보이던 문제는 설정 없이 #77649의 두 파일로 풀렸다.
+설정이 하나 늘면 설정 화면, 번역 키, 저장 값, 접두어 계산 코드와 그 테스트가 함께 따라온다. 줄마다 같은 글자로 보이던 문제는 설정 없이 [#77649](https://github.com/apache/airflow/pull/77649)의 두 파일로 풀렸다.
 
 ## 스스로 묻고 답하기
 
