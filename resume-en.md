@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261201)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261203)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -44,11 +44,11 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 
 ## Open Source
 
-94 pull requests to 49 repositories since 2018, 38 merged.
+94 pull requests to 49 repositories since 2018, 39 merged.
 
-- **Apache Superset** (8 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, CI fixes; proposed SIP-230 (download reason logging)
+- **Apache Superset** (8 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, CI fixes; SIP-230 (download reason logging) passed
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
-- **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix
+- **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
 - In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns`
 

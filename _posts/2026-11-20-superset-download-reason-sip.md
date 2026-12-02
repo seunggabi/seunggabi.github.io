@@ -3,7 +3,7 @@ title: "Superset에 다운로드 사유를 남기자는 SIP-230 제안"
 date: 2026-11-20 03:10:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, sip, privacy, audit-log]
-description: "개인정보가 든 테이블을 Superset에서 CSV로 내려받아도 다운로드 사유가 어디에도 남지 않는 문제를 짚고, 이를 해결하려는 제안을 정리한다."
+description: "개인정보가 든 테이블을 Superset에서 CSV로 내려받아도 다운로드 사유가 어디에도 남지 않는 문제를 짚고, 이를 해결하려는 제안과 투표 통과까지를 정리한다."
 image:
   path: /assets/img/posts/superset-download-reason-sip/sip.webp
   alt: apache/superset SIP-230 이슈 화면
@@ -18,7 +18,7 @@ image:
 
 개인정보의 안전성 확보조치 기준 제8조(개정안 시행 전 현행 기준)는 접속기록을 점검하다 개인정보 다운로드가 발견되면 그 사유를 확인하라고 한다. Superset의 Action Log에는 누가, 어떤 차트나 쿼리 결과를, 언제 내려받았는지는 남는다. 왜 받았는지만 없다.
 
-그래서 다운로드할 때 사유를 입력하게 하고, 그 사유를 기존 Action Log에 같이 남기는 기능을 만들었다. PR([#44499](https://github.com/apache/superset/pull/44499))은 2026년 9월에 올렸는데, 아직 머지되지 않았다. 지금은 Superset의 기능 제안 절차인 SIP 투표를 기다리고 있다.
+그래서 다운로드할 때 사유를 입력하게 하고, 그 사유를 기존 Action Log에 같이 남기는 기능을 만들었다. PR([#44499](https://github.com/apache/superset/pull/44499))은 2026년 9월에 올렸다. Superset의 기능 제안 절차인 SIP 투표는 2026년 12월에 통과했고, PR은 아직 머지되지 않은 채 코드 리뷰를 기다리고 있다.
 
 ![apache/superset SIP-230 이슈 화면](/assets/img/posts/superset-download-reason-sip/sip.webp)
 _[SIP-230](https://github.com/apache/superset/issues/44512)_
@@ -63,14 +63,20 @@ SIP(Superset Improvement Proposal)는 Superset에 새 기능이나 큰 변경을
 
 스레드에서는 이건 언젠가 없앨 기능이 아니라 배포 정책이니 설정값이 맞다는 의견이 나왔다. 동의하고 `FEATURE_FLAGS`에서 빼서 일반 설정 키로 옮겼다. 설정을 읽는 곳도 백엔드 함수 하나(`is_download_reason_required()`)로 모았다.
 
-2026년 11월 현재 [VOTE] 스레드가 열려 있다. 마감은 11월 20일로 한 번 연장됐다. binding +1(PMC 멤버처럼 투표 결과에 효력이 있는 사람의 찬성표)이 하나 있고 반대는 없다.
+## 투표는 두 번 연장한 끝에 통과했다
 
-## 그 사이에 master CI를 고쳤다
+[VOTE] 스레드는 2026년 11월 7일에 열었다. 72시간이 지나도 binding +1(committer처럼 표가 결과에 반영되는 사람의 찬성표)은 하나였다. 반대는 없었지만 표가 모자랐다.
 
-PR의 CI가 빨갛게 나왔는데, 원인은 master에 있었다. 그날 새벽 머지된 다른 PR이 `getClientErrorObject`를 쓰면서 import를 빠뜨렸고, 번역 템플릿(`messages.pot`)도 갱신이 안 돼 있었다.
+마감을 11월 20일로 미뤘고, 다시 12월 1일로 미뤘다. SIP 절차를 정한 SIP-0은 committer의 +1 세 표를 요구한다. 두 번째 연장 메일에는 지금 몇 표이고 몇 표가 더 필요한지를 그대로 적었다.
+
+12월 1일(UTC)에 마감한 결과는 binding +1 네 표, non-binding +1 한 표였고 0과 -1은 없었다([결과 메일](https://lists.apache.org/thread/o4rlo37ypsq87j6ynnmhp6nyfwknlq6y)). 이 글을 고치는 시점에 PR에는 `hold:sip!` 라벨이 아직 남아 있고, 코드 리뷰도 받아야 한다.
+
+## PR을 올린 직후에는 master CI를 고쳤다
+
+PR의 CI가 빨갛게 나왔는데, 원인은 master에 있었다. 9월 22일(UTC) 새벽에 머지된 다른 PR이 `getClientErrorObject`를 쓰면서 import를 빠뜨렸고, 번역 템플릿(`messages.pot`)도 갱신이 안 돼 있었다.
 
 두 개를 고치는 작은 PR([#44513](https://github.com/apache/superset/pull/44513))을 따로 올렸고, 같은 날 머지됐다. 그 뒤 원래 PR 브랜치에 master를 머지해 반영했다.
 
 ## English summary
 
-I proposed an optional download reason for CSV and XLSX exports in Apache Superset. When the `REQUIRE_DOWNLOAD_REASON` setting is on, users must give a reason before downloading, and the reason is stored in the existing Action Log with no new table. Scheduled reports send an automatic reason so they keep working. Maintainers asked for a SIP first, so I wrote SIP-230, ran the discussion on the dev@ mailing list, and changed the feature flag to a config setting as agreed. The vote is still open, and while waiting I also fixed a broken master build in a separate PR.
+I proposed an optional download reason for CSV and XLSX exports in Apache Superset. When the `REQUIRE_DOWNLOAD_REASON` setting is on, users must give a reason before downloading, and the reason is stored in the existing Action Log with no new table. Scheduled reports send an automatic reason so they keep working. Maintainers asked for a SIP first, so I wrote SIP-230, ran the discussion on the dev@ mailing list, and changed the feature flag to a config setting as agreed. After two deadline extensions, the SIP passed in December 2026 with four binding +1 votes, one non-binding +1 and no vetoes. The implementation PR still needs code review. Along the way I also fixed a broken master build in a separate PR.

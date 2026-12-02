@@ -176,6 +176,10 @@ main에서 딴 브랜치에 이 순서를 넣었을 때 재현 테스트와 기�
 
 그 잠금을 기다리면 스케줄러 루프 전체가 그 트랜잭션이 끝날 때까지 막힐 수 있다. 건너뛰면 그 DAG만 다음 루프로 밀린다. run은 queued로 남아 있어 잃는 것이 없고, 나머지 DAG는 계속 돈다.
 
+## 2.11.2에서도 봤다는 댓글
+
+PR을 올리고 일주일 뒤 다른 사용자가 [#77604](https://github.com/apache/airflow/pull/77604)에 댓글을 남겼다. 스케줄러가 많은 환경에서 한 DAG의 run이 `max_active_runs`보다 많이, 때로는 두 배 넘게 시작되는 것을 봤다고 했다. 본 버전은 2.11.2이고, 드문 현상이라 3.x에서는 아직 못 봤다고 한다. 수정은 살펴보겠다고 했다.
+
 ## English summary
 
 I run Airflow 2.8.1 with two schedulers. After many runs were re-queued at once, about 400 DAGs got stuck. They used `max_active_runs=1` and `depends_on_past=True`. A later run held the only slot and waited for an earlier run that could not start. I found two causes. Marking a run as queued kept its old `last_scheduling_decision`, so later runs were picked first. #77603 resets it, like clearing does. Two schedulers could also each count zero running runs before either one committed. #77604 locks the `dag` rows with `SKIP LOCKED` before counting, as backfills already do. I also commented on #64109, which used the same ordering inside each DAG. Inside one DAG, runs should start in date order. The fairness key belongs only between DAGs.
