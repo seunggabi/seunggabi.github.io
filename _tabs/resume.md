@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261203b)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261203c)
 
 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. CDC, 스트리밍, 레이크하우스로 이어지는 데이터 플랫폼을 만들고 운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -45,9 +45,9 @@ seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [Gi
 
 ## 오픈소스
 
-2018년부터 49개 저장소에 PR 94개를 보냈고 39개가 머지됐습니다.
+2018년부터 49개 저장소에 PR 94개를 보냈고 40개가 머지됐습니다.
 
-- **Apache Superset** (머지 8건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정 ([글](/posts/superset-select-modal-footer/)), CI 수정. 다운로드 사유 기록 제안 SIP-230 투표 통과 ([글](/posts/superset-download-reason-sip/))
+- **Apache Superset** (머지 9건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정 ([글](/posts/superset-select-modal-footer/)), CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
 - **Apache Airflow**: `TableauOperator` 템플릿 필드 ([글](/posts/airflow-tableau-template-fields/)), Helm 차트 release 이름 길이 수정 ([글](/posts/airflow-helm-release-name/)), UI의 긴 task 이름 표시 수정 ([글](/posts/airflow-long-task-names/))
 - **PyAthena**: Athena 복합 타입 파싱 수정 ([글](/posts/pyathena-complex-types/))

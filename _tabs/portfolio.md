@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261203b) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261203)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261203c) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261203b)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,12 +23,13 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 49개 저장소에 PR 94개를 보냈고 39개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 49개 저장소에 PR 94개를 보냈고 40개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
 | Apache Spark | `SparkSession.builder.config(Map)` 추가. Spark 3.4.0에 포함, PySpark도 같은 API를 따라 추가 | 2022-08 머지 | [글](/posts/spark-session-config-map/) |
 | Apache Superset | 데이터셋 시간 포맷에 마이크로초 epoch(`epoch_us`) 지원 추가. 엔진별 SQL, 필터, 검증까지 21개 파일 | 2026-09 머지 | [글](/posts/superset-epoch-us/) |
+| Apache Superset | CSV·XLSX를 내려받을 때 사유를 받아 기존 Action Log에 남기는 설정(`REQUIRE_DOWNLOAD_REASON`). 기능 제안(SIP-230)을 쓰고 dev@ 투표를 통과시킨 뒤 구현 PR([#44499](https://github.com/apache/superset/pull/44499)) 머지 | 2026-12 머지 | [글](/posts/superset-download-reason-sip/) |
 | Apache Superset | MCP API 키 화면이 발급 가능한 범위만 보여 주도록 수정, 500을 400으로 | 2026-11 머지 | [글](/posts/superset-api-key-scopes/) |
 | Apache Superset | master CI를 깨뜨린 import 누락과 번역 템플릿 수정 | 2026-09 머지 | [글](/posts/superset-download-reason-sip/) |
 | Apache Superset | 두 PR이 엇갈려 master 린트를 깨뜨린 `redux-mock-store` import 이름 수정 | 2026-11 머지 | [글](/posts/superset-select-modal-footer/) |
@@ -45,7 +46,6 @@ title: Portfolio
 
 | 프로젝트 | 내용 | 상태 | 글 |
 |---|---|---|---|
-| Apache Superset | 다운로드 사유 기록 기능 제안(SIP-230). 2026년 12월 투표 통과, 구현 PR([#44499](https://github.com/apache/superset/pull/44499)) 리뷰 대기 | 리뷰 대기 | [글](/posts/superset-download-reason-sip/) |
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
