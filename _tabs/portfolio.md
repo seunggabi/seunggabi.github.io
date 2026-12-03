@@ -29,7 +29,7 @@ title: Portfolio
 |---|---|---|---|
 | Apache Spark | `SparkSession.builder.config(Map)` 추가. Spark 3.4.0에 포함, PySpark도 같은 API를 따라 추가 | 2022-08 머지 | [글](/posts/spark-session-config-map/) |
 | Apache Superset | 데이터셋 시간 포맷에 마이크로초 epoch(`epoch_us`) 지원 추가. 엔진별 SQL, 필터, 검증까지 21개 파일 | 2026-09 머지 | [글](/posts/superset-epoch-us/) |
-| Apache Superset | CSV·XLSX를 내려받을 때 사유를 받아 기존 Action Log에 남기는 설정(`REQUIRE_DOWNLOAD_REASON`). 기능 제안(SIP-230)을 쓰고 dev@ 투표를 통과시킨 뒤 구현 PR([#44499](https://github.com/apache/superset/pull/44499)) 머지 | 2026-12 머지 | [글](/posts/superset-download-reason-sip/) |
+| Apache Superset | CSV·XLSX를 내려받을 때 사유를 받아 기존 Action Log에 남기는 설정(`REQUIRE_DOWNLOAD_REASON`). 기능 제안(SIP-230)을 쓰고 dev@ 투표를 통과시킨 뒤 구현 PR([#44499](https://github.com/apache/superset/pull/44499)) 머지 | 2026-12 머지 | [글](/posts/superset-download-reason-sip/) · [구현](/posts/superset-opt-in-setting-off/) |
 | Apache Superset | MCP API 키 화면이 발급 가능한 범위만 보여 주도록 수정, 500을 400으로 | 2026-11 머지 | [글](/posts/superset-api-key-scopes/) |
 | Apache Superset | master CI를 깨뜨린 import 누락과 번역 템플릿 수정 | 2026-09 머지 | [글](/posts/superset-download-reason-sip/) |
 | Apache Superset | 두 PR이 엇갈려 master 린트를 깨뜨린 `redux-mock-store` import 이름 수정 | 2026-11 머지 | [글](/posts/superset-select-modal-footer/) |
