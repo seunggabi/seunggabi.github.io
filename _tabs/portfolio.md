@@ -64,6 +64,7 @@ title: Portfolio
 | [mac-ops](https://github.com/seunggabi/mac-ops) | launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI. 지운 것은 자체 휴지통에 72시간 두어 항목별, 실행별로 되돌리고, 위험한 정리는 보고만 한다. Homebrew 배포, v2.0.1 | zsh, launchd, MCP ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [mac-optimize](https://github.com/seunggabi/mac-optimize) | Mac을 진단하고 다섯 에이전트가 병렬로 점검한 뒤, 사람이 고른 것만 정리하고 전후 리포트를 내는 Claude Code 스킬. 파괴적인 명령은 가드 훅이 막는다 | Claude Code, Python ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [cron-manager](https://github.com/seunggabi/cron-manager) | crontab을 GUI로 다루는 Electron 앱. 쓰기 전 백업, 실행 잠금 | TypeScript, Electron ([글](/posts/cron-manager/)) |
+| 집 서버 (Windows, WSL2, Docker) | 봇과 웹사이트, 메일 서버를 돌리는 집 서버를 점검해 인터넷에 열린 MySQL과 오픈 릴레이가 된 postfix를 찾고, 에러 로그로 시도 규모와 침입 여부를 가늠한 뒤 WSL 연결을 끊지 않고 막음 | MySQL, Postfix, Docker, WSL2, Windows Firewall ([글](/posts/home-server-mysql-and-open-relay/)) |
 
 ## 다루는 기술
 
@@ -73,7 +74,7 @@ title: Portfolio
 | 저장·쿼리 | Spark, Hive, Iceberg, S3 Tables, Parquet, ORC, HDFS, Athena, Trino, MySQL, Redis |
 | 오케스트레이션·카탈로그 | Airflow, DataHub |
 | 시각화 | Superset, Tableau, Zeppelin |
-| 인프라 | Kubernetes, Helm, Terraform, AWS (EMR, MSK, S3, Athena, Lambda, Lake Formation), GitHub Actions, Datadog |
+| 인프라 | Kubernetes, Helm, Docker, Terraform, AWS (EMR, MSK, S3, Athena, Lambda, Lake Formation), GitHub Actions, Datadog |
 | 언어 | Python, Java, Scala, Kotlin, Go, TypeScript, SQL |
 
 ## 기술 개념 정리
