@@ -154,7 +154,7 @@
 {% if page.layout == 'home' %}
 <template id="home-all-posts">
   <ul class="list-unstyled ps-0 home-unread-list">
-    {%- for p in site.posts %}
+    {%- for p in site.posts %}{% if p.hidden %}{% continue %}{% endif %}
     <li class="py-2 border-bottom"><a href="{{ p.url | relative_url }}">{{ p.title }}</a><div class="small text-muted">{{ p.date | date: "%Y-%m-%d" }}{% if p.categories.size > 0 %} · {{ p.categories | join: " / " }}{% endif %}</div></li>
     {%- endfor %}
   </ul>
