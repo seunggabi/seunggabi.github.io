@@ -1,6 +1,6 @@
 ---
 icon: fas fa-bookmark
-order: 7
+order: 8
 title: 나중에 읽기
 ---
 

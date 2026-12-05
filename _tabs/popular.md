@@ -1,6 +1,6 @@
 ---
 icon: fas fa-fire
-order: 6
+order: 7
 title: 인기 글
 ---
 

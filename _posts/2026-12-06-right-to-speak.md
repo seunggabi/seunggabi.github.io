@@ -3,6 +3,7 @@ title: "말할 자격"
 date: 2026-12-06 05:30:00 +0900
 categories: [Career, Essay]
 tags: [essay]
+hidden: true
 description: "1인 데이터 팀을 맡으며 붙잡고 있는 네 가지 원칙과 그걸 지키는 기준, 그리고 말할 자격은 지켜온 만큼만 생긴다는 생각을 적는다."
 ---
 
