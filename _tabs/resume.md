@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207b)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207c)
 
 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. CDC, 스트리밍, 레이크하우스로 이어지는 데이터 플랫폼을 만들고 운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -36,7 +36,9 @@ seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [Gi
 
 **버킷플레이스 (오늘의집)** · Data Engineer · 2022.04 – 2022.10
 - 광고 리포트 배치를 Spark 잡과 Spring Batch로 나눠 집계, Kotlin·Spring Boot 서비스의 빌드·배포 구조
-- OLAP 데이터 동기화를 API 호출에서 Kafka 비동기 방식으로 전환해 동기화 장애 0건, 모노 레포와 Spring Config Server, 글로벌 로그 스키마 설계 참여
+- OLAP 데이터 동기화를 API 호출에서 Kafka 비동기 방식으로 전환해 동기화 장애 0건
+- 모노레포 도입을 제안해 적용: 서비스마다 저장소를 따로 클론하던 것을 하나로 합쳐 IDE 한 곳에서 작업하게 하고, GitHub 이슈·PR 템플릿으로 작업 흐름을 통일. MySQL·Redis 접속 설정을 core 모듈로 공유해, 서비스를 받을 때마다 환경별(3개)로 따로 발급받던 인스턴스(서비스당 6개)를 새로 받지 않게 함
+- Spring Config Server 구성, 글로벌 로그 스키마 설계 참여
 
 **NAVER** · 2016.12 – 2022.04
 - Data Engineering TL (2021.04 – 2022.04): 글로벌 로그 시스템과 대시보드 과제 리드, NAVER TV 개인화 API
