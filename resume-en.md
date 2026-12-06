@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261206d)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207a)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -24,6 +24,7 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 - Design and run all 25 components of the data platform on my own, from ingestion and streaming to storage, batch, serving, observability and CI ([platform map](/posts/data-platform-map/))
 - Designed and run a CDC pipeline that streams changes from 197 production MySQL tables into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle (6 partitions and replication factor 3 per topic, Parquet with zstd, 128 MB target files), using Debezium and MSK Connect, moving analytics queries off the production database
 - Built Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
+- Develop and run two Flink 2.1 (Java 21) jobs: one reads real-time logs from Kafka into Iceberg; the other matches merchant locations by calling the Google Places API asynchronously (AsyncDataStream, 1-minute checkpoints). Wrote the Docker-based dev and prod deployment scripts and guide, and fixed a prod outage caused by a missing security group
 - Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules
 - Introduced a DataHub catalog, built an internal KPI dashboard, and help operate Superset on Athena (100+ dashboards, about 50 users)
 - Built server APIs for external payment and transit card integrations; automated the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
@@ -57,7 +58,7 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go, Bubble Tea, tmux), shipped on Homebrew, 40 GitHub stars
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI desktop app (Electron, React, TypeScript) with a backup before every write
 - [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app on Windows and macOS (Python, MCP), with allowlisted rooms and send limits, 29 GitHub stars
-- [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and Claude Code agent status in window tabs, with tab sorting and idle-project sleep (Java, IntelliJ Platform), on JetBrains Marketplace
+- [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and Claude Code agent status in window tabs, with tab sorting and idle-project sleep (Java, IntelliJ Platform), in JetBrains Marketplace review
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): JetBrains IDE plugin that excludes folders from indexing with a `.indexignore` file in `.gitignore` syntax (Java, IntelliJ Platform), plus a pull request to intellij-community that improves the built-in `.analysisignore` matcher
 - [mac-ops](https://github.com/seunggabi/mac-ops): macOS cleanup CLI that keeps removed files for 72 hours so they can be restored (zsh, launchd), shipped on Homebrew, released with [mac-optimize](https://github.com/seunggabi/mac-optimize), a Claude Code skill that checks the Mac with parallel agents
 - [Tech blog](https://seunggabi.github.io/), 100+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
