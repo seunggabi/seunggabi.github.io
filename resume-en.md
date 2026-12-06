@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207d)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207e)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -36,7 +36,7 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 **Bucketplace (Ohouse)** · Data Engineer · Apr 2022 – Oct 2022
 - Split ad report aggregation into Spark jobs and Spring Batch; built the build and deploy setup for Kotlin and Spring Boot services
 - Moved OLAP data sync from API calls to asynchronous Kafka, with zero sync failures after the move
-- Proposed and adopted a monorepo: merged per-service repositories so everything is cloned once and worked on in one IDE, with GitHub issue and pull request templates for a common workflow. Shared the MySQL and Redis connection settings through a core module, so a new service no longer needed its own instances from the internal system (3 environments, 6 instances per service)
+- Proposed and adopted a monorepo: merged per-service repositories into one, with GitHub issue and pull request templates for a common workflow. Through a core module, 3 to 5 services shared the MySQL and Redis instances that each had been issued separately (6 per service: 3 environments × MySQL and Redis)
 - Set up Spring Config Server; contributed to the global log schema design
 
 **NAVER** · Dec 2016 – Apr 2022
