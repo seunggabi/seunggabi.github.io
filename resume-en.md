@@ -14,20 +14,20 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207f)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207g)
 
-Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
+Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
 ## Experience
 
 **Orange Square (WOWPASS)** · Data Engineering Team Lead (one-person team) · Oct 2023 – Present
 - Design and run all 25 components of the data platform on my own, from ingestion and streaming to storage, batch, serving, observability and CI ([platform map](/posts/data-platform-map/))
-- Designed and run a CDC pipeline that streams changes from 197 production MySQL tables into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle (6 partitions and replication factor 3 per topic, Parquet with zstd, 128 MB target files), using Debezium and MSK Connect, moving analytics queries off the production database
-- Built Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
-- Develop and run two Flink 2.1 (Java 21) jobs: one reads real-time logs from Kafka into Iceberg; the other matches merchant locations by calling the Google Places API asynchronously (AsyncDataStream, 1-minute checkpoints). Wrote the Docker-based dev and prod deployment scripts and guide, and fixed a prod outage caused by a missing security group
-- Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules
-- Introduced a DataHub catalog, built an internal KPI dashboard, and help operate Superset on Athena (100+ dashboards, about 50 users)
-- Built server APIs for external payment and transit card integrations; automated the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
+- **CDC pipeline**: Designed and run a CDC pipeline that streams changes from 197 production MySQL tables into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle (6 partitions and replication factor 3 per topic, Parquet with zstd, 128 MB target files), using Debezium and MSK Connect, moving analytics queries off the production database
+- **Streaming and app event logs**: Built Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
+- **Flink jobs**: Develop and run two Flink 2.1 (Java 21) jobs: one reads real-time logs from Kafka into Iceberg; the other matches merchant locations by calling the Google Places API asynchronously (AsyncDataStream, 1-minute checkpoints). Wrote the Docker-based dev and prod deployment scripts and guide, and fixed a prod outage caused by a missing security group
+- **Batch operations**: Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules
+- **Catalog and dashboards**: Introduced a DataHub catalog, built an internal KPI dashboard, and help operate Superset on Athena (100+ dashboards, about 50 users)
+- **Integrations and workflow automation**: Built server APIs for external payment and transit card integrations; automated the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
 
 **TMAP Mobility** · Data Engineer · Oct 2022 – Oct 2023
 - Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job setup from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
