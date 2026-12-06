@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261206b)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261206c)
 
 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. CDC, 스트리밍, 레이크하우스로 이어지는 데이터 플랫폼을 만들고 운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -58,7 +58,7 @@ seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [Gi
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): Claude Code 세션을 k9s처럼 관리하는 터미널 UI (Go, Bubble Tea, tmux), Homebrew 배포, GitHub 별 40개
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI 데스크톱 앱 (Electron, React, TypeScript), 쓰기 전 자동 백업
 - [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱(Windows·macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python, MCP), 허용 목록·전송 제한, GitHub 별 29개
-- [Agent Tabs](https://plugins.jetbrains.com/plugin/35988): JetBrains IDE 창 탭에 git 브랜치와 Claude Code 에이전트 상태 표시, 탭 정렬·idle 프로젝트 잠재우기 (Java, IntelliJ Platform), JetBrains Marketplace 공개
+- [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE 창 탭에 git 브랜치와 Claude Code 에이전트 상태 표시, 탭 정렬·idle 프로젝트 잠재우기 (Java, IntelliJ Platform), JetBrains Marketplace 공개
 - [mac-ops](https://github.com/seunggabi/mac-ops): 지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI (zsh, launchd), Homebrew 배포. 병렬 에이전트로 점검하는 Claude Code 스킬 [mac-optimize](https://github.com/seunggabi/mac-optimize)와 함께 공개
 - [기술 블로그](/) 100편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
 
