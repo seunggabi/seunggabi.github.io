@@ -1,7 +1,7 @@
 ---
 icon: fas fa-feather
 order: 3
-title: 에세이
+title: Essay
 ---
 
 일하면서 붙잡고 있는 생각과 원칙을 적는다.
