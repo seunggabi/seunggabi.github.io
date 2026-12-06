@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207i)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207j)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 1인 팀으로 데이터 플랫폼 구성요소 25개를 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -79,4 +79,4 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 학력·자격
 
-명지대학교 컴퓨터공학 학사 (학점 4.18/4.5) · 정보처리기사(2016), OCP 11g Administration(2016), 리눅스마스터 2급(2013) · 초등학교 6학년부터 중학교 3학년까지 IT 자격증 8개 취득(2004–2007: 정보처리기능사, 정보기기운용기능사, 컴퓨터그래픽스기능사, 워드프로세서 1급, 컴퓨터활용능력 2급, ITQ 3종)
+명지대학교 컴퓨터공학 학사 (학점 4.18/4.5) · 투자자산운용사(2025), 정보처리기사(2016), OCP 11g Administration(2016), 리눅스마스터 2급(2013), 전산회계 2급(2010) · 초등학교 6학년부터 중학교 3학년까지 IT 자격증 8개 취득(2004–2007: 정보처리기능사, 정보기기운용기능사, 컴퓨터그래픽스기능사, 워드프로세서 1급, 컴퓨터활용능력 2급, ITQ 3종)

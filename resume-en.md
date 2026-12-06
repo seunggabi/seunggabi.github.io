@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207i)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207j)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -78,4 +78,4 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Education & Certifications
 
-B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Engineer Information Processing (Korea, 2016), Oracle OCP 11g Administration (2016), Linux Master Level 2 (2013) · Earned 8 IT certifications between ages 12 and 15 (2004–2007), including three national Craftsman certificates (Information Processing, Information Equipment Operation, Computer Graphics)
+B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Certified Investment Manager (KOFIA, 2025), Engineer Information Processing (Korea, 2016), Oracle OCP 11g Administration (2016), Linux Master Level 2 (2013), Computerized Accounting Level 2 (2010) · Earned 8 IT certifications between ages 12 and 15 (2004–2007), including three national Craftsman certificates (Information Processing, Information Equipment Operation, Computer Graphics)
