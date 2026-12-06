@@ -1,6 +1,6 @@
 ---
 title: "원인을 끝까지 따라가면"
-date: 2026-12-13 09:00:00 +0900
+date: 2026-12-06 10:45:00 +0900
 categories: [Career, Essay]
 tags: [essay]
 hidden: true
