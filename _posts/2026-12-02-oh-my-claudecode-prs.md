@@ -9,7 +9,7 @@ image:
   alt: GitHub의 oh-my-claudecode 저장소 첫 화면
 ---
 
-Claude Code 화면 맨 아래에는 상태 줄(statusline)이 있다. Claude Code가 설정된 명령을 실행하고, 그 명령이 출력한 글을 그대로 보여 주는 자리다. 플러그인 oh-my-claudecode를 깔면 여기에 HUD라는 상태 화면이 뜬다. 아래는 내 첫 PR을 실제로 돌려 볼 때 나온 HUD다.
+Claude Code 화면 맨 아래에는 상태 줄(statusline)이 있다. Claude Code가 설정된 명령을 실행하고, 그 명령이 출력한 글을 그대로 보여 주는 자리다. 플러그인 [oh-my-claudecode](https://github.com/Yeachan-Heo/oh-my-claudecode)를 깔면 여기에 HUD라는 상태 화면이 뜬다. 아래는 [내 첫 PR](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258)을 실제로 돌려 볼 때 나온 HUD다.
 
 ```text
 ~/seunggabi/pr/oh-my-claudecode | repo:oh-my-claudecode | branch:feat/hud-git-info
