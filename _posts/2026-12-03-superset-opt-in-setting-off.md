@@ -1,14 +1,16 @@
 ---
-title: "Superset에 옵트인 설정을 넣을 때, 꺼 둔 환경은 어떻게 그대로 두나"
+title: "Superset CSV·XLSX 다운로드에 사유를 받는 기능을 넣었다 (PR 44499)"
 date: 2026-12-03 18:00:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, react, python, frontend]
-description: "다운로드 사유를 받는 설정 REQUIRE_DOWNLOAD_REASON은 기본값이 꺼짐이다. 링크의 기본 동작, 예약 리포트 URL, JSON 내보내기를 건드리지 않으려고 PR 44499에서 둔 분기와 테스트를 정리한다."
+description: "Superset에서 CSV·XLSX를 내려받을 때 사유를 묻고 Action Log에 남기는 기능 REQUIRE_DOWNLOAD_REASON을 PR 44499로 넣었다. 화면의 입력 창, 서버의 거절, 예약 리포트, 그리고 설정을 꺼 둔 환경을 그대로 두는 분기를 코드로 정리한다."
 ---
 
-Superset의 SQL Lab(브라우저에서 SQL을 직접 실행하는 화면)에서 CSV 내려받기 버튼은, 스트리밍 내보내기를 쓰지 않을 때 `href`가 있는 링크다. 그래서 새 탭에서 열기나 Ctrl+클릭을 브라우저가 알아서 처리한다. 여기에 "왜 내려받나"를 묻는 창을 끼워 넣으려면 클릭 이벤트에서 `preventDefault()`를 불러 이동을 가로채야 한다. 그러면 이 기능을 쓰지 않는 환경에서도 링크가 다르게 움직일 수 있다.
+[apache/superset#44499](https://github.com/apache/superset/pull/44499)로 Superset에 다운로드 사유 기능을 넣었다. 설정 `REQUIRE_DOWNLOAD_REASON`을 켜면 CSV·XLSX를 내려받을 때 "왜 내려받나"를 묻는 창이 뜨고, 입력한 사유가 Action Log(Superset의 활동 기록)에 남는다. 사유 없이 API를 직접 부르면 서버가 400으로 거절한다. 2026년 12월 3일(UTC)에 master에 머지됐다.
 
-[apache/superset#44499](https://github.com/apache/superset/pull/44499)는 CSV·XLSX를 내려받을 때 사유를 받는 설정 `REQUIRE_DOWNLOAD_REASON`을 추가했고, 2026년 12월 3일(UTC)에 머지됐다. 기본값은 꺼짐이다. 기능을 제안하고 투표한 과정은 [SIP-230 글](/posts/superset-download-reason-sip/)에 적었다. 이 글은 코드 쪽 이야기다.
+기능을 제안하고 커뮤니티 투표를 거친 과정은 [SIP-230 글](/posts/superset-download-reason-sip/)에 적었다. 이 글은 코드 쪽 이야기다.
+
+기본값은 꺼짐이다. 그래서 코드를 짜면서 가장 신경 쓴 것은 꺼 둔 환경에서 아무것도 바뀌지 않게 하는 일이었다. 예를 들어 SQL Lab(브라우저에서 SQL을 직접 실행하는 화면)의 CSV 내려받기 버튼은, 스트리밍 내보내기를 쓰지 않을 때 `href`가 있는 링크다. 새 탭에서 열기나 Ctrl+클릭을 브라우저가 알아서 처리한다. 여기에 사유 창을 끼워 넣으려면 클릭 이벤트에서 `preventDefault()`를 불러 이동을 가로채야 한다. 그러면 이 기능을 쓰지 않는 환경에서도 링크가 다르게 움직일 수 있다.
 
 ## 링크의 기본 동작은 어떻게 남기나
 
@@ -97,7 +99,7 @@ if (
 | `json export is not gated and never prompts` | JSON은 창이 뜨지 않음 |
 | `resolves with an empty reason and no dialog when the setting is off` | 꺼져 있으면 창 없음 |
 
-`UPDATING.md`(업그레이드할 때 읽는 변경 안내)에는 켰을 때 400을 돌려주게 되는 엔드포인트를 적었다. API를 직접 부르는 클라이언트는 설정을 켜기 전에 `download_reason`을 보내도록 고쳐야 한다. 같은 항목의 마지막 문장은 "Nothing changes while the setting is off."다.
+[`UPDATING.md`](https://github.com/apache/superset/blob/master/UPDATING.md)(업그레이드할 때 읽는 변경 안내)에는 켰을 때 400을 돌려주게 되는 엔드포인트를 적었다. API를 직접 부르는 클라이언트는 설정을 켜기 전에 `download_reason`을 보내도록 고쳐야 한다. 같은 항목의 마지막 문장은 "Nothing changes while the setting is off."다.
 
 SIP 투표가 통과한 뒤, 11월 코드 리뷰에서 나온 두 가지(`UPDATING.md`에 남은 기능 플래그 시절 표현, 범위 밖으로 바뀐 주석 하나)를 반영한 상태로 rusackas가 승인하고 머지했다. 변경은 파일 21개, 추가 973줄과 삭제 29줄이다.
 
@@ -115,9 +117,10 @@ SIP 투표가 통과한 뒤, 11월 코드 리뷰에서 나온 두 가지(`UPDATI
 
 - [apache/superset#44499](https://github.com/apache/superset/pull/44499)
 - [SIP-230](https://github.com/apache/superset/issues/44512)
+- [Superset UPDATING.md](https://github.com/apache/superset/blob/master/UPDATING.md)
 - [MDN: Event.preventDefault()](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault)
 - [MDN: await](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/await)
 
 ## English summary
 
-I added an optional setting to Apache Superset that asks for a reason before CSV or XLSX downloads. It is off by default, so the old behavior stays when it is off. The SQL Lab download link still works like a normal link. The URL of a scheduled report does not change. JSON exports are never asked. When the setting is on, the server rejects a request with no reason, because a dialog alone cannot stop a direct API call.
+I added a download reason feature to Apache Superset: an optional setting asks for a reason before CSV or XLSX downloads and records it in the Action Log. It is off by default, so the old behavior stays when it is off. The SQL Lab download link still works like a normal link. The URL of a scheduled report does not change. JSON exports are never asked. When the setting is on, the server rejects a request with no reason, because a dialog alone cannot stop a direct API call.
