@@ -146,7 +146,7 @@ Agent Tabs는 쓰던 JetBrains IDE를 그대로 두고, worktree도 요구하지
 
 ## 설치와 사용
 
-1. JetBrains Marketplace에서 [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs)를 설치한다. Marketplace를 쓸 수 없으면 [GitHub 릴리스](https://github.com/seunggabi/jetbrains-agent-tabs/releases/latest)의 jar를 Settings → Plugins → ⚙ → Install Plugin from Disk로 설치한다. 2025.3 이상에서 동작한다.
+1. JetBrains Marketplace에서 [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs)를 설치한다. 이 글을 쓰는 지금은 검토 중이라, 검색에 나오지 않으면 [GitHub 릴리스](https://github.com/seunggabi/jetbrains-agent-tabs/releases/latest)의 jar를 Settings → Plugins → ⚙ → Install Plugin from Disk로 설치한다. 2025.3 이상에서 동작한다.
 2. 프로젝트를 열면 시작 알림에 단축키 목록이 나온다.
 3. claude-dashboard가 없으면 알림의 Install을 누른다. 터미널 탭에서 `brew install seunggabi/tap/claude-dashboard && claude-dashboard setup`이 돈다. claude-dashboard는 있는데 훅이 없으면 Run setup을 누른다.
 4. macOS라면 Settings → Tools → Agent Tabs → Open new project windows as tabs를 켜고 IDE를 다시 시작한다.

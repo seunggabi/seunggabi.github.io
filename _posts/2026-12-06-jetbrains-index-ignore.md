@@ -8,7 +8,7 @@ description: "에이전트 도구 폴더(.omc, .claude)와 빌드 결과물이 �
 
 Claude Code 같은 에이전트 도구를 쓰기 시작한 뒤로 저장소마다 `.omc/`, `.claude/` 같은 폴더가 생겼다. 계획, 로그, 소스 사본이 쌓이는 곳이다. IntelliJ는 이 폴더도 인덱싱한다. 그래서 Find in Files에서 같은 코드가 두세 번 나오고, Go to File에는 사본 파일이 섞이고, 인덱싱은 그만큼 오래 걸린다.
 
-그래서 프로젝트 루트의 `.indexignore` 파일 하나로 인덱싱에서 뺄 폴더를 정하는 플러그인 [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore)를 만들었다. 문법은 `.gitignore`와 같다. [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37071-index-ignore)에도 올렸다.
+그래서 프로젝트 루트의 `.indexignore` 파일 하나로 인덱싱에서 뺄 폴더를 정하는 플러그인 [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore)를 만들었다. 문법은 `.gitignore`와 같다. [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37071-index-ignore)에 올려 두었고, 지금은 검토 중이다.
 
 ```gitignore
 # .indexignore
@@ -109,7 +109,7 @@ IDE 전체를 빌드할 수 없어서 확인한 범위를 PR에 그대로 적었
 
 ## 빌드는 어떻게 하나
 
-Gradle을 쓰지 않는다. `build.sh`가 설치된 IntelliJ의 `lib/*.jar`를 classpath에 넣고 `javac`로 컴파일한 뒤, 테스트를 돌리고 jar를 만든다. 지원 버전은 2025.3 이상(since-build 253)이다. GitHub Actions도 IntelliJ 2025.3 tarball을 받아 같은 스크립트를 돈다. `plugin.xml`의 버전이 바뀌면 GitHub 릴리스를 만들고 JetBrains Marketplace에 올린다. Marketplace에는 [37071번](https://plugins.jetbrains.com/plugin/37071-index-ignore)으로 올라가 있다.
+Gradle을 쓰지 않는다. `build.sh`가 설치된 IntelliJ의 `lib/*.jar`를 classpath에 넣고 `javac`로 컴파일한 뒤, 테스트를 돌리고 jar를 만든다. 지원 버전은 2025.3 이상(since-build 253)이다. GitHub Actions도 IntelliJ 2025.3 tarball을 받아 같은 스크립트를 돈다. `plugin.xml`의 버전이 바뀌면 GitHub 릴리스를 만들고 JetBrains Marketplace에 올린다. Marketplace에는 [37071번](https://plugins.jetbrains.com/plugin/37071-index-ignore)으로 등록했고, 지금은 검토 중이다.
 
 저장소 이름은 처음에 `intellij-index-ignore`였다가 `jetbrains-index-ignore`로 바꿨다. 플러그인이 `com.intellij.modules.platform` 하나에만 의존해서, WebStorm, PyCharm, GoLand 같은 모든 JetBrains IDE에서 동작하기 때문이다.
 
