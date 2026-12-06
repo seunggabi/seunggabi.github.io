@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207a)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207b)
 
 Data engineer with 10 years in software and 8+ years in data engineering. I build and run data platforms that go from CDC and streaming to a lakehouse and BI. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -31,7 +31,7 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 
 **TMAP Mobility** · Data Engineer · Oct 2022 – Oct 2023
 - Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job setup from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
-- Wrote Kotlin batch jobs: Hive to DynamoDB, JSON to Hive, query results to S3, S3 version recovery, SQL alerts to Slack
+- Wrote Kotlin batch jobs: decrypt and re-save 20 million records through a decryption API (coroutines), Hive to DynamoDB, JSON to Hive, query results to S3, S3 version recovery, SQL alerts to Slack
 
 **Bucketplace (Ohouse)** · Data Engineer · Apr 2022 – Oct 2022
 - Split ad report aggregation into Spark jobs and Spring Batch; built the build and deploy setup for Kotlin and Spring Boot services
@@ -61,6 +61,7 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and Claude Code agent status in window tabs, with tab sorting and idle-project sleep (Java, IntelliJ Platform), in JetBrains Marketplace review
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): JetBrains IDE plugin that excludes folders from indexing with a `.indexignore` file in `.gitignore` syntax (Java, IntelliJ Platform), plus a pull request to intellij-community that improves the built-in `.analysisignore` matcher
 - [mac-ops](https://github.com/seunggabi/mac-ops): macOS cleanup CLI that keeps removed files for 72 hours so they can be restored (zsh, launchd), shipped on Homebrew, released with [mac-optimize](https://github.com/seunggabi/mac-optimize), a Claude Code skill that checks the Mac with parallel agents
+- Three Whale browser extensions (auto-skip, auto-refresh, clip-history): skip ads, auto refresh and clipboard history, 60,000+ users in total (as of Nov 2024)
 - [Tech blog](https://seunggabi.github.io/), 100+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
 
 ## Skills

@@ -17,7 +17,7 @@ title: Portfolio
 | 분야 | 한 일 | 기술 | 글 |
 |---|---|---|---|
 | 결제 서비스 데이터 플랫폼 (현재) | MySQL 테이블 197개를 CDC로 Iceberg 레이크하우스에 3분 커밋 주기로 반영, 앱 이벤트 로그 하루 약 170만 건(Kafka·Flink), Airflow DAG 1,300여 개(DAG 팩토리 18종)와 EMR Spark 배치, Superset 대시보드 100여 개·DataHub 운영 | Debezium, Kafka Connect, Amazon MSK, Iceberg, Flink, Spark, Airflow, Athena, Superset, DataHub, Terraform | [플랫폼 지도](/posts/data-platform-map/), [로그 수집 서버](/posts/log-server-kafka-fallback/), [일회성 EMR](/posts/transient-emr-from-airflow/), [알람](/posts/data-platform-alarms/), [CDC](/posts/cdc-connectors-to-iceberg/), [Flink](/posts/flink-realtime-log-and-poi/), [개발 자동화](/posts/solo-data-team-automation/), [Airflow DAG 1,200개 운영](/posts/airflow-1000-dags/) |
-| 모빌리티 서비스 데이터 배치 | 모노 레포와 공용 core 모듈로 배치 잡 수십 개를 통합해 신규 잡 개발 기간을 3일에서 몇 시간으로 단축, Airflow DAG 버전 관리 개선, Hive·DynamoDB·S3를 오가는 Kotlin 배치 잡 | Kotlin, Airflow, Hive, DynamoDB, S3, Athena | - |
+| 모빌리티 서비스 데이터 배치 | 모노 레포와 공용 core 모듈로 배치 잡 수십 개를 통합해 신규 잡 개발 기간을 3일에서 몇 시간으로 단축, Airflow DAG 버전 관리 개선, 2천만 건을 복호화 API로 풀어 다시 저장하는 코루틴 잡, Hive·DynamoDB·S3를 오가는 Kotlin 배치 잡 | Kotlin, Airflow, Hive, DynamoDB, S3, Athena | - |
 | 커머스 광고 데이터 | 광고 리포트 배치(Spark 잡과 Spring Batch), 서비스 아홉 개의 빌드·배포 구조(배포 워크플로 21개), OLAP 동기화를 Kafka 비동기로 바꿔 동기화 장애 0건 | Kotlin, Spring Boot, Spring Batch, Spark on EMR, Kafka, MySQL, GitHub Actions, Gradle | [Kafka 구독 전환](/posts/api-sync-to-kafka-subscribe/) |
 | 음악·오디오 서비스 데이터 | 하루 수억 건 로그의 수집 API부터 Hive·Spark 지표 배치 수십 개, 사용자 수백만 명의 연말 결산, 대시보드까지 | Spring Boot, Kafka, Spark Streaming, Spark SQL, PySpark, Hive, ORC, HBase, MySQL, Django, Vue, Celery, Zeppelin | [수집 API](/posts/log-collection-api/), [스트리밍 적재](/posts/spark-streaming-to-hive/), [지표 배치](/posts/pyspark-indicator-batch/), [연말 결산](/posts/year-end-recap-spark/), [대시보드 API](/posts/metrics-dashboard-api/) |
 
@@ -68,6 +68,7 @@ title: Portfolio
 | [mac-ops](https://github.com/seunggabi/mac-ops) | launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI. 지운 것은 자체 휴지통에 72시간 두어 항목별, 실행별로 되돌리고, 위험한 정리는 보고만 한다. Homebrew 배포, v2.0.1 | zsh, launchd, MCP ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [mac-optimize](https://github.com/seunggabi/mac-optimize) | Mac을 진단하고 다섯 에이전트가 병렬로 점검한 뒤, 사람이 고른 것만 정리하고 전후 리포트를 내는 Claude Code 스킬. 파괴적인 명령은 가드 훅이 막는다 | Claude Code, Python ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [cron-manager](https://github.com/seunggabi/cron-manager) | crontab을 GUI로 다루는 Electron 앱. 쓰기 전 백업, 실행 잠금 | TypeScript, Electron ([글](/posts/cron-manager/)) |
+| 웨일 브라우저 확장 3종 | auto-skip(광고 건너뛰기), auto-refresh(자동 새로고침), clip-history(클립보드 기록). 누적 사용자 6만 명 이상(2024-11 기준: 51,497명, 6,246명, 3,053명) | JavaScript, 웨일 확장 |
 
 ## 다루는 기술
 

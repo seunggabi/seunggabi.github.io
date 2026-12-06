@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207a)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207b)
 
 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. CDC, 스트리밍, 레이크하우스로 이어지는 데이터 플랫폼을 만들고 운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -32,7 +32,7 @@ seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [Gi
 
 **티맵모빌리티** · Data Engineer · 2022.10 – 2023.10
 - 모노 레포와 공용 core 모듈 도입을 제안하고 적용해 배치 잡 수십 개를 통합, 신규 잡 개발 기간을 3일에서 몇 시간으로 단축. Airflow DAG를 저장소 기반으로 버전 관리
-- Kotlin 배치 잡: Hive→DynamoDB 적재, JSON→Hive 적재, 쿼리 결과 S3 추출, S3 버전 복구, SQL 결과 Slack 알림
+- Kotlin 배치 잡: 2천만 건 데이터를 복호화 API로 풀어 다시 저장(코루틴), Hive→DynamoDB 적재, JSON→Hive 적재, 쿼리 결과 S3 추출, S3 버전 복구, SQL 결과 Slack 알림
 
 **버킷플레이스 (오늘의집)** · Data Engineer · 2022.04 – 2022.10
 - 광고 리포트 배치를 Spark 잡과 Spring Batch로 나눠 집계, Kotlin·Spring Boot 서비스의 빌드·배포 구조
@@ -62,6 +62,7 @@ seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [Gi
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE 창 탭에 git 브랜치와 Claude Code 에이전트 상태 표시, 탭 정렬·idle 프로젝트 잠재우기 (Java, IntelliJ Platform), JetBrains Marketplace 검토 중
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): `.gitignore` 문법의 `.indexignore` 파일로 인덱싱 제외 폴더를 정하는 JetBrains IDE 플러그인 (Java, IntelliJ Platform), 같은 기능인 내장 `.analysisignore` 매처 개선 PR을 intellij-community에 보냄
 - [mac-ops](https://github.com/seunggabi/mac-ops): 지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI (zsh, launchd), Homebrew 배포. 병렬 에이전트로 점검하는 Claude Code 스킬 [mac-optimize](https://github.com/seunggabi/mac-optimize)와 함께 공개
+- 웨일 브라우저 확장 3종(auto-skip, auto-refresh, clip-history): 광고 건너뛰기·자동 새로고침·클립보드 기록, 누적 사용자 6만 명 이상(2024-11 기준)
 - [기술 블로그](/) 100편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
 
 ## 기술
