@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207g)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261207h)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 1인 팀으로 데이터 플랫폼 구성요소 25개를 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
 
@@ -41,7 +41,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - Spring Config Server 구성, 글로벌 로그 스키마 설계 참여
 
 **NAVER** · 2016.12 – 2022.04
-- Data Engineering TL (2021.04 – 2022.04): 글로벌 로그 시스템과 대시보드 과제 리드, NAVER TV 개인화 API
+- Data Engineering TL (2021.04 – 2022.04): 6명 팀의 TL로 글로벌 로그 시스템과 대시보드 과제 리드, NAVER TV 개인화 API
 - Data Engineer (Back End 포함, 2018.10 – 2021.04): 음악 서비스(VIBE·LINE MUSIC·NOW) 글로벌 로그 시스템(하루 수억 건)을 KR·JP·NOW로 확장 ([글](/posts/log-collection-api/)), Spark Streaming으로 HDFS 적재 ([글](/posts/spark-streaming-to-hive/)), Spark·Hive 지표 배치 수십 개 ([글](/posts/pyspark-indicator-batch/)), 사용자 수백만 명의 연말 결산 데이터 ([글](/posts/year-end-recap-spark/))
 - 같은 기간 HBase 개인화 API와 Django 대시보드를 만들고, 노래방·내돈내듣 차트 신설과 LINE MUSIC 비디오 추천 개인화에 참여
 - Front End Developer (2016.12 – 2018.09): 블로그·포스트 스마트에디터 컴포넌트(React·MobX)

@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207g)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207h)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -40,7 +40,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - Set up Spring Config Server; contributed to the global log schema design
 
 **NAVER** · Dec 2016 – Apr 2022
-- Data Engineering Tech Lead (Apr 2021 – Apr 2022): led the global log system and dashboard projects; NAVER TV personalization API
+- Data Engineering Tech Lead (Apr 2021 – Apr 2022): led a team of 6 on the global log system and dashboard projects; NAVER TV personalization API
 - Data Engineer, incl. backend (Oct 2018 – Apr 2021): extended the music services' (VIBE, LINE MUSIC, NOW) log system, hundreds of millions of events a day, to KR, JP and NOW; Spark Streaming to HDFS; dozens of Spark and Hive metric batches; year-end recap data for millions of users
 - In the same period: HBase personalization API and Django dashboards; launched karaoke and pay-per-listen charts; personalized video recommendations for LINE MUSIC
 - Front End Developer (Dec 2016 – Sep 2018): Smart Editor components for Blog and Post (React, MobX)
