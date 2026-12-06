@@ -78,4 +78,4 @@ Data engineer with 10 years in software and 8+ years in data engineering. I buil
 
 ## Education & Certifications
 
-B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Engineer Information Processing (Korea), Oracle OCP 11g Administration, Linux Master Level 2
+B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Engineer Information Processing (Korea, 2016), Oracle OCP 11g Administration (2016), Linux Master Level 2 (2013) · Earned 8 IT certifications between ages 12 and 15 (2004–2007), including three national Craftsman certificates (Information Processing, Information Equipment Operation, Computer Graphics)
