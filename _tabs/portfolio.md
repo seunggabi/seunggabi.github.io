@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261206a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261206a)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261208a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261208a)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 95개를 보냈고 41개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 50개 저장소에 PR 96개를 보냈고 43개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -36,6 +36,7 @@ title: Portfolio
 | Apache Superset | ag-grid 표 pager 포커스 복구와 antd 6.7 테스트 수정([#46669](https://github.com/apache/superset/pull/46669)), 번역 템플릿의 python-format 오탐 수정([#46647](https://github.com/apache/superset/pull/46647)), 범위 필터 연쇄 초기화 테스트 정리([#46633](https://github.com/apache/superset/pull/46633)) | 2026-11 머지 | [#46669](https://github.com/apache/superset/pull/46669) |
 | Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 푸터까지 남은 공간을 보고 위로 열도록 수정([#46572](https://github.com/apache/superset/pull/46572)) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 목록 화면 태그 칩의 이름이 길면 20자에서 고정으로 자르던 것을 칩 너비에 맞춰 말줄임표로 바꾸고, 닫기 아이콘은 잘리지 않게 이름 쪽에만 적용([#46631](https://github.com/apache/superset/pull/46631)) | 2026-12 머지 | [#46631](https://github.com/apache/superset/pull/46631) |
+| Apache Superset | 목록 화면 열 너비를 끌어서 조절하는 기능([#46632](https://github.com/apache/superset/pull/46632)), 태그를 여러 개 고르고 AND로 거르는 필터([#46630](https://github.com/apache/superset/pull/46630)) | 2026-12 머지 | [#46630](https://github.com/apache/superset/pull/46630) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
@@ -50,10 +51,10 @@ title: Portfolio
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
-| Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정. 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 리뷰 대기 | [#46239](https://github.com/apache/superset/pull/46239) |
+| Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정. 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 승인됨, 머지 대기 | [#46239](https://github.com/apache/superset/pull/46239) |
+| Apache Superset | 태그 엔티티 페이지에 viewer와 마지막 수정 시각을 표시([#47049](https://github.com/apache/superset/pull/47049)) | 리뷰 대기 | [#47049](https://github.com/apache/superset/pull/47049) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267). 사전 합의 없이 보낸 PR이라 본문에 줄이거나 닫아도 된다고 적음 | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
-| Apache Superset | 목록 화면 열 너비 조절([#46632](https://github.com/apache/superset/pull/46632)), 태그 다중 선택 필터([#46630](https://github.com/apache/superset/pull/46630)) | 승인됨, 머지 대기 | [#46632](https://github.com/apache/superset/pull/46632) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
 | AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |
 

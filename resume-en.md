@@ -47,9 +47,9 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-95 pull requests to 50 repositories since 2018, 41 merged.
+96 pull requests to 50 repositories since 2018, 43 merged.
 
-- **Apache Superset** (10 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
+- **Apache Superset** (12 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
