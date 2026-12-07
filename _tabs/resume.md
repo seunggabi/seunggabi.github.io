@@ -48,7 +48,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 50개 저장소에 PR 96개를 보냈고 43개가 머지됐습니다.
+2018년부터 50개 저장소에 PR 101개를 보냈고 43개가 머지됐습니다.
 
 - **Apache Superset** (머지 12건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
