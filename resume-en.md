@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261207j)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261209a)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -47,9 +47,9 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-101 pull requests to 50 repositories since 2018, 43 merged.
+105 pull requests to 50 repositories since 2018, 48 merged.
 
-- **Apache Superset** (12 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
+- **Apache Superset** (17 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, chart cache expiry display, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
