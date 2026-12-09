@@ -40,31 +40,31 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - Set up Spring Config Server; contributed to the global log schema design
 
 **NAVER** · Dec 2016 – Apr 2022
-- Data Engineering Tech Lead (Apr 2021 – Apr 2022): tech lead in a team of 6, leading the global log system and dashboard projects; NAVER TV personalization API
+- Data Engineering Tech Lead (Apr 2021 – Apr 2022): tech lead in a team of 6, leading the global log system for services in Korea and Japan (hundreds of millions of events a day) and the global dashboard project (10+ dashboards); NAVER TV personalization API
 - Data Engineer, incl. backend (Oct 2018 – Apr 2021): extended the music services' (VIBE, LINE MUSIC, NOW) log system, hundreds of millions of events a day, to KR, JP and NOW; Spark Streaming to HDFS; dozens of Spark and Hive metric batches; year-end recap data for millions of users
-- In the same period: HBase personalization API and Django dashboards; launched karaoke and pay-per-listen charts; personalized video recommendations for LINE MUSIC
+- In the same period: HBase personalization API and Django dashboards; launched the karaoke chart and the "I listen to what I pay for" chart; personalized video recommendations for LINE MUSIC
 - Front End Developer (Dec 2016 – Sep 2018): Smart Editor components for Blog and Post (React, MobX)
 
 ## Open Source
 
-105 pull requests to 50 repositories since 2018, 48 merged.
+117 pull requests to 50 repositories since 2018, 48 merged.
 
 - **Apache Superset** (17 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, chart cache expiry display, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
-- In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns`
+- In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns` · **Apache Superset** cache series, including a `superset doctor` command that checks cache configuration
 
 ## Side Projects & Writing
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go, Bubble Tea, tmux), shipped on Homebrew, 40 GitHub stars
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI desktop app (Electron, React, TypeScript) with a backup before every write
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app on Windows and macOS (Python, MCP), with allowlisted rooms and send limits, 29 GitHub stars
+- [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app on Windows and macOS (Python, MCP), with allowlisted rooms and send limits, 30 GitHub stars
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and Claude Code agent status in window tabs, with tab sorting and idle-project sleep (Java, IntelliJ Platform), on JetBrains Marketplace
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): JetBrains IDE plugin that excludes folders from indexing with a `.indexignore` file in `.gitignore` syntax (Java, IntelliJ Platform), plus a pull request to intellij-community that improves the built-in `.analysisignore` matcher
 - [mac-ops](https://github.com/seunggabi/mac-ops): macOS cleanup CLI that keeps removed files for 72 hours so they can be restored (zsh, launchd), shipped on Homebrew, released with [mac-optimize](https://github.com/seunggabi/mac-optimize), a Claude Code skill that checks the Mac with parallel agents
 - Three Whale browser extensions (auto-skip, auto-refresh, clip-history): skip ads, auto refresh and clipboard history, 60,000+ users in total (as of Nov 2024)
-- [Tech blog](https://seunggabi.github.io/), 100+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
+- [Tech blog](https://seunggabi.github.io/), 140+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
 
 ## Skills
 

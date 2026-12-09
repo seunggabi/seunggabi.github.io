@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261208b) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261208b)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261209a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261209a)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -16,14 +16,14 @@ title: Portfolio
 
 | 분야 | 한 일 | 기술 | 글 |
 |---|---|---|---|
-| 결제 서비스 데이터 플랫폼 (현재) | MySQL 테이블 197개를 CDC로 Iceberg 레이크하우스에 3분 커밋 주기로 반영, 앱 이벤트 로그 하루 약 170만 건(Kafka·Flink), Airflow DAG 1,300여 개(DAG 팩토리 18종)와 EMR Spark 배치, Superset 대시보드 100여 개·DataHub 운영 | Debezium, Kafka Connect, Amazon MSK, Iceberg, Flink, Spark, Airflow, Athena, Superset, DataHub, Terraform | [플랫폼 지도](/posts/data-platform-map/), [로그 수집 서버](/posts/log-server-kafka-fallback/), [일회성 EMR](/posts/transient-emr-from-airflow/), [알람](/posts/data-platform-alarms/), [CDC](/posts/cdc-connectors-to-iceberg/), [Flink](/posts/flink-realtime-log-and-poi/), [개발 자동화](/posts/solo-data-team-automation/), [Airflow DAG 1,200개 운영](/posts/airflow-1000-dags/) |
+| 결제 서비스 데이터 플랫폼 (현재) | MySQL 테이블 197개를 CDC로 Iceberg 레이크하우스에 3분 커밋 주기로 반영, 앱 이벤트 로그 하루 약 170만 건(Kafka·Flink), Airflow DAG 1,300여 개(DAG 팩토리 18종)와 EMR Spark 배치, Superset 대시보드 100여 개·DataHub 운영 | Debezium, Kafka Connect, Amazon MSK, Iceberg, Flink, Spark, Airflow, Athena, Superset, DataHub, Terraform | [플랫폼 지도](/posts/data-platform-map/), [로그 수집 서버](/posts/log-server-kafka-fallback/), [일회성 EMR](/posts/transient-emr-from-airflow/), [알람](/posts/data-platform-alarms/), [CDC](/posts/cdc-connectors-to-iceberg/), [Flink](/posts/flink-realtime-log-and-poi/), [개발 자동화](/posts/solo-data-team-automation/), [Airflow DAG 운영](/posts/airflow-1000-dags/) |
 | 모빌리티 서비스 데이터 배치 | 모노 레포와 공용 core 모듈로 배치 잡 수십 개를 통합해 신규 잡 개발 기간을 3일에서 몇 시간으로 단축, Airflow DAG 버전 관리 개선, 2천만 건을 복호화 API로 풀어 다시 저장하는 코루틴 잡, Hive·DynamoDB·S3를 오가는 Kotlin 배치 잡 | Kotlin, Airflow, Hive, DynamoDB, S3, Athena | - |
 | 커머스 광고 데이터 | 광고 리포트 배치(Spark 잡과 Spring Batch), 서비스 아홉 개의 빌드·배포 구조(배포 워크플로 21개), OLAP 동기화를 Kafka 비동기로 바꿔 동기화 장애 0건, 모노레포로 저장소를 하나로 합치고 core 모듈로 MySQL·Redis 설정을 공유해 서비스 3~5개가 각각 6개씩 따로 발급받던 MySQL·Redis 인스턴스를 공유 | Kotlin, Spring Boot, Spring Batch, Spark on EMR, Kafka, MySQL, GitHub Actions, Gradle | [Kafka 구독 전환](/posts/api-sync-to-kafka-subscribe/) |
 | 음악·오디오 서비스 데이터 | 하루 수억 건 로그의 수집 API부터 Hive·Spark 지표 배치 수십 개, 사용자 수백만 명의 연말 결산, 대시보드까지 | Spring Boot, Kafka, Spark Streaming, Spark SQL, PySpark, Hive, ORC, HBase, MySQL, Django, Vue, Celery, Zeppelin | [수집 API](/posts/log-collection-api/), [스트리밍 적재](/posts/spark-streaming-to-hive/), [지표 배치](/posts/pyspark-indicator-batch/), [연말 결산](/posts/year-end-recap-spark/), [대시보드 API](/posts/metrics-dashboard-api/) |
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 105개를 보냈고 48개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 50개 저장소에 PR 117개를 보냈고 48개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -56,6 +56,9 @@ title: Portfolio
 | Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 태그 엔티티 페이지에 viewer와 마지막 수정 시각을 표시([#47049](https://github.com/apache/superset/pull/47049)) | 리뷰 대기 | [#47049](https://github.com/apache/superset/pull/47049) |
 | Apache Superset | 캐시 시리즈 나머지: 대시보드 헤더에 캐시 데이터 나이 표시([#47101](https://github.com/apache/superset/pull/47101)), IN 필터 값 순서가 달라도 같은 캐시를 쓰도록 해 히트율 개선([#47102](https://github.com/apache/superset/pull/47102)), 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)), 캐시 설정을 점검하는 `superset doctor` 명령([#47120](https://github.com/apache/superset/pull/47120)), 차트 데이터 이벤트 로그에 캐시·쿼리 정보 기록([#47121](https://github.com/apache/superset/pull/47121)) | 리뷰 대기 | [#47101](https://github.com/apache/superset/pull/47101) |
+| Apache Superset | 캐시 관측: 비동기 차트 조회에서 캐시된 결과를 다시 읽는 요청을 이벤트 로그에서 구분하도록 `async_read_back` 표시([#47176](https://github.com/apache/superset/pull/47176)), 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)), Celery 워커가 실행한 비동기 차트 쿼리의 소요 시간을 이벤트 로그에 기록([#47178](https://github.com/apache/superset/pull/47178)) | 리뷰 대기 | [#47176](https://github.com/apache/superset/pull/47176) |
+| Apache Superset | `superset doctor` 확장: 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft | [#47181](https://github.com/apache/superset/pull/47181) |
+| Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)), MCP 진입점 테스트에서 `FASTMCP_TRANSPORT`를 import 전에 설정하도록 수정([#47237](https://github.com/apache/superset/pull/47237)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267). 사전 합의 없이 보낸 PR이라 본문에 줄이거나 닫아도 된다고 적음 | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
@@ -65,10 +68,10 @@ title: Portfolio
 
 | 프로젝트 | 내용 | 기술 |
 |---|---|---|
-| [claude-dashboard](https://github.com/seunggabi/claude-dashboard) | Claude Code 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. Homebrew로 배포, v0.15.0 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
-| [Agent Tabs](https://github.com/seunggabi/jetbrains-agent-tabs) | 프로젝트마다 Claude Code 에이전트를 돌리는 JetBrains IDE 창 탭에 브랜치와 에이전트 상태(⏳/❓/✓)를 띄우고, 탭 정렬·단축키·Project Tabs 패널·idle 프로젝트 잠재우기를 더한 플러그인. 옛 이름 Branch Tab Title, JetBrains Marketplace 등록, v1.2.2 | Java, IntelliJ Platform, tmux ([글](/posts/agent-tabs/)) |
-| [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore) | 프로젝트 루트의 `.indexignore`(`.gitignore` 문법) 파일로 인덱싱에서 뺄 폴더를 정하는 JetBrains IDE 플러그인. `.iml`을 건드리지 않고 exclude policy로 적용하고, JetBrains가 만들고 있는 `.analysisignore`도 함께 읽는다. [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37071-index-ignore) 공개, v0.2.0 | Java, IntelliJ Platform ([글](/posts/jetbrains-index-ignore/)) |
-| [agent-kakao](https://github.com/seunggabi/agent-kakao) | AI 에이전트가 카카오톡 데스크톱 앱(Windows, macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버. 허용 목록, 전송 제한, 확인 못 하면 누르지 않고 멈추는 픽셀 메뉴 인식, Windows·macOS CI. v0.8.1 | Python, Win32, macOS Accessibility, MCP ([글](/posts/agent-kakao/)) |
+| [claude-dashboard](https://github.com/seunggabi/claude-dashboard) | Claude Code 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. Homebrew로 배포, v0.22.1 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
+| [Agent Tabs](https://github.com/seunggabi/jetbrains-agent-tabs) | 프로젝트마다 Claude Code 에이전트를 돌리는 JetBrains IDE 창 탭에 브랜치와 에이전트 상태(⏳/❓/✓)를 띄우고, 탭 정렬·단축키·Project Tabs 패널·idle 프로젝트 잠재우기를 더한 플러그인. 옛 이름 Branch Tab Title, JetBrains Marketplace 등록, v1.6.2 | Java, IntelliJ Platform, tmux ([글](/posts/agent-tabs/)) |
+| [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore) | 프로젝트 루트의 `.indexignore`(`.gitignore` 문법) 파일로 인덱싱에서 뺄 폴더를 정하는 JetBrains IDE 플러그인. `.iml`을 건드리지 않고 exclude policy로 적용하고, JetBrains가 만들고 있는 `.analysisignore`도 함께 읽는다. [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37071-index-ignore) 공개, v0.3.0 | Java, IntelliJ Platform ([글](/posts/jetbrains-index-ignore/)) |
+| [agent-kakao](https://github.com/seunggabi/agent-kakao) | AI 에이전트가 카카오톡 데스크톱 앱(Windows, macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버. 허용 목록, 전송 제한, 확인 못 하면 누르지 않고 멈추는 픽셀 메뉴 인식, Windows·macOS CI. v1.3.0 | Python, Win32, macOS Accessibility, MCP ([글](/posts/agent-kakao/)) |
 | [mac-ops](https://github.com/seunggabi/mac-ops) | launchd가 매시간 오래된 캐시, 임시 파일, 로그를 정리하는 macOS CLI. 지운 것은 자체 휴지통에 72시간 두어 항목별, 실행별로 되돌리고, 위험한 정리는 보고만 한다. Homebrew 배포, v2.0.1 | zsh, launchd, MCP ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [mac-optimize](https://github.com/seunggabi/mac-optimize) | Mac을 진단하고 다섯 에이전트가 병렬로 점검한 뒤, 사람이 고른 것만 정리하고 전후 리포트를 내는 Claude Code 스킬. 파괴적인 명령은 가드 훅이 막는다 | Claude Code, Python ([글](/posts/mac-ops-and-mac-optimize/)) |
 | [cron-manager](https://github.com/seunggabi/cron-manager) | crontab을 GUI로 다루는 Electron 앱. 쓰기 전 백업, 실행 잠금 | TypeScript, Electron ([글](/posts/cron-manager/)) |

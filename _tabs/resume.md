@@ -41,31 +41,31 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - Spring Config Server 구성, 글로벌 로그 스키마 설계 참여
 
 **NAVER** · 2016.12 – 2022.04
-- Data Engineering TL (2021.04 – 2022.04): 6명 팀에서 기술 리드(TL)로 글로벌 로그 시스템과 대시보드 과제 리드, NAVER TV 개인화 API
+- Data Engineering TL (2021.04 – 2022.04): 6명 팀에서 기술 리드(TL)로 한국·일본 서비스의 글로벌 로그 시스템(하루 수억 건)과 글로벌 대시보드 10여 종 과제 리드, NAVER TV 개인화 API
 - Data Engineer (Back End 포함, 2018.10 – 2021.04): 음악 서비스(VIBE·LINE MUSIC·NOW) 글로벌 로그 시스템(하루 수억 건)을 KR·JP·NOW로 확장 ([글](/posts/log-collection-api/)), Spark Streaming으로 HDFS 적재 ([글](/posts/spark-streaming-to-hive/)), Spark·Hive 지표 배치 수십 개 ([글](/posts/pyspark-indicator-batch/)), 사용자 수백만 명의 연말 결산 데이터 ([글](/posts/year-end-recap-spark/))
 - 같은 기간 HBase 개인화 API와 Django 대시보드를 만들고, 노래방·내돈내듣 차트 신설과 LINE MUSIC 비디오 추천 개인화에 참여
 - Front End Developer (2016.12 – 2018.09): 블로그·포스트 스마트에디터 컴포넌트(React·MobX)
 
 ## 오픈소스
 
-2018년부터 50개 저장소에 PR 105개를 보냈고 48개가 머지됐습니다.
+2018년부터 50개 저장소에 PR 117개를 보냈고 48개가 머지됐습니다.
 
 - **Apache Superset** (머지 17건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 차트 캐시 만료 시각 표시, 대시보드 저장 시 viewer 유지, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
 - **Apache Airflow**: `TableauOperator` 템플릿 필드 ([글](/posts/airflow-tableau-template-fields/)), Helm 차트 release 이름 길이 수정 ([글](/posts/airflow-helm-release-name/)), UI의 긴 task 이름 표시 수정 ([글](/posts/airflow-long-task-names/))
 - **PyAthena**: Athena 복합 타입 파싱 수정 ([글](/posts/pyathena-complex-types/))
-- 리뷰 중: **Apache Flink** `flink run`이 S3 등 원격 URI의 잡 JAR를 받아 캐시 (FLINK-6405, 2017년 이슈) ([글](/posts/flink-cli-remote-jar/)) · **Apache Airflow** 스케줄러 멈춤 수정 2건 ([글](/posts/airflow-max-active-runs-deadlock/)), DAG 목록 제외 필터 ([글](/posts/airflow-dag-list-exclude/)) · **Apache Iceberg** Kafka Connect `id-columns` 대소문자 처리
+- 리뷰 중: **Apache Flink** `flink run`이 S3 등 원격 URI의 잡 JAR를 받아 캐시 (FLINK-6405, 2017년 이슈) ([글](/posts/flink-cli-remote-jar/)) · **Apache Airflow** 스케줄러 멈춤 수정 2건 ([글](/posts/airflow-max-active-runs-deadlock/)), DAG 목록 제외 필터 ([글](/posts/airflow-dag-list-exclude/)) · **Apache Iceberg** Kafka Connect `id-columns` 대소문자 처리 · **Apache Superset** 캐시 설정을 점검하는 `superset doctor` 명령 등 캐시 시리즈
 
 ## 사이드 프로젝트·글
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): Claude Code 세션을 k9s처럼 관리하는 터미널 UI (Go, Bubble Tea, tmux), Homebrew 배포, GitHub 별 40개
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI 데스크톱 앱 (Electron, React, TypeScript), 쓰기 전 자동 백업
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱(Windows·macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python, MCP), 허용 목록·전송 제한, GitHub 별 29개
+- [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱(Windows·macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python, MCP), 허용 목록·전송 제한, GitHub 별 30개
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE 창 탭에 git 브랜치와 Claude Code 에이전트 상태 표시, 탭 정렬·idle 프로젝트 잠재우기 (Java, IntelliJ Platform), JetBrains Marketplace 공개
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): `.gitignore` 문법의 `.indexignore` 파일로 인덱싱 제외 폴더를 정하는 JetBrains IDE 플러그인 (Java, IntelliJ Platform), 같은 기능인 내장 `.analysisignore` 매처 개선 PR을 intellij-community에 보냄
 - [mac-ops](https://github.com/seunggabi/mac-ops): 지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI (zsh, launchd), Homebrew 배포. 병렬 에이전트로 점검하는 Claude Code 스킬 [mac-optimize](https://github.com/seunggabi/mac-optimize)와 함께 공개
 - 웨일 브라우저 확장 3종(auto-skip, auto-refresh, clip-history): 광고 건너뛰기·자동 새로고침·클립보드 기록, 누적 사용자 6만 명 이상(2024-11 기준)
-- [기술 블로그](/) 100편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
+- [기술 블로그](/) 140편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
 
 ## 기술
 
