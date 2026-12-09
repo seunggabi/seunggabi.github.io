@@ -64,7 +64,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): JetBrains IDE plugin that excludes folders from indexing with a `.indexignore` file in `.gitignore` syntax (Java, IntelliJ Platform), plus a pull request to intellij-community that improves the built-in `.analysisignore` matcher
 - [mac-ops](https://github.com/seunggabi/mac-ops): macOS cleanup CLI that keeps removed files for 72 hours so they can be restored (zsh, launchd), shipped on Homebrew, released with [mac-optimize](https://github.com/seunggabi/mac-optimize), a Claude Code skill that checks the Mac with parallel agents
 - Three Whale browser extensions (auto-skip, auto-refresh, clip-history): skip ads, auto refresh and clipboard history, 60,000+ users in total (as of Nov 2024)
-- [Tech blog](https://seunggabi.github.io/), 150+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
+- [Tech blog](https://seunggabi.github.io/), 140+ posts: CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
 
 ## Skills
 

@@ -65,7 +65,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): `.gitignore` 문법의 `.indexignore` 파일로 인덱싱 제외 폴더를 정하는 JetBrains IDE 플러그인 (Java, IntelliJ Platform), 같은 기능인 내장 `.analysisignore` 매처 개선 PR을 intellij-community에 보냄
 - [mac-ops](https://github.com/seunggabi/mac-ops): 지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI (zsh, launchd), Homebrew 배포. 병렬 에이전트로 점검하는 Claude Code 스킬 [mac-optimize](https://github.com/seunggabi/mac-optimize)와 함께 공개
 - 웨일 브라우저 확장 3종(auto-skip, auto-refresh, clip-history): 광고 건너뛰기·자동 새로고침·클립보드 기록, 누적 사용자 6만 명 이상(2024-11 기준)
-- [기술 블로그](/) 150편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
+- [기술 블로그](/) 140편 이상: CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
 
 ## 기술
 
