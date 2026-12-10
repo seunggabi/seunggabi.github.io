@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261210c) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261210c)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261210d) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261210d)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 120개를 보냈고 53개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 50개 저장소에 PR 123개를 보냈고 54개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -41,6 +41,7 @@ title: Portfolio
 | Apache Superset | 캐시 시리즈 중 차트 메뉴에 캐시 만료 시각 표시([#47099](https://github.com/apache/superset/pull/47099)), 차트·데이터셋 설정에 캐시 timeout 0·-1 도움말([#47100](https://github.com/apache/superset/pull/47100)) | 2026-12 머지 | [#47099](https://github.com/apache/superset/pull/47099) |
 | Apache Superset | 캐시 시리즈 중 대시보드 헤더에 캐시된 차트 데이터의 나이 표시([#47101](https://github.com/apache/superset/pull/47101)), IN 필터 값 순서가 달라도 같은 캐시 항목을 쓰도록 해 히트율 개선([#47102](https://github.com/apache/superset/pull/47102)), 캐시 설정을 점검하는 `superset doctor` 명령([#47120](https://github.com/apache/superset/pull/47120)), 비동기 차트 데이터 조회의 캐시 재읽기를 이벤트 로그에 `async_read_back`으로 표시([#47176](https://github.com/apache/superset/pull/47176)) | 2026-12 머지 | [#47101](https://github.com/apache/superset/pull/47101) |
 | Apache Superset | 태그 엔티티 페이지에 viewer와 마지막 수정 시각 표시([#47049](https://github.com/apache/superset/pull/47049)) | 2026-12 머지 | [#47049](https://github.com/apache/superset/pull/47049) |
+| Apache Superset | Celery 워커가 실행한 비동기 차트 쿼리의 소요 시간을 이벤트 로그에 기록([#47178](https://github.com/apache/superset/pull/47178)) | 2026-12 머지 | [#47178](https://github.com/apache/superset/pull/47178) |
 | Apache Superset | SQL Lab에서 64비트를 넘는 정수가 JSON 파싱과 결과 표에서 자릿수를 잃지 않는지 회귀 테스트 추가([#47095](https://github.com/apache/superset/pull/47095)), 두 PR이 엇갈려 깨진 master `lint-frontend` 수정([#47110](https://github.com/apache/superset/pull/47110)) | 2026-12 머지 | [#47095](https://github.com/apache/superset/pull/47095) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
@@ -57,7 +58,7 @@ title: Portfolio
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)), 차트 데이터 이벤트 로그에 캐시·쿼리 정보 기록([#47121](https://github.com/apache/superset/pull/47121)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
-| Apache Superset | 캐시 관측: 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)), Celery 워커가 실행한 비동기 차트 쿼리의 소요 시간을 이벤트 로그에 기록([#47178](https://github.com/apache/superset/pull/47178)) | 리뷰 대기 | [#47177](https://github.com/apache/superset/pull/47177) |
+| Apache Superset | 캐시 관측: 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)) | 리뷰 대기 | [#47177](https://github.com/apache/superset/pull/47177) |
 | Apache Superset | `superset doctor` 확장: 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft | [#47181](https://github.com/apache/superset/pull/47181) |
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)), MCP 진입점 테스트에서 `FASTMCP_TRANSPORT`를 import 전에 설정하도록 수정([#47237](https://github.com/apache/superset/pull/47237)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267). 사전 합의 없이 보낸 PR이라 본문에 줄이거나 닫아도 된다고 적음 | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
