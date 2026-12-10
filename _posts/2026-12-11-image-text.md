@@ -1,6 +1,6 @@
 ---
 title: "웹 이미지 속 글자를 Live Text처럼 드래그해 복사하는 확장, Image Text"
-date: 2026-12-11 15:00:00 +0900
+date: 2026-12-11 01:10:00 +0900
 categories: [AI & Tooling, Browser Extension]
 tags: [open-source, chrome-extension, native-messaging, ocr, macos, windows, powershell, swift]
 description: "웹 페이지 이미지 속 글자를 드래그해 선택하고 복사하는 Chromium 확장 Image Text를 만들었다. OCR을 기기 안에서 돌리려고 native messaging host를 둔 이유, 인식한 글자를 페이지가 읽지 못하게 확장 출처 프레임에 올린 방법, Windows host에서 만난 두 문제를 정리했다."
