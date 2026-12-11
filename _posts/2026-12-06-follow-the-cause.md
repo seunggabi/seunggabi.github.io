@@ -17,11 +17,11 @@ Superset 차트에서 MAP 컬럼 값 일부가 NULL로 나왔다. 같은 테이�
 
 혼자 데이터 팀을 하다 보면 원인을 따라간 길이 내 코드 밖에서 끝날 때가 있다. 내가 짠 잡과 설정을 다 뒤져도 이상한 데가 없고, 마지막에 남는 건 남이 만든 라이브러리다.
 
-그 자리에서 고를 수 있는 건 둘이다. 내 쪽에 우회로를 만들거나, 그 코드를 고치거나. 나는 고치는 편이다. 원인이 거기 있으니 고칠 곳도 거기다.
+그럴 때 할 수 있는 건 둘이다. 내 쪽에 우회로를 만들거나, 그 코드를 고치거나. 나는 고치는 편이다.
 
 PyAthena에는 파싱을 포기하는 경로에서 `None` 대신 원래 문자열을 돌려주게 하는 PR([#763](https://github.com/pyathena-dev/PyAthena/pull/763))을 올렸다. 코드에는 "문자열로 두겠다"는 주석이 이미 달려 있었는데, 코드는 그렇게 하지 않고 있었다.
 
-## 우회로가 있던 자리
+## 우회로가 있을 때
 
 Superset에서 [마이크로초 정수 컬럼](/posts/superset-epoch-us/)으로 시계열 차트를 만들었을 때도 비슷했다. Datetime format에서 고를 수 있는 값이 초와 밀리초뿐이라 시간 필터가 깨졌다.
 
@@ -35,9 +35,9 @@ Superset에서 [마이크로초 정수 컬럼](/posts/superset-epoch-us/)으로 
 
 그중 하나가 가장 무거웠다. 일부 키만 검사에 걸리면 그 키만 조용히 빠진 dict가 나왔다. `None`은 뭔가 이상하다는 티라도 나지만, 일부만 남은 dict는 멀쩡해 보인다. 나는 그 경우를 생각하지 못했다.
 
-지적 네 개는 다음 날 커밋 하나로 반영했다. 결과가 완전히 파싱된 값이거나 손대지 않은 원래 문자열, 둘 중 하나만 되도록 규칙을 바꿨다. PR은 올린 지 하루 만인 2026년 9월 2일에 머지됐다. 시간으로는 앞의 Superset PR보다 먼저다.
+지적 네 개는 다음 날 커밋 하나로 반영했다. 파싱에 성공하면 값을, 실패하면 원래 문자열을 그대로 돌려주게 바꿨다. PR은 올린 지 하루 만인 2026년 9월 2일에 머지됐다. 시간으로는 앞의 Superset PR보다 먼저다.
 
-내 문제를 고치러 갔다가 나보다 그 코드를 오래 본 사람에게 내가 놓친 걸 배웠다. 이런 지적은 코드가 사는 곳에 가야 받을 수 있다.
+내 문제를 고치러 갔다가 나보다 그 코드를 오래 본 사람에게 내가 놓친 걸 배웠다. 내 쪽에서 우회했다면 받지 못했을 지적이다.
 
 ## 닫힌 PR 다음
 
@@ -47,10 +47,10 @@ databricks 저장소에 고친 PR([#349](https://github.com/databricks/iceberg-k
 
 거기서 멈출 수도 있었다. 대신 `apache/iceberg` main을 열어 봤더니 반만 고쳐져 있었다. NPE는 사라졌지만 식별자 컬럼 조회는 여전히 대소문자 옵션을 타지 않았다. 그 부분을 새 저장소에 다시 올렸다. 이번에는 새 옵션을 만들지 않고, 이미 있는 옵션이 식별자 컬럼에도 적용되게 했다.
 
-## 고친 자리에 남는 것
+## 고친 뒤에 남는 것
 
 내 쪽에서 우회하면 그 우회는 내 저장소에만 남는다. 다음에 같은 문제를 만난 사람은 처음부터 다시 따라가야 한다.
 
-원래 프로젝트에서 고치면 다른 사람이 그 자리를 지나간다. Airflow 스케줄러가 [queued run에서 멈추던 문제](/posts/airflow-max-active-runs-deadlock/)로 올린 PR([#77604](https://github.com/apache/airflow/pull/77604))에는 일주일 뒤 다른 사용자가 다른 버전에서 비슷한 현상을 봤다는 댓글을 남겼다. Spark에 [`config(map)`](/posts/spark-session-config-map/)이 들어가고([#37478](https://github.com/apache/spark/pull/37478)) 나흘 뒤에는 PySpark에도 같은 기능이 들어갔다([SPARK-40202](https://issues.apache.org/jira/browse/SPARK-40202)).
+원래 프로젝트에서 고치면 다른 사람도 그 수정을 만난다. Airflow 스케줄러가 [queued run에서 멈추던 문제](/posts/airflow-max-active-runs-deadlock/)로 올린 PR([#77604](https://github.com/apache/airflow/pull/77604))에는 일주일 뒤 다른 사용자가 다른 버전에서 비슷한 현상을 봤다는 댓글을 남겼다. Spark에 [`config(map)`](/posts/spark-session-config-map/)이 들어가고([#37478](https://github.com/apache/spark/pull/37478)) 나흘 뒤에는 PySpark에도 같은 기능이 들어갔다([SPARK-40202](https://issues.apache.org/jira/browse/SPARK-40202)).
 
 Iceberg에 다시 올린 [#19042](https://github.com/apache/iceberg/pull/19042)는 11월 20일부터 리뷰를 기다리고 있다.
