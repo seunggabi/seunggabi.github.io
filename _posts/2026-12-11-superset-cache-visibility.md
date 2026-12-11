@@ -119,7 +119,7 @@ Superset Discussions에 캐시와 쿼리 성능 로드맵 [#47175](https://githu
 
 `len({literal_kind(value) ...}) == 1` 조건은 모든 값의 타입이 같을 때만 정렬한다는 뜻이다. SQLAlchemy는 IN 바인드의 타입을 첫 값으로 정한다. 그래서 리터럴 바인드에서 `[1, 1.5]`는 `IN (1, 1)`로, `[1.5, 1]`은 `IN (1.5, 1)`로 렌더링된다. 문자열도 ASCII와 아닌 것을 다른 종류로 본다. SQL Server에서는 첫 값이 `Unicode`일 때만 `N'...'` 접두사가 붙기 때문이다. 순서가 바뀌었는지는 `==`가 아니라 정렬 키로 판단한다. 파이썬에서 `1 == 1.0 == True`라서다.
 
-더 조심한 쪽은 템플릿이다. 가상 데이터셋이나 사용자 SQL이 `{{ filter_values('country')[0] }}`처럼 값의 순서를 읽으면, 두 순서가 다른 SQL을 만든다. 이때는 캐시를 나눠 쓰면 안 된다. `_filter_value_order_may_matter()`가 참이면 정렬한 목록을 쓰지 않는다. 템플릿 처리가 켜져 있고 템플릿이 들어갈 수 있는 문장 중 하나라도 Jinja 태그(`{{`나 `{%`)를 담고 있으면 참이다. 사용자 템플릿 프로세서를 쓰거나, 시간 오프셋이 있거나, 차트를 원본으로 하는 주석 레이어가 있거나, 데이터소스가 `SqlaTable`이 아니거나, 이 검사 자체가 예외를 내도 참이다. 템플릿 쪽 판단은 `SqlaTable.filter_value_order_may_matter()`가 맡고, 맨 앞에서 기능 플래그를 본다.
+{% raw %}더 조심한 쪽은 템플릿이다. 가상 데이터셋이나 사용자 SQL이 `{{ filter_values('country')[0] }}`처럼 값의 순서를 읽으면, 두 순서가 다른 SQL을 만든다. 이때는 캐시를 나눠 쓰면 안 된다. `_filter_value_order_may_matter()`가 참이면 정렬한 목록을 쓰지 않는다. 템플릿 처리가 켜져 있고 템플릿이 들어갈 수 있는 문장 중 하나라도 Jinja 태그(`{{`나 `{%`)를 담고 있으면 참이다. 사용자 템플릿 프로세서를 쓰거나, 시간 오프셋이 있거나, 차트를 원본으로 하는 주석 레이어가 있거나, 데이터소스가 `SqlaTable`이 아니거나, 이 검사 자체가 예외를 내도 참이다. 템플릿 쪽 판단은 `SqlaTable.filter_value_order_may_matter()`가 맡고, 맨 앞에서 기능 플래그를 본다.{% endraw %}
 
 ```python
         if not is_feature_enabled("ENABLE_TEMPLATE_PROCESSING"):
@@ -207,7 +207,6 @@ $ echo $?
 같은 주제의 PR 가운데 아직 열려 있는 것도 많다. 이 글을 쓰는 시점(2026년 12월 11일)에 열려 있는 캐시 관련 PR은 다음과 같다. 설명은 PR 제목을 옮긴 것이다.
 
 - [apache/superset#47103](https://github.com/apache/superset/pull/47103) 차트 캐시 타임아웃 옆에 최근 캐시 사용량 표시
-- [apache/superset#47121](https://github.com/apache/superset/pull/47121) 차트 데이터 이벤트에 캐시와 쿼리 정보 기록
 - [apache/superset#47177](https://github.com/apache/superset/pull/47177) 기존 차트 캐시·쿼리 지표에 opt-in `chart_id` 태그
 - [apache/superset#47181](https://github.com/apache/superset/pull/47181) doctor: 레지스트리와 캐시 백엔드, 타임아웃, 정리(pruning) 검사
 - [apache/superset#47182](https://github.com/apache/superset/pull/47182) doctor: 차트 데이터 로그에서 피할 수 있었던 캐시 미스를 가진 차트 찾기
@@ -216,6 +215,8 @@ $ echo $?
 - [apache/superset#47185](https://github.com/apache/superset/pull/47185) MCP: 캐시 타임아웃과 요청 통계를 주는 `get_chart_performance`
 - [apache/superset#47188](https://github.com/apache/superset/pull/47188) doctor: 데이터셋·차트·데이터베이스 정의의 사용자별 캐시 키 검사
 - [apache/superset#47202](https://github.com/apache/superset/pull/47202) doctor: 변경 전 기간과 비교해 doctor 변경의 효과 재기
+
+차트 데이터 이벤트에 캐시와 쿼리 정보를 기록하는 [apache/superset#47121](https://github.com/apache/superset/pull/47121)은 2026-12-10 23:35(UTC)에 머지됐다.
 
 이 가운데 #47103, #47182, #47183, #47184, #47185, #47188, #47202는 draft다. 열려 있는 PR이라 머지 전에 내용이 바뀔 수 있다.
 
