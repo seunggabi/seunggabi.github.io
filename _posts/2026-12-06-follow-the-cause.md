@@ -37,7 +37,7 @@ Superset에서 [마이크로초 정수 컬럼](/posts/superset-epoch-us/)으로 
 
 지적 네 개는 다음 날 커밋 하나로 반영했다. 결과가 완전히 파싱된 값이거나 손대지 않은 원래 문자열, 둘 중 하나만 되도록 규칙을 바꿨다. PR은 올린 지 하루 만인 2026년 9월 2일에 머지됐다. 시간으로는 앞의 Superset PR보다 먼저다.
 
-내 문제를 고치러 갔다가 나보다 그 코드를 오래 본 사람에게 내가 놓친 걸 배웠다. 회사에는 같은 일을 하는 사람이 없으니, 이런 지적은 코드가 사는 곳에 가야 받을 수 있다.
+내 문제를 고치러 갔다가 나보다 그 코드를 오래 본 사람에게 내가 놓친 걸 배웠다. 이런 지적은 코드가 사는 곳에 가야 받을 수 있다.
 
 ## 닫힌 PR 다음
 
@@ -53,6 +53,4 @@ databricks 저장소에 고친 PR([#349](https://github.com/databricks/iceberg-k
 
 원래 프로젝트에서 고치면 다른 사람이 그 자리를 지나간다. Airflow 스케줄러가 [queued run에서 멈추던 문제](/posts/airflow-max-active-runs-deadlock/)로 올린 PR([#77604](https://github.com/apache/airflow/pull/77604))에는 일주일 뒤 다른 사용자가 다른 버전에서 비슷한 현상을 봤다는 댓글을 남겼다. Spark에 [`config(map)`](/posts/spark-session-config-map/)이 들어가고([#37478](https://github.com/apache/spark/pull/37478)) 나흘 뒤에는 PySpark에도 같은 기능이 들어갔다([SPARK-40202](https://issues.apache.org/jira/browse/SPARK-40202)).
 
-[말할 자격](/posts/right-to-speak/)에 모자라면 배운다고 적었다. 내가 배우는 길은 대개 이렇게 원인을 따라가는 쪽이다.
-
-Iceberg에 다시 올린 [#19042](https://github.com/apache/iceberg/pull/19042)는 11월 20일에 올렸고, 아직 리뷰를 기다리고 있다.
+Iceberg에 다시 올린 [#19042](https://github.com/apache/iceberg/pull/19042)는 11월 20일부터 리뷰를 기다리고 있다.
