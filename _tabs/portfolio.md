@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261211a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261211a)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212a)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 124개를 보냈고 56개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 50개 저장소에 PR 124개를 보냈고 60개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -44,6 +44,7 @@ title: Portfolio
 | Apache Superset | Celery 워커가 실행한 비동기 차트 쿼리의 소요 시간을 이벤트 로그에 기록([#47178](https://github.com/apache/superset/pull/47178)) | 2026-12 머지 | [#47178](https://github.com/apache/superset/pull/47178) |
 | Apache Superset | 차트 데이터 요청의 이벤트 로그에 DB 엔진, 캐시 나이, 쿼리 시간, 행 수 기록([#47121](https://github.com/apache/superset/pull/47121)) | 2026-12 머지 | [#47121](https://github.com/apache/superset/pull/47121) |
 | Apache Superset | SQL Lab에서 64비트를 넘는 정수가 JSON 파싱과 결과 표에서 자릿수를 잃지 않는지 회귀 테스트 추가([#47095](https://github.com/apache/superset/pull/47095)), 두 PR이 엇갈려 깨진 master `lint-frontend` 수정([#47110](https://github.com/apache/superset/pull/47110)) | 2026-12 머지 | [#47095](https://github.com/apache/superset/pull/47095) |
+| Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 2026-12 머지 | [#47326](https://github.com/apache/superset/pull/47326) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
@@ -62,8 +63,7 @@ title: Portfolio
 | Apache Superset | 캐시 관측: 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)) | 리뷰 대기 | [#47177](https://github.com/apache/superset/pull/47177) |
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
 | Apache Superset | Markdown 링크가 같은 대시보드를 가리키면 앱 안에서 네이티브 필터만 갱신([#47263](https://github.com/apache/superset/pull/47263)) | 리뷰 대기 | [#47263](https://github.com/apache/superset/pull/47263) |
-| Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 리뷰 대기 | [#47326](https://github.com/apache/superset/pull/47326) |
-| Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)), MCP 진입점 테스트에서 `FASTMCP_TRANSPORT`를 import 전에 설정하도록 수정([#47237](https://github.com/apache/superset/pull/47237)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
+| Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267). 사전 합의 없이 보낸 PR이라 본문에 줄이거나 닫아도 된다고 적음 | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
