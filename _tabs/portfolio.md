@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212a)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212b) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212b)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 124개를 보냈고 60개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 50개 저장소에 PR 124개를 보냈고 61개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -47,6 +47,7 @@ title: Portfolio
 | Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 2026-12 머지 | [#47326](https://github.com/apache/superset/pull/47326) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
+| Apache Airflow | Pools 화면이 슬롯 수 변화를 따라가도록 자동 새로고침 추가. `[api] auto_refresh_interval` 주기로 `GET /api/v2/pools`를 다시 부르고, 자동 새로고침을 끄면 멈추며, 슬롯이 하나도 쓰이지 않으면 10배 느리게 조회([#78609](https://github.com/apache/airflow/pull/78609)) | 2026-12 머지 | [#78609](https://github.com/apache/airflow/pull/78609) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
 | oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)), HUD 값을 `label:[value]`로 그려 더블클릭으로 값만 복사([#5307](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5307)) | 2026-02, 2026-12 머지 | [글](/posts/oh-my-claudecode-prs/) |

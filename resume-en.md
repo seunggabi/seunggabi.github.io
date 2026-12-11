@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261212a)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261212b)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -47,11 +47,11 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-124 pull requests to 50 repositories since 2018, 60 merged.
+124 pull requests to 50 repositories since 2018, 61 merged.
 
 - **Apache Superset** (28 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, async read-back marker and async query latency and DB engine, cache age, query time and row count on chart data requests in the event log, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
-- **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI
+- **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI; auto-refresh on the Pools page ([#78609](https://github.com/apache/airflow/pull/78609))
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
 - In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns` · **Apache Superset** cache usage stats, `chart_id` metric tags, `superset doctor` extensions (SIP #47258, under vote; admin Doctor page, apply and undo a suggested `cache_timeout`), in-app native filter updates for Markdown links, Snowflake query cost estimation, an MCP chart performance tool
 
