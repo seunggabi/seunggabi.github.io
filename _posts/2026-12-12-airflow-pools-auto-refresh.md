@@ -86,7 +86,7 @@ return pools?.some((pool) => pool.occupied_slots > 0 || pool.scheduled_slots > 0
 
 `scheduled` 상태 task는 `occupied_slots`에 들어가지 않는다. 그래서 사용 중 슬롯은 0인데 `scheduled_slots`만 0보다 큰 풀이 있을 수 있다. 이 풀이 있어도 3초 주기로 다시 부른다.
 
-10배라는 비율은 새로 만든 값이 아니다. `useAutoRefresh` 안에는 실행 중이거나 대기 중인 DAG run이 없으면 새로고침 주기를 10배로 늘리는 로직이 이미 있다. 그 코드의 주석도 run이 있으면 3초, 없으면 30초를 예로 든다. 다만 그 확인(`checkPendingRuns`)을 켜면 DAG run 개수를 묻는 요청이 하나 더 나간다. 대시보드 풀 요약 카드가 이 방식을 쓴다. Pools 페이지는 풀 응답 자체로 판단하니 요청 수가 늘지 않는다.
+10배라는 비율은 새로 만든 값이 아니다. `useAutoRefresh`에 `checkPendingRuns`를 켜면 훅이 실행 중이거나 대기 중인 DAG run 개수를 묻는 요청을 따로 보낸다. 이 요청은 run이 있으면 설정 주기로, 없으면 10배 느리게 다시 나간다. 그 코드의 주석도 3초와 30초를 예로 든다. run이 없는 동안 훅은 `false`를 돌려주므로 화면의 데이터는 다시 부르지 않는다. 대시보드 풀 요약 카드가 이 방식을 쓴다. Pools 페이지는 요청을 하나 더 보내지 않고 풀 응답 자체로 판단한다.
 
 테스트는 `getPoolsRefetchInterval.test.ts`에 넣었다. 세 개의 `it`에서 위 표의 세 줄을 확인한다. 사용 중 슬롯이 있을 때와 `scheduled_slots`만 있을 때는 3000, 빈 풀과 `undefined` 목록은 30000, `interval`이 `false`면 `false`다.
 
