@@ -45,4 +45,4 @@ airflow-maintenance-dags에 보낸 #135는 2023년 6월에 열었다. 2026년 11
 
 2022년부터는 일하면서 쓰는 도구로 옮겨 갔다. Airflow, Spark, Compose였다. 올해는 Superset, Iceberg, PyAthena에 보냈다.
 
-닫힌 PR들 때문인지는 잘라 말하지 못하겠지만, 요즘은 PR을 이렇게 보낸다. IntelliJ에 보낸 PR 본문에는 사전 합의 없이 보낸 PR이라 줄이거나 닫아도 된다고 적었다. Superset에서는 내려받을 때 사유를 받는 기능을 먼저 SIP-230으로 써서 dev@ 투표를 통과시켰고, 구현 PR은 그 뒤에 보내 12월에 머지됐다. Flink에는 dev@ 논의가 이어지는 동안 PR을 draft로 열어 두었다.
+닫힌 PR들 때문인지는 잘라 말하지 못하겠지만, 요즘은 PR을 이렇게 보낸다. IntelliJ에 보낸 PR 본문에는 사전 합의 없이 보낸 PR이라 줄이거나 닫아도 된다고 적었다. Superset에서는 내려받을 때 사유를 받는 기능의 PR에 리뷰어가 SIP를 먼저 열어 달라고 하자, 다음 날 SIP-230을 써서 dev@ 투표를 거쳤다. 구현 PR은 12월에 머지됐다. Flink에는 dev@ 논의가 이어지는 동안 PR을 draft로 열어 두었다.
