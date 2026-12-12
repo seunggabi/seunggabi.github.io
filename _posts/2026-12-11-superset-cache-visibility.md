@@ -207,7 +207,6 @@ $ echo $?
 같은 주제의 PR 가운데 아직 열려 있는 것도 많다. 이 글을 쓰는 시점(2026년 12월 11일)에 열려 있는 캐시 관련 PR은 다음과 같다. 설명은 PR 제목을 옮긴 것이다.
 
 - [apache/superset#47103](https://github.com/apache/superset/pull/47103) 차트 캐시 타임아웃 옆에 최근 캐시 사용량 표시
-- [apache/superset#47177](https://github.com/apache/superset/pull/47177) 기존 차트 캐시·쿼리 지표에 opt-in `chart_id` 태그
 - [apache/superset#47181](https://github.com/apache/superset/pull/47181) doctor: 레지스트리와 캐시 백엔드, 타임아웃, 정리(pruning) 검사
 - [apache/superset#47182](https://github.com/apache/superset/pull/47182) doctor: 차트 데이터 로그에서 피할 수 있었던 캐시 미스를 가진 차트 찾기
 - [apache/superset#47183](https://github.com/apache/superset/pull/47183) doctor: 관리자 Doctor 페이지, REST API, 검토용 내보내기
@@ -216,7 +215,7 @@ $ echo $?
 - [apache/superset#47188](https://github.com/apache/superset/pull/47188) doctor: 데이터셋·차트·데이터베이스 정의의 사용자별 캐시 키 검사
 - [apache/superset#47202](https://github.com/apache/superset/pull/47202) doctor: 변경 전 기간과 비교해 doctor 변경의 효과 재기
 
-차트 데이터 이벤트에 캐시와 쿼리 정보를 기록하는 [apache/superset#47121](https://github.com/apache/superset/pull/47121)은 2026-12-10 23:35(UTC)에 머지됐다.
+차트 데이터 이벤트에 캐시와 쿼리 정보를 기록하는 [apache/superset#47121](https://github.com/apache/superset/pull/47121)은 2026-12-10 23:35(UTC)에, 기존 차트 캐시·쿼리 지표에 opt-in `chart_id` 태그를 붙이는 [apache/superset#47177](https://github.com/apache/superset/pull/47177)은 2026-12-12 07:16(UTC)에 머지됐다.
 
 이 가운데 #47103, #47182, #47183, #47184, #47185, #47188, #47202는 draft다. 열려 있는 PR이라 머지 전에 내용이 바뀔 수 있다.
 
@@ -244,4 +243,4 @@ $ echo $?
 
 ## English summary
 
-Seven of my cache-related pull requests were merged into Apache Superset between December 8 and 10, 2026 (UTC). The dashboard chart menu now shows when a cached result expires, using the timeout the entry was stored with, and the dashboard header can show how old the cached data is. The chart and dataset help texts now explain that a timeout of 0 means no expiry. Cache keys no longer depend on the order of IN filter values, unless a template could read that order. A new `superset doctor` command checks the cache configuration without opening connections. With async queries, the read-back request is marked in the event log, and the worker logs the query latency of each cache miss. Follow-up pull requests are still open.
+Seven of my cache-related pull requests were merged into Apache Superset between December 8 and 10, 2026 (UTC). The dashboard chart menu now shows when a cached result expires, using the timeout the entry was stored with, and the dashboard header can show how old the cached data is. The chart and dataset help texts now explain that a timeout of 0 means no expiry. Cache keys no longer depend on the order of IN filter values, unless a template could read that order. A new `superset doctor` command checks the cache configuration without opening connections. With async queries, the read-back request is marked in the event log, and the worker logs the query latency of each cache miss. Of the follow-up pull requests, [#47177](https://github.com/apache/superset/pull/47177), which adds opt-in `chart_id` tags to the existing chart cache and query metrics, was merged on December 12, 2026 (UTC). The rest are still open.

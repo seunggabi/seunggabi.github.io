@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212d) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212d)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212e) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212e)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 55개 저장소에 PR 136개를 보냈고 63개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 55개 저장소에 PR 136개를 보냈고 64개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -40,7 +40,7 @@ title: Portfolio
 | Apache Superset | 목록 화면 열 너비를 끌어서 조절하는 기능([#46632](https://github.com/apache/superset/pull/46632)), 태그를 여러 개 고르고 AND로 거르는 필터([#46630](https://github.com/apache/superset/pull/46630)) | 2026-12 머지 | [#46630](https://github.com/apache/superset/pull/46630) |
 | Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정([#46239](https://github.com/apache/superset/pull/46239)). 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 2026-12 머지 | [글](/posts/superset-dashboard-viewers-on-save/) |
 | Apache Superset | 캐시 시리즈 중 차트 메뉴에 캐시 만료 시각 표시([#47099](https://github.com/apache/superset/pull/47099)), 차트·데이터셋 설정에 캐시 timeout 0·-1 도움말([#47100](https://github.com/apache/superset/pull/47100)) | 2026-12 머지 | [#47099](https://github.com/apache/superset/pull/47099) |
-| Apache Superset | 캐시 시리즈 중 대시보드 헤더에 캐시된 차트 데이터의 나이 표시([#47101](https://github.com/apache/superset/pull/47101)), IN 필터 값 순서가 달라도 같은 캐시 항목을 쓰도록 해 히트율 개선([#47102](https://github.com/apache/superset/pull/47102)), 캐시 설정을 점검하는 `superset doctor` 명령([#47120](https://github.com/apache/superset/pull/47120)), 비동기 차트 데이터 조회의 캐시 재읽기를 이벤트 로그에 `async_read_back`으로 표시([#47176](https://github.com/apache/superset/pull/47176)) | 2026-12 머지 | [#47101](https://github.com/apache/superset/pull/47101) |
+| Apache Superset | 캐시 시리즈 중 대시보드 헤더에 캐시된 차트 데이터의 나이 표시([#47101](https://github.com/apache/superset/pull/47101)), IN 필터 값 순서가 달라도 같은 캐시 항목을 쓰도록 해 히트율 개선([#47102](https://github.com/apache/superset/pull/47102)), 캐시 설정을 점검하는 `superset doctor` 명령([#47120](https://github.com/apache/superset/pull/47120)), 비동기 차트 데이터 조회의 캐시 재읽기를 이벤트 로그에 `async_read_back`으로 표시([#47176](https://github.com/apache/superset/pull/47176)), 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)) | 2026-12 머지 | [#47101](https://github.com/apache/superset/pull/47101) |
 | Apache Superset | 태그 엔티티 페이지에 viewer와 마지막 수정 시각 표시([#47049](https://github.com/apache/superset/pull/47049)) | 2026-12 머지 | [#47049](https://github.com/apache/superset/pull/47049) |
 | Apache Superset | Celery 워커가 실행한 비동기 차트 쿼리의 소요 시간을 이벤트 로그에 기록([#47178](https://github.com/apache/superset/pull/47178)) | 2026-12 머지 | [#47178](https://github.com/apache/superset/pull/47178) |
 | Apache Superset | 차트 데이터 요청의 이벤트 로그에 DB 엔진, 캐시 나이, 쿼리 시간, 행 수 기록([#47121](https://github.com/apache/superset/pull/47121)) | 2026-12 머지 | [#47121](https://github.com/apache/superset/pull/47121) |
@@ -62,7 +62,6 @@ title: Portfolio
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
-| Apache Superset | 캐시 관측: 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)) | 리뷰 대기 | [#47177](https://github.com/apache/superset/pull/47177) |
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
 | Apache Superset | Markdown 링크가 같은 대시보드를 가리키면 앱 안에서 네이티브 필터만 갱신([#47263](https://github.com/apache/superset/pull/47263)) | 리뷰 대기 | [#47263](https://github.com/apache/superset/pull/47263) |
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
