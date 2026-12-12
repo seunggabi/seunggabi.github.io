@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 50개 저장소에 PR 124개를 보냈고 61개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 53개 저장소에 PR 133개를 보냈고 62개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -46,6 +46,7 @@ title: Portfolio
 | Apache Superset | SQL Lab에서 64비트를 넘는 정수가 JSON 파싱과 결과 표에서 자릿수를 잃지 않는지 회귀 테스트 추가([#47095](https://github.com/apache/superset/pull/47095)), 두 PR이 엇갈려 깨진 master `lint-frontend` 수정([#47110](https://github.com/apache/superset/pull/47110)) | 2026-12 머지 | [글](/posts/superset-bigint-regression-tests/) |
 | Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 2026-12 머지 | [글](/posts/superset-flaky-tests/) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
+| Apache Pinot | 두 PR이 엇갈려 master의 `pinot-core` 테스트 컴파일을 깨뜨린 `GroupByWithoutOrderByQueriesTest`를 새 API(`SegmentIndexCreationDriver`)로 수정([#20543](https://github.com/apache/pinot/pull/20543)) | 2026-12 머지 | [#20543](https://github.com/apache/pinot/pull/20543) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | Pools 화면이 슬롯 수 변화를 따라가도록 자동 새로고침 추가. `[api] auto_refresh_interval` 주기로 `GET /api/v2/pools`를 다시 부르고, 자동 새로고침을 끄면 멈추며, 슬롯이 하나도 쓰이지 않으면 10배 느리게 조회([#78609](https://github.com/apache/airflow/pull/78609)) | 2026-12 머지 | [글](/posts/airflow-pools-auto-refresh/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
