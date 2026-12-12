@@ -4,6 +4,7 @@ date: 2026-12-18 09:00:00 +0900
 categories: [Career, Essay]
 tags: [essay]
 hidden: true
+published: false
 description: "한 자리에 집중하고 레버리지를 얹었다가 거의 다 잃었다. 그 일로 내 오래된 버릇을 알아본 개인적인 기록이고, 투자 조언은 담지 않았다."
 ---
 
