@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261212c)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261212d)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
 
@@ -47,9 +47,9 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-133 pull requests to 53 repositories since 2018, 62 merged.
+136 pull requests to 55 repositories since 2018, 63 merged.
 
-- **Apache Superset** (28 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, async read-back marker and async query latency and DB engine, cache age, query time and row count on chart data requests in the event log, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
+- **Apache Superset** (29 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, async read-back marker and async query latency and DB engine, cache age, query time and row count on chart data requests in the event log, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI; auto-refresh on the Pools page ([#78609](https://github.com/apache/airflow/pull/78609))
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix

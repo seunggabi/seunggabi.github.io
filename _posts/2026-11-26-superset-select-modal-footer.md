@@ -95,7 +95,7 @@ _처음 PR에서 Done을 누른 화면. Done은 지금 [#46717](https://github.c
 | 모달 안 빈 곳 클릭 | 닫힘 | 유지 |
 | 모달 바깥 클릭 | - | 닫힘 |
 
-[#46717](https://github.com/apache/superset/pull/46717) 브랜치에서도 결과는 같았다. 닫는 방법은 이미 있다. 다만 Esc를 한 번 더 누르거나 모달 바깥을 누르면 저장하지 않은 채 모달이 닫힌다. Done은 이 동작을 바꾸지 않고, 화면에 보이는 닫기 버튼을 하나 더할 뿐이다. [#46717](https://github.com/apache/superset/pull/46717)은 이 글을 고치는 시점에 아직 열려 있다.
+[#46717](https://github.com/apache/superset/pull/46717) 브랜치에서도 결과는 같았다. 닫는 방법은 이미 있다. 다만 Esc를 한 번 더 누르거나 모달 바깥을 누르면 저장하지 않은 채 모달이 닫힌다. Done은 이 동작을 바꾸지 않고, 화면에 보이는 닫기 버튼을 하나 더할 뿐이다. 리뷰를 거쳐 Done은 모달 안의 멀티 셀렉트에만 붙이기로 했다. 모달 밖에서는 Esc와 바깥 클릭으로 충분하니 화면이 그대로다. [#46717](https://github.com/apache/superset/pull/46717)은 2026년 12월 12일(한국 시간)에 머지됐다.
 
 Done은 마우스용이다. Tab을 누르면 포커스가 Done에 닿기 전에 팝업이 닫히는데, 기존 Select all, Clear도 같다.
 
@@ -108,7 +108,7 @@ Done은 마우스용이다. Tab을 누르면 포커스가 Done에 닿기 전에 
 [#46717](https://github.com/apache/superset/pull/46717)의 `popupFooter.test.tsx`는 Select와 AsyncSelect 각각에서 이런 것을 본다.
 
 - Done이 팝업을 닫고 선택을 유지하는지
-- 단일 선택에는 Done이 없는지
+- 모달 밖 멀티 셀렉트와 단일 선택에는 Done이 없는지
 - 닫은 뒤 클릭이나 입력으로 다시 열리는지
 - prop이나 antd context로 disabled가 되면 닫히고, 다시 켜도 닫혀 있는지
 
@@ -136,4 +136,4 @@ Found 2292 warnings and 1 error.
 
 ## English summary
 
-In Superset's user edit modal, the Roles multi-select dropdown covered the Cancel and Save buttons. Inside a modal, the popup renders in the modal container, which also holds the footer. The popup stays inside the viewport, so antd never flips it. My PR [#46572](https://github.com/apache/superset/pull/46572) measures the space between the select and the footer when the popup opens. If the popup does not fit below and there is more room above, it opens upward. I measure the direction only once per open, so the list does not jump while someone picks options. The PR is merged. At first it also added a Done button to multi-select popups. A reviewer suggested a split, so Done moved to [#46717](https://github.com/apache/superset/pull/46717), which is still open. A lint error on master blocked CI, so I fixed it in [#46582](https://github.com/apache/superset/pull/46582), which is now merged.
+In Superset's user edit modal, the Roles multi-select dropdown covered the Cancel and Save buttons. Inside a modal, the popup renders in the modal container, which also holds the footer. The popup stays inside the viewport, so antd never flips it. My PR [#46572](https://github.com/apache/superset/pull/46572) measures the space between the select and the footer when the popup opens. If the popup does not fit below and there is more room above, it opens upward. I measure the direction only once per open, so the list does not jump while someone picks options. The PR is merged. At first it also added a Done button to multi-select popups. A reviewer suggested a split, so Done moved to [#46717](https://github.com/apache/superset/pull/46717). After review it shows only inside modals, and it is now merged. A lint error on master blocked CI, so I fixed it in [#46582](https://github.com/apache/superset/pull/46582), which is now merged.

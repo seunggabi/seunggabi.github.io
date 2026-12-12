@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212c) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212c)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212d) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212d)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 53개 저장소에 PR 133개를 보냈고 62개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 55개 저장소에 PR 136개를 보냈고 63개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -35,6 +35,7 @@ title: Portfolio
 | Apache Superset | 두 PR이 엇갈려 master 린트를 깨뜨린 `redux-mock-store` import 이름 수정 | 2026-11 머지 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | ag-grid 표 pager 포커스 복구와 antd 6.7 테스트 수정([#46669](https://github.com/apache/superset/pull/46669)), 번역 템플릿의 python-format 오탐 수정([#46647](https://github.com/apache/superset/pull/46647)), 범위 필터 연쇄 초기화 테스트 정리([#46633](https://github.com/apache/superset/pull/46633)) | 2026-11 머지 | [#46669](https://github.com/apache/superset/pull/46669) |
 | Apache Superset | 모달 안 Select 드롭다운이 Save 버튼을 덮지 않게 푸터까지 남은 공간을 보고 위로 열도록 수정([#46572](https://github.com/apache/superset/pull/46572)) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
+| Apache Superset | 모달 안 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리했고, 리뷰를 거쳐 모달 안에서만 보이게 함([#46717](https://github.com/apache/superset/pull/46717)) | 2026-12 머지 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 목록 화면 태그 칩의 이름이 길면 20자에서 고정으로 자르던 것을 칩 너비에 맞춰 말줄임표로 바꾸고, 닫기 아이콘은 잘리지 않게 이름 쪽에만 적용([#46631](https://github.com/apache/superset/pull/46631)) | 2026-12 머지 | [#46631](https://github.com/apache/superset/pull/46631) |
 | Apache Superset | 목록 화면 열 너비를 끌어서 조절하는 기능([#46632](https://github.com/apache/superset/pull/46632)), 태그를 여러 개 고르고 AND로 거르는 필터([#46630](https://github.com/apache/superset/pull/46630)) | 2026-12 머지 | [#46630](https://github.com/apache/superset/pull/46630) |
 | Apache Superset | 대시보드를 편집 모드에서 저장할 때 viewer 지정이 사라지던 문제 수정([#46239](https://github.com/apache/superset/pull/46239)). 같은 버그를 고치던 다른 기여자가 테스트 후 확인 | 2026-12 머지 | [글](/posts/superset-dashboard-viewers-on-save/) |
@@ -60,7 +61,6 @@ title: Portfolio
 |---|---|---|---|
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
-| Apache Superset | 멀티 셀렉트 팝업에 닫기 버튼(Done) 추가. [#46572](https://github.com/apache/superset/pull/46572)에서 분리([#46717](https://github.com/apache/superset/pull/46717)) | 리뷰 중 | [글](/posts/superset-select-modal-footer/) |
 | Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
 | Apache Superset | 캐시 관측: 기존 캐시·쿼리 메트릭에 선택형 `chart_id` 태그([#47177](https://github.com/apache/superset/pull/47177)) | 리뷰 대기 | [#47177](https://github.com/apache/superset/pull/47177) |
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
