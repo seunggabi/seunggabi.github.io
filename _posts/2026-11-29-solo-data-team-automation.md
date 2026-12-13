@@ -17,7 +17,7 @@ _[플랫폼 지도](/posts/data-platform-map/)에서 개발·운영 도구를 �
 
 ```mermaid
 flowchart LR
-    SL["Slack 요청"] --> BOT["Slack 요청 봇 봇"] --> T["Notion 티켓"]
+    SL["Slack 요청"] --> BOT["Slack 요청 봇"] --> T["Notion 티켓"]
     T --> CC["Claude Code 커맨드"]
     KB["검증한 SQL 예시"] -.-> CC
     CC --> PR["PR"]

@@ -27,7 +27,7 @@ JSON에는 정수와 실수의 구분이 없고, 브라우저의 `JSON.parse`는
 
 ## 29자리 값은 어디서 깨지나
 
-깨지는 곳은 `parseResponse.ts`에서 `BigNumber`를 `BigInt`로 바꾸는 줄이다. 6.1.0에서는 `BigInt(value)`였다. `BigInt()`에 객체를 넘기면 문자열로 바꾼 뒤 정수 리터럴로 파싱한다. 정수 리터럴에는 `e+28` 같은 지수 표기가 없으므로 `SyntaxError`가 난다. 그리고 bignumber.js의 `toString()`은 자릿수가 많아지면 지수 표기를 쓴다. 기준은 `EXPONENTIAL_AT` 설정이고 기본값은 `[-7, 21]`이다. 지수가 21 이상, 정수로 치면 22자리부터 지수 표기가 된다. `toFixed()`는 인자 없이 부르면 항상 일반 표기를 돌려준다. 아래 표는 Superset lockfile에 고정된 bignumber.js 9.1.2에서 나온 값이다.
+깨지는 곳은 `parseResponse.ts`에서 `BigNumber`를 `BigInt`로 바꾸는 줄이다. 6.1.0에서는 `BigInt(value)`였다. `BigInt()`에 객체를 넘기면 문자열로 바꾼 뒤 정수 리터럴로 파싱한다. 정수 리터럴에는 `e+28` 같은 지수 표기가 없으므로 `SyntaxError`가 난다. 그런데 bignumber.js의 `toString()`은 자릿수가 많아지면 지수 표기를 쓴다. 기준은 `EXPONENTIAL_AT` 설정이고 기본값은 `[-7, 21]`이다. 지수가 21 이상, 정수로 치면 22자리부터 지수 표기가 된다. `toFixed()`는 인자 없이 부르면 항상 일반 표기를 돌려준다. 아래 표는 Superset lockfile에 고정된 bignumber.js 9.1.2에서 나온 값이다.
 
 | 값 | 자릿수 | `toString()` | `toFixed()` |
 |---|---|---|---|
@@ -94,7 +94,7 @@ expect(json.rows[0].object_id).toBe(
 
 ### 큰 정수를 문자열로 두자는 안은 어떻게 됐나
 
-이슈 스레드에서도 나온 방향이다. 파서가 BigInt를 만들지 말고 10진 문자열로 두자는 제안에 메인테이너가 동의했고, 그 방향을 담은 PR도 있었지만 머지되지 않고 닫혔다. master의 파서는 지금도 `BigInt`를 돌려주고, 새 테스트는 그 현재 동작을 고정한다. 문자열로 설계를 바꾸면 `toBe(BigInt(...))` 단언도 같이 바뀌어야 한다.
+이슈 스레드에서도 나온 방향이다. 파서가 BigInt를 만들지 말고 10진 문자열로 두자는 제안에 메인테이너가 동의했고, 그 방향을 담은 PR([#44044](https://github.com/apache/superset/pull/44044))도 있었지만 머지되지 않고 닫혔다. master의 파서는 지금도 `BigInt`를 돌려주고, 새 테스트는 그 현재 동작을 고정한다. 문자열로 설계를 바꾸면 `toBe(BigInt(...))` 단언도 같이 바뀌어야 한다.
 
 ### 차트에서는 큰 수가 안전한가
 

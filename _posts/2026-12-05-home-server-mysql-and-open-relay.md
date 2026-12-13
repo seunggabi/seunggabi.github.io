@@ -4,7 +4,7 @@ date: 2026-12-05 19:30:00 +0900
 categories: [Platform & Infra, Security]
 tags: [security, mysql, postfix, wsl, docker, windows-firewall, retrospective]
 mermaid: true
-description: "Windows·WSL2·Docker 집 서버에서 외부에 열린 MySQL과 오픈 릴레이가 된 postfix를 찾았다. 에러 로그만으로 시도 규모와 침입 여부를 가늠한 방법, netsh portproxy가 출발지 IP를 사설 주소로 바꾼 원인, WSL 연결을 끊지 않고 막은 방법을 정리한다."
+description: "집 서버에서 외부에 열린 MySQL과 오픈 릴레이가 된 postfix를 찾았다. 에러 로그로 시도 규모와 침입 여부를 가늠한 방법, portproxy가 출발지 IP를 바꾼 원인, WSL 연결을 끊지 않고 막은 방법을 정리한다."
 ---
 
 집에 있는 Windows PC에서 WSL2 Ubuntu와 Docker로 봇 몇 개와 웹사이트, 메일 서버를 돌린다. 악성코드 점검부터 했다. Defender 빠른 검사와 전체 검사 모두 탐지 0건이었고, 자동 실행 항목과 예약 작업, 서비스 서명도 깨끗했다. 이상한 것은 MySQL 에러 로그에 있었다.

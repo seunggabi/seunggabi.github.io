@@ -5,10 +5,10 @@ order: 2
 title: Portfolio
 ---
 
-데이터 엔지니어입니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
+데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212f) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261212f)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261214a) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261214a)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -47,26 +47,26 @@ title: Portfolio
 | Apache Superset | SQL Lab에서 64비트를 넘는 정수가 JSON 파싱과 결과 표에서 자릿수를 잃지 않는지 회귀 테스트 추가([#47095](https://github.com/apache/superset/pull/47095)), 두 PR이 엇갈려 깨진 master `lint-frontend` 수정([#47110](https://github.com/apache/superset/pull/47110)) | 2026-12 머지 | [글](/posts/superset-bigint-regression-tests/) |
 | Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 2026-12 머지 | [글](/posts/superset-flaky-tests/) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
-| Apache Pinot | 두 PR이 엇갈려 master의 `pinot-core` 테스트 컴파일을 깨뜨린 `GroupByWithoutOrderByQueriesTest`를 새 API(`SegmentIndexCreationDriver`)로 수정([#20543](https://github.com/apache/pinot/pull/20543)) | 2026-12 머지 | [#20543](https://github.com/apache/pinot/pull/20543) |
-| Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
-| PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | Apache Airflow | Pools 화면이 슬롯 수 변화를 따라가도록 자동 새로고침 추가. `[api] auto_refresh_interval` 주기로 `GET /api/v2/pools`를 다시 부르고, 자동 새로고침을 끄면 멈추며, 슬롯이 하나도 쓰이지 않으면 10배 느리게 조회([#78609](https://github.com/apache/airflow/pull/78609)) | 2026-12 머지 | [글](/posts/airflow-pools-auto-refresh/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
+| Apache Pinot | 두 PR이 엇갈려 master의 `pinot-core` 테스트 컴파일을 깨뜨린 `GroupByWithoutOrderByQueriesTest`를 새 API(`SegmentIndexCreationDriver`)로 수정([#20543](https://github.com/apache/pinot/pull/20543)) | 2026-12 머지 | [#20543](https://github.com/apache/pinot/pull/20543) |
+| Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
+| PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)), HUD 값을 `label:[value]`로 그려 더블클릭으로 값만 복사([#5307](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5307)) | 2026-02, 2026-12 머지 | [글](/posts/oh-my-claudecode-prs/) |
-| Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안 | 저장소 이관으로 닫음 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
 
 진행 중인 제안도 있습니다.
 
 | 프로젝트 | 내용 | 상태 | 글 |
 |---|---|---|---|
 | Apache Iceberg | Kafka Connect id-columns 조회에 대소문자 무시 옵션 적용, 에러 메시지 보강 | 리뷰 대기 | [#19042](https://github.com/apache/iceberg/pull/19042) |
+| Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안. 위 #19042로 이어짐 | 저장소 이관으로 닫힘 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
 | Apache Superset | Markdown 링크가 같은 대시보드를 가리키면 앱 안에서 네이티브 필터만 갱신([#47263](https://github.com/apache/superset/pull/47263)) | 리뷰 대기 | [#47263](https://github.com/apache/superset/pull/47263) |
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
-| IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267). 사전 합의 없이 보낸 PR이라 본문에 줄이거나 닫아도 된다고 적음 | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
+| IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
 | AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |

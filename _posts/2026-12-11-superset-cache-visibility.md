@@ -3,7 +3,7 @@ title: "Superset 차트 캐시를 보이게 만든 PR 일곱 개"
 date: 2026-12-11 09:00:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, cache, python, react, celery]
-description: "Superset 대시보드의 캐시된 결과가 언제 것인지, 언제 만료되는지, 설정이 맞는지를 알 수 없던 문제와 IN 필터 값 순서 때문에 캐시를 나눠 쓰지 못하던 문제를 PR 일곱 개로 나눠 고쳤다. 화면 표시, 캐시 키, superset doctor, 비동기 쿼리 이벤트 로그를 코드로 정리한다."
+description: "Superset 캐시가 언제 것이고 언제 만료되는지, 설정이 맞는지 알 수 없던 문제와 IN 필터 값 순서로 캐시가 갈라지던 문제를 PR 일곱 개로 고쳤다. 화면 표시, 캐시 키, doctor, 이벤트 로그를 정리한다."
 ---
 
 2026년 12월 8일부터 10일(UTC) 사이에 apache/superset에 캐시 관련 PR 일곱 개가 머지됐다. 모두 결과 캐시(차트 쿼리 결과를 저장해 두었다가 같은 요청에 다시 내주는 것)를 다룬다. 기능 하나를 크게 넣은 것이 아니라, 캐시를 둘러싼 "알 수 없다"를 하나씩 줄이는 작은 변경들이다.

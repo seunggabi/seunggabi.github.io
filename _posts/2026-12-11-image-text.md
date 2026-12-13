@@ -3,7 +3,7 @@ title: "웹 이미지 속 글자를 Live Text처럼 드래그해 복사하는 �
 date: 2026-12-11 01:10:00 +0900
 categories: [AI & Tooling, Browser Extension]
 tags: [open-source, chrome-extension, native-messaging, ocr, macos, windows, powershell, swift]
-description: "웹 페이지 이미지 속 글자를 드래그해 선택하고 복사하는 Chromium 확장 Image Text를 만들었다. OCR을 기기 안에서 돌리려고 native messaging host를 둔 이유, 인식한 글자를 페이지가 읽지 못하게 확장 출처 프레임에 올린 방법, Windows host에서 만난 두 문제를 정리했다."
+description: "웹 페이지 이미지 속 글자를 드래그해 복사하는 Chromium 확장 Image Text를 만들었다. native messaging host를 둔 이유, 글자를 페이지가 읽지 못하게 한 방법, Windows host의 두 문제를 정리했다."
 ---
 
 macOS에서는 사진 속 글자를 드래그해 복사할 수 있다. Live Text라는 기능이다. 그런데 브라우저에 떠 있는 웹 페이지의 이미지에서는 이게 되지 않는다. 배너, 캡처 화면, 프로필 배경 사진 속 글자를 옮기려면 손으로 다시 쳐야 한다.

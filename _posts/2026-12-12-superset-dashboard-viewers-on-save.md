@@ -3,7 +3,7 @@ title: "Superset 대시보드를 편집 모드에서 저장하면 뷰어가 빠�
 date: 2026-12-12 05:30:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, react, typescript, frontend, access-control]
-description: "ENABLE_VIEWERS를 켠 Superset에서 대시보드 편집 모드의 속성 창으로 바꾼 뷰어가 저장 요청에 실리지 않았다. 값이 떨어진 세 곳을 모두 고쳤고, 값이 없을 때는 빈 배열 대신 키를 빼서 보낸다. 같은 버그를 고치던 기여자가 직접 테스트해 맞다고 확인했다."
+description: "ENABLE_VIEWERS를 켠 Superset에서 편집 모드 속성 창으로 바꾼 뷰어가 저장 요청에 실리지 않던 문제를, 값이 떨어진 세 곳을 모두 고쳐 해결했다."
 image:
   path: /assets/img/posts/superset-dashboard-viewers-on-save/thumb.webp
   alt: "apache/superset PR #46239 화면"

@@ -3,7 +3,7 @@ title: "Superset CSV·XLSX 다운로드에 사유를 받는 기능을 넣었다 
 date: 2026-12-03 18:00:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, react, python, frontend]
-description: "Superset에서 CSV·XLSX를 내려받을 때 사유를 묻고 Action Log에 남기는 기능 REQUIRE_DOWNLOAD_REASON을 PR 44499로 넣었다. 화면의 입력 창, 서버의 거절, 예약 리포트, 그리고 설정을 꺼 둔 환경을 그대로 두는 분기를 코드로 정리한다."
+description: "Superset에서 CSV·XLSX를 내려받을 때 사유를 묻고 Action Log에 남기는 REQUIRE_DOWNLOAD_REASON을 PR 44499로 넣었다. 입력 창, 서버의 거절, 예약 리포트, 설정을 꺼 둔 환경을 그대로 두는 분기를 코드로 정리한다."
 ---
 
 [apache/superset#44499](https://github.com/apache/superset/pull/44499)로 Superset에 다운로드 사유 기능을 넣었다. 설정 `REQUIRE_DOWNLOAD_REASON`을 켜면 CSV·XLSX를 내려받을 때 "왜 내려받나"를 묻는 창이 뜨고, 입력한 사유가 Action Log(Superset의 활동 기록)에 남는다. 사유 없이 API를 직접 부르면 서버가 400으로 거절한다. 2026년 12월 3일(UTC)에 master에 머지됐다.

@@ -4,7 +4,7 @@ date: 2026-12-12 06:30:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, pytest, flaky-test, python, ci]
 mermaid: true
-description: "apache/superset에서 상관없는 PR의 CI를 가끔 깨뜨리던 테스트 네 개를 고쳤다. 소켓 타임아웃, 락을 푸는 타이머, 무작위 테스트 데이터, import 때 바뀌는 전역 상태가 원인이었다. 각각 타임아웃 상수, 타이머의 용도, 비교 대상, 환경 변수를 설정하는 순서를 바꿔 고쳤다."
+description: "apache/superset에서 상관없는 PR의 CI를 가끔 깨뜨리던 테스트 네 개를 고쳤다. 소켓 타임아웃, 락 해제 타이머, 무작위 데이터, import 때 바뀌는 전역 상태가 원인이었다."
 image:
   path: /assets/img/posts/superset-flaky-tests/thumb.webp
   alt: "apache/superset PR #47326 화면"
@@ -24,7 +24,7 @@ E       assert 'CloseOperation' == 'FetchResults'
 | PR | 깨진 테스트 | 흔들린 이유 | 바꾼 것 |
 |---|---|---|---|
 | [#47326](https://github.com/apache/superset/pull/47326) | Hive 전송 정리 테스트 | 느린 러너에서 2초 소켓 타임아웃이 응답보다 먼저 끝남 | 클라이언트 타임아웃을 상수 30초로 (+10/-4) |
-| [#47253](https://github.com/apache/superset/pull/47253) | Teams 콜백 busy 테스트 | 1초 뒤 락을 푸는 타이머가 요청보다 먼저 실행됨 | 타이머를 30초 멈춤 방지용으로 (+2/-1) |
+| [#47253](https://github.com/apache/superset/pull/47253) | Teams 콜백 busy 테스트 | 1초 뒤 락을 푸는 타이머가 요청보다 먼저 실행됨 | 타이머를 30초짜리 멈춤 방지용으로 바꿈 (+2/-1) |
 | [#47260](https://github.com/apache/superset/pull/47260) | TreeTable 게스트 배치 테스트 두 개 | 무작위로 만든 이름이 그룹 안에서 겹침 | 행 수 대신 서로 다른 이름 수를 비교 (+3/-2) |
 | [#47237](https://github.com/apache/superset/pull/47237) | MCP 엔트리포인트 테스트 | import 때 `click.echo`를 바꾸는 코드가 같은 워커의 다른 테스트에 남음 | import 전에 `FASTMCP_TRANSPORT=sse` 설정 (+7/-1) |
 
@@ -66,7 +66,7 @@ ValueError: not enough values to unpack (expected 3, got 0)
 
 테스트는 콜백 락을 먼저 잡고, 요청이 들어오면 콜백이 바쁘다는 503이 나오는지 본다. 락은 `Timer(1.0, lock.release)`로 1초 뒤에 풀리게 해 두었다. 느린 러너에서는 요청이 `lock.acquire(timeout=...)`에 닿기 전에 타이머가 먼저 실행됐다. 락이 풀려 있으니 콜백은 바쁘지 않고, mock으로 바꿔 둔 `server.handle_request`가 `MagicMock`을 돌려주고, `Response()`가 그 mock을 status로 받다가 위 에러를 냈다. `[False]` 케이스는 락에 가기 전에 401을 돌려주므로 이 타이밍 문제가 없다.
 
-1초는 "요청이 1초 안에 락에 닿는다"는 가정이었다. 바꾼 뒤에는 타이머가 30초짜리 멈춤 방지 장치일 뿐이다. 30초 안에는 타이머가 돌지 않으니 락은 요청 내내 잡혀 있고, 요청이 끝나면 테스트에 원래 있던 `finally` 블록이 타이머를 취소하고(`Timer.cancel()`은 타이머가 아직 기다리는 중이면 실행을 막는다) 락을 푼다. 요청 앞에 `time.sleep(1.5)`를 넣어 느린 러너를 흉내 내면 1초 타이머 버전만 깨진다.
+1초는 "요청이 1초 안에 락에 닿는다"는 가정이었다. 바꾼 뒤에는 타이머가 30초짜리 멈춤 방지 장치일 뿐이다. 30초 안에는 타이머가 실행되지 않으니 락은 요청 내내 잡혀 있고, 요청이 끝나면 테스트에 원래 있던 `finally` 블록이 타이머를 취소하고(`Timer.cancel()`은 타이머가 아직 기다리는 중이면 실행을 막는다) 락을 푼다. 요청 앞에 `time.sleep(1.5)`를 넣어 느린 러너를 흉내 내면 1초 타이머 버전만 깨진다.
 
 ## 무작위 이름이 겹치면 행 수가 하나 많다
 
@@ -96,7 +96,7 @@ assert len({row["name"] for row in shown}) == min(total, 100)
 
 ### 왜 로컬에서는 안 깨지나
 
-무작위 데이터가 원인인 TreeTable을 빼면, 세 테스트 모두 깨지는 조건이 코드가 아니라 실행 환경에 있다. Hive는 러너가 2초 넘게 멈춰야 하고, Teams는 요청이 1초 안에 락까지 가지 못해야 한다. MCP는 `--dist loadfile`이 어떤 파일들을 같은 워커에 모으느냐에 달려 있다.
+무작위 데이터가 원인인 TreeTable을 뺀 Hive, Teams, MCP 세 테스트는 깨지는 조건이 코드가 아니라 실행 환경에 있다. Hive는 러너가 2초 넘게 멈춰야 하고, Teams는 요청이 1초 안에 락까지 가지 못해야 한다. MCP는 `--dist loadfile`이 어떤 파일들을 같은 워커에 모으느냐에 달려 있다.
 
 ## 참고 자료
 

@@ -14,23 +14,23 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261212f)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261214a)
 
-Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I run all 25 components of the data platform as a one-person team. When the root cause is in open source, I fix it upstream; my changes are merged into Apache Spark, Superset and Airflow.
+Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (30 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 136 pull requests to 55 repositories, 65 of them merged.
 
 ## Experience
 
-**Orange Square (WOWPASS)** · Data Engineering Team Lead (one-person team) · Oct 2023 – Present
+**Orange Square (WOWPASS)** · Data Engineering Team Lead (sole owner of the data platform) · Oct 2023 – Present
 - Design and run all 25 components of the data platform on my own, from ingestion and streaming to storage, batch, serving, observability and CI ([platform map](/posts/data-platform-map/))
-- **CDC pipeline**: Designed and run a CDC pipeline that streams changes from 197 production MySQL tables into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle (6 partitions and replication factor 3 per topic, Parquet with zstd, 128 MB target files), using Debezium and MSK Connect, moving analytics queries off the production database
-- **Streaming and app event logs**: Built Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
+- **CDC pipeline**: Design and run a CDC pipeline that streams changes from 197 production MySQL tables through Debezium and MSK Connect into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle, moving analytics queries off the production database. Each topic has 6 partitions and replication factor 3, and files are Parquet with zstd at a 128 MB target size
+- **Streaming and app event logs**: Build Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
 - **Flink jobs**: Develop and run two Flink 2.1 (Java 21) jobs: one reads real-time logs from Kafka into Iceberg; the other matches merchant locations by calling the Google Places API asynchronously (AsyncDataStream, 1-minute checkpoints). Wrote the Docker-based dev and prod deployment scripts and guide, and fixed a prod outage caused by a missing security group
 - **Batch operations**: Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules
 - **Catalog and dashboards**: Introduced a DataHub catalog, built an internal KPI dashboard, and help operate Superset on Athena (100+ dashboards, about 50 users)
-- **Integrations and workflow automation**: Built server APIs for external payment and transit card integrations; automated the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
+- **Integrations and workflow automation**: Build server APIs for external payment and transit card integrations; automate the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
 
 **TMAP Mobility** · Data Engineer · Oct 2022 – Oct 2023
-- Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job setup from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
+- Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job development time from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
 - Wrote Kotlin batch jobs: decrypt and re-save 20 million records through a decryption API (coroutines), Hive to DynamoDB, JSON to Hive, query results to S3, S3 version recovery, SQL alerts to Slack
 
 **Bucketplace (Ohouse)** · Data Engineer · Apr 2022 – Oct 2022
@@ -49,7 +49,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 136 pull requests to 55 repositories since 2018, 65 merged.
 
-- **Apache Superset** (30 merged): `epoch_us` dataset time format, MCP API key scope limits, modal fix, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, async read-back marker and async query latency and DB engine, cache age, query time and row count on chart data requests in the event log, opt-in `chart_id` tags on chart cache and query metrics, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
+- **Apache Superset** (30 merged): `epoch_us` dataset time format, MCP API key scope limits, dropdown-overlap fix in modals, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, an event log marker for async read-backs, async chart query duration in the event log, DB engine, cache age, query time and row count in the chart data event log, opt-in `chart_id` tags on chart cache and query metrics, keeping dashboard viewers on save, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI; auto-refresh on the Pools page ([#78609](https://github.com/apache/airflow/pull/78609))
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
@@ -61,7 +61,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go, Bubble Tea, tmux), shipped on Homebrew, 40 GitHub stars
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI desktop app (Electron, React, TypeScript) with a backup before every write
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app on Windows and macOS (Python, MCP), with allowlisted rooms and send limits, 30 GitHub stars
+- [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app on Windows and macOS (Python, MCP), with allowlisted rooms and send limits, 32 GitHub stars
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and Claude Code agent status in window tabs, with tab sorting and idle-project sleep (Java, IntelliJ Platform), on JetBrains Marketplace
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): JetBrains IDE plugin that excludes folders from indexing with a `.indexignore` file in `.gitignore` syntax (Java, IntelliJ Platform), plus a pull request to intellij-community that improves the built-in `.analysisignore` matcher
 - [mac-ops](https://github.com/seunggabi/mac-ops): macOS cleanup CLI that keeps removed files for 72 hours so they can be restored (zsh, launchd), shipped on Homebrew, released with [mac-optimize](https://github.com/seunggabi/mac-optimize), a Claude Code skill that checks the Mac with parallel agents
@@ -73,11 +73,11 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 | Area | Tools |
 |---|---|
 | Ingestion & streaming | Kafka, Kafka Connect, Debezium, Amazon MSK, Flink, Spark Streaming, Avro |
-| Storage & query | Iceberg, S3 Tables, Hive, Spark SQL, Athena, Presto/Trino, MySQL, HBase, Redis |
+| Storage & query | Iceberg, S3 Tables, Parquet, HDFS, Hive, Spark SQL, Athena, Presto/Trino, MySQL, HBase, Redis |
 | Batch & orchestration | Spark, Airflow, EMR, Spring Batch |
 | Serving & governance | Superset, DataHub, Spring Boot, Django |
-| Languages & infra | Kotlin, Java, Python, SQL · AWS, Terraform, Kubernetes (Helm), GitHub Actions |
+| Languages & infra | Kotlin, Java, Python, Go, TypeScript, SQL · AWS, Terraform, Docker, Kubernetes (Helm), GitHub Actions |
 
 ## Education & Certifications
 
-B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Certified Investment Manager (KOFIA, 2025), Engineer Information Processing (Korea, 2016), Oracle OCP 11g Administration (2016), Linux Master Level 2 (2013), Computerized Accounting Level 2 (2010) · Earned 8 IT certifications between ages 12 and 15 (2004–2007), including three national Craftsman certificates (Information Processing, Information Equipment Operation, Computer Graphics)
+B.S. in Computer Engineering, Myongji University (GPA 4.18/4.5) · Certified Investment Manager (KOFIA, 2025), Engineer Information Processing (Korean national license, 2016), Oracle OCP 11g Administration (2016), Linux Master Level 2 (2013), Computerized Accounting Level 2 (2010) · Earned 8 IT certifications between ages 12 and 15 (2004–2007), including three national Craftsman certificates (Information Processing, Information Equipment Operation, Computer Graphics)

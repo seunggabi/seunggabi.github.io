@@ -3,7 +3,7 @@ title: "JetBrains IDE에서 .gitignore처럼 쓰는 인덱싱 제외 파일, Ind
 date: 2026-12-06 07:30:00 +0900
 categories: [AI & Tooling, JetBrains]
 tags: [open-source, intellij, jetbrains, plugin, java, claude-code]
-description: "에이전트 도구 폴더(.omc, .claude)와 빌드 결과물이 인덱스와 검색을 채우는 문제를 프로젝트 루트의 .indexignore 파일 하나로 푸는 JetBrains IDE 플러그인을 만들었다. .iml을 건드리지 않게 바꾼 과정, JetBrains가 만들고 있는 .analysisignore와의 관계, 플랫폼에 보낸 PR을 적었다."
+description: "에이전트 도구 폴더와 빌드 결과물이 인덱스를 채우는 문제를 .indexignore 파일 하나로 푸는 JetBrains 플러그인. .iml을 건드리지 않게 바꾼 과정, .analysisignore, 플랫폼 PR을 적었다."
 ---
 
 Claude Code 같은 에이전트 도구를 쓰기 시작한 뒤로 저장소마다 `.omc/`, `.claude/` 같은 폴더가 생겼다. 계획, 로그, 소스 사본이 쌓이는 곳이다. IntelliJ는 이 폴더도 인덱싱한다. 그래서 Find in Files에서 같은 코드가 두세 번 나오고, Go to File에는 사본 파일이 섞이고, 인덱싱은 그만큼 오래 걸린다.

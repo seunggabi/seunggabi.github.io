@@ -15,15 +15,15 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261212f)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261214a)
 
-CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 1인 팀으로 데이터 플랫폼 구성요소 25개를 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Spark·Superset·Airflow에 머지됐습니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 30건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 55개 저장소에 PR 136개를 보내 65개가 머지됐습니다.
 
 ## 경력
 
-**오렌지스퀘어 (WOWPASS)** · Data Engineering Team Lead (1인 팀) · 2023.10 – 현재
+**오렌지스퀘어 (WOWPASS)** · Data Engineering Team Lead (데이터 플랫폼 단독 담당) · 2023.10 – 현재
 - 수집·전송·저장·처리·서빙·관측·CI까지 데이터 플랫폼 구성요소 25개를 1인으로 설계·운영 ([플랫폼 지도](/posts/data-platform-map/))
-- **CDC 파이프라인**: 운영 MySQL 테이블 197개의 변경분을 Debezium과 MSK Connect로 받아 Iceberg 레이크하우스(S3 Tables)에 3분 커밋 주기로 반영하는 CDC 파이프라인(토픽당 파티션 6개·복제 3, Parquet zstd, 목표 파일 128MB)을 설계·운영해, 분석 쿼리를 운영 DB에서 분리
+- **CDC 파이프라인**: 운영 MySQL 테이블 197개의 변경분을 Debezium과 MSK Connect로 받아 Iceberg 레이크하우스(S3 Tables)에 3분 커밋 주기로 반영하는 CDC 파이프라인을 설계·운영해, 분석 쿼리를 운영 DB에서 분리. 구성은 토픽당 파티션 6개·복제 3, Parquet zstd, 목표 파일 128MB
 - **스트리밍·앱 이벤트 로그**: Kafka·Flink 스트리밍과 Avro·Schema Registry 기반 앱 이벤트 로그 파이프라인 구축(하루 약 170만 건, 프로듀서 acks=all·idempotence·lz4)
 - **Flink 잡**: Flink 2.1(Java 21) 잡 2종 개발·운영: 실시간 로그를 Kafka에서 읽어 Iceberg에 적재하는 잡, Google Places API를 비동기로 호출해 가맹점 위치를 매칭하는 잡(AsyncDataStream, 체크포인트 1분). Docker 기반 dev·prd 배포 스크립트와 가이드를 쓰고 prd 장애(보안그룹 누락)를 해결
 - **배치 운영**: Airflow DAG 1,300여 개(표준 DAG 팩토리 18종, SQL 잡 약 6,000개)와 EMR Spark 배치 운영, MSK·EMR 알람 6종을 Terraform 모듈로 관리
@@ -62,7 +62,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): Claude Code 세션을 k9s처럼 관리하는 터미널 UI (Go, Bubble Tea, tmux), Homebrew 배포, GitHub 별 40개
 - [cron-manager](https://github.com/seunggabi/cron-manager): crontab GUI 데스크톱 앱 (Electron, React, TypeScript), 쓰기 전 자동 백업
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱(Windows·macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python, MCP), 허용 목록·전송 제한, GitHub 별 30개
+- [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱(Windows·macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python, MCP), 허용 목록·전송 제한, GitHub 별 32개
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE 창 탭에 git 브랜치와 Claude Code 에이전트 상태 표시, 탭 정렬·idle 프로젝트 잠재우기 (Java, IntelliJ Platform), JetBrains Marketplace 공개
 - [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore): `.gitignore` 문법의 `.indexignore` 파일로 인덱싱 제외 폴더를 정하는 JetBrains IDE 플러그인 (Java, IntelliJ Platform), 같은 기능인 내장 `.analysisignore` 매처 개선 PR을 intellij-community에 보냄
 - [mac-ops](https://github.com/seunggabi/mac-ops): 지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI (zsh, launchd), Homebrew 배포. 병렬 에이전트로 점검하는 Claude Code 스킬 [mac-optimize](https://github.com/seunggabi/mac-optimize)와 함께 공개
@@ -74,10 +74,10 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 | 분야 | 기술 |
 |---|---|
 | 수집·스트리밍 | Kafka, Kafka Connect, Debezium, Amazon MSK, Flink, Spark Streaming, Avro |
-| 저장·쿼리 | Iceberg, S3 Tables, Hive, Spark SQL, Athena, Presto·Trino, MySQL, HBase, Redis |
+| 저장·쿼리 | Iceberg, S3 Tables, Parquet, HDFS, Hive, Spark SQL, Athena, Presto·Trino, MySQL, HBase, Redis |
 | 배치·오케스트레이션 | Spark, Airflow, EMR, Spring Batch |
 | 서빙·거버넌스 | Superset, DataHub, Spring Boot, Django |
-| 언어·인프라 | Kotlin, Java, Python, SQL · AWS, Terraform, Kubernetes(Helm), GitHub Actions |
+| 언어·인프라 | Kotlin, Java, Python, Go, TypeScript, SQL · AWS, Terraform, Docker, Kubernetes(Helm), GitHub Actions |
 
 ## 학력·자격
 

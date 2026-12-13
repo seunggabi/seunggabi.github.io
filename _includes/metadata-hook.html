@@ -1,5 +1,6 @@
 <!-- Read marks: the reader marks a post as read with a button on the post page; marked posts are dimmed in every post list. Stored in localStorage; when site.firebase is configured, a Google sign-in syncs them across browsers through Firestore (users/{uid}.reads). -->
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+{% if page.type == 'tag' and page.posts.size < 2 %}<meta name="robots" content="noindex,follow">{% endif %}
 <style>
   .is-read { opacity: .75; }
   .is-read .card-title::after { content: " · 읽음"; font-size: .7em; font-weight: 400; }

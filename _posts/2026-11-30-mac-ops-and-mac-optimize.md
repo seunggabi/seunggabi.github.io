@@ -3,7 +3,7 @@ title: "Mac 정리를 둘로 나눴다: 매시간 도는 mac-ops와 한 번 점�
 date: 2026-11-30 05:00:00 +0900
 categories: [AI & Tooling, Automation]
 tags: [open-source, macos, zsh, launchd, cli, claude-code, mcp, automation]
-description: "지운 것을 72시간 안에 되돌릴 수 있는 Mac 정리 CLI mac-ops와, AI 에이전트가 진단하고 내가 고른 것만 정리하는 Claude Code 스킬 mac-optimize를 만들었다. 무엇을 옮기고, 무엇은 건드리지 않고, 왜 두 개로 나눴는지를 차례로 정리했다."
+description: "지운 것을 72시간 안에 되돌릴 수 있는 Mac 정리 CLI mac-ops와, AI 에이전트가 진단하고 내가 고른 것만 정리하는 Claude Code 스킬 mac-optimize를 만들었다. 무엇을 옮기고, 무엇은 건드리지 않고, 왜 두 개로 나눴는지 정리했다."
 image:
   path: /assets/img/posts/mac-ops-and-mac-optimize/thumb.webp
   alt: mac-ops와 mac-optimize 소개 이미지

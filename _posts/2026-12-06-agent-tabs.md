@@ -3,7 +3,7 @@ title: "창 제목에 브랜치를 띄우던 IntelliJ 플러그인이 Agent Tabs
 date: 2026-12-06 08:20:00 +0900
 categories: [AI & Tooling, JetBrains]
 tags: [open-source, intellij, jetbrains, plugin, java, claude-code, tmux]
-description: "프로젝트 10~15개를 macOS 창 탭으로 열고 탭마다 Claude Code 에이전트를 돌리면서, 창 제목에 git 브랜치를 붙이던 작은 플러그인 Branch Tab Title이 에이전트 상태, 탭 정렬과 단축키, 프로젝트 패널, 메모리 관리까지 맡는 Agent Tabs로 바뀐 과정을 정리했다."
+description: "창 제목에 git 브랜치를 붙이던 작은 플러그인 Branch Tab Title이 에이전트 상태, 탭 정렬과 단축키, 프로젝트 패널, 메모리 관리까지 맡는 Agent Tabs로 바뀐 과정을 정리했다."
 image:
   path: /assets/img/posts/agent-tabs/thumb.webp
   alt: Agent Tabs의 Project Tabs 패널
