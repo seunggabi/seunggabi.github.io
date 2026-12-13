@@ -6,7 +6,7 @@ tags: [open-source, superset, javascript, bigint, json, testing, sql-lab]
 description: "Superset 이슈 #44079의 'Cannot convert ... to a BigInt' 오류를 고치려고 재현해 보니 master에서는 이미 고쳐져 있었다. 그래서 고치는 대신 빠져 있던 회귀 테스트를 넣었다. 테스트는 22자리 경계와 2^53 경계 양쪽에 값을 둔다."
 image:
   path: /assets/img/posts/superset-bigint-regression-tests/thumb.webp
-  alt: apache/superset PR #47095 화면
+  alt: "apache/superset PR #47095 화면"
 ---
 
 미해결 이슈를 훑다가 [#44079](https://github.com/apache/superset/issues/44079)를 찾았다. 보고된 오류는 이랬다.

@@ -9,9 +9,12 @@ on:
       - README.md
       - LICENSE
 
-  # Daily rebuild at 00:00 UTC (09:00 KST) so future-dated posts go live on their date
+  # Daily rebuild so future-dated posts (09:00 KST) go live on their date.
+  # Not on the hour: the 00:00 UTC slot ran 5-13 hours late (2026-12-06..13).
+  # The second run covers a late or dropped first one.
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 0 * * *"
+    - cron: "47 2 * * *"
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:

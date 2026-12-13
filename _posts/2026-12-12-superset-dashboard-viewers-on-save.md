@@ -6,7 +6,7 @@ tags: [open-source, superset, react, typescript, frontend, access-control]
 description: "ENABLE_VIEWERS를 켠 Superset에서 대시보드 편집 모드의 속성 창으로 바꾼 뷰어가 저장 요청에 실리지 않았다. 값이 떨어진 세 곳을 모두 고쳤고, 값이 없을 때는 빈 배열 대신 키를 빼서 보낸다. 같은 버그를 고치던 기여자가 직접 테스트해 맞다고 확인했다."
 image:
   path: /assets/img/posts/superset-dashboard-viewers-on-save/thumb.webp
-  alt: apache/superset #46239 화면
+  alt: "apache/superset PR #46239 화면"
 ---
 
 기능 플래그 `ENABLE_VIEWERS`를 켠 Superset에서 대시보드를 편집 모드로 연다. 속성 창(Edit properties, 컴포넌트 `PropertiesModal`)에서 뷰어를 한 명 추가하고 Apply, 이어서 화면 위쪽 Save를 누른다. 저장 요청은 나간다. 그런데 새로고침한 뒤 속성 창을 다시 열면 방금 넣은 뷰어가 없다. 저장 요청 `PUT /api/v1/dashboard/<id>`의 본문을 열어 보면 `viewers` 키가 없다. 한편 같은 뷰어를 대시보드 목록에서 바꾸면(Edit > Access > Viewers > Save) 잘 저장된다. 같은 속성 창인데 어디서 열었느냐에 따라 결과가 갈렸다.
