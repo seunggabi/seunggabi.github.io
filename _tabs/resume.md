@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261214a)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215a)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 30건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 55개 저장소에 PR 136개를 보내 65개가 머지됐습니다.
 
@@ -48,7 +48,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 55개 저장소에 PR 136개를 보냈고 65개가 머지됐습니다.
+2018년부터 79개 저장소에 PR 164개를 보냈고 68개가 머지됐습니다.
 
 - **Apache Superset** (머지 30건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정과 모달 안 멀티 셀렉트 Done 버튼 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 태그 엔티티 페이지 viewer·수정 시각 표시, 차트 캐시 만료 시각 표시, 대시보드 캐시 데이터 나이 표시, IN 필터 캐시 키 정규화, `superset doctor` 캐시 점검 명령, 비동기 조회 이벤트 로그 표시, 비동기 차트 쿼리 소요 시간 이벤트 로그 기록, 차트 데이터 이벤트 로그에 DB 엔진·캐시 나이·쿼리 시간·행 수 기록, 캐시·쿼리 메트릭에 선택형 `chart_id` 태그, 대시보드 저장 시 viewer 유지, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
@@ -56,6 +56,9 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **PyAthena**: Athena 복합 타입 파싱 수정 ([글](/posts/pyathena-complex-types/))
 - **Apache Pinot**: master의 `pinot-core` 테스트 컴파일 깨짐 수정 ([#20543](https://github.com/apache/pinot/pull/20543))
 - **Apache Paimon**: pypaimon 동시성 테스트의 sleep을 barrier로 바꿔 불안정한 테스트 수정 ([#11848](https://github.com/apache/paimon/pull/11848))
+- **Roboflow Supervision**: `pull_request` 실행이 uv 캐시를 저장하지 않게 해 CI 캐시 한도 절약 ([#3286](https://github.com/roboflow/supervision/pull/3286))
+- **audb**: 셔플 스트리밍에서 중복 인덱스 행이 사라지던 문제 수정 ([#610](https://github.com/audeering/audb/pull/610))
+- **Orca**: 적중이 없던 모바일 웹 번들 CI 캐시 제거 ([#67611](https://github.com/stablyai/orca/pull/67611))
 - 리뷰 중: **Apache Flink** `flink run`이 S3 등 원격 URI의 잡 JAR를 받아 캐시 (FLINK-6405, 2017년 이슈) ([글](/posts/flink-cli-remote-jar/)) · **Apache Airflow** 스케줄러 멈춤 수정 2건 ([글](/posts/airflow-max-active-runs-deadlock/)), DAG 목록 제외 필터 ([글](/posts/airflow-dag-list-exclude/)) · **Apache Iceberg** Kafka Connect `id-columns` 대소문자 처리 · **Apache Superset** 캐시 사용 통계, `superset doctor` 확장(SIP #47258 투표 중, 관리자 Doctor 화면, `cache_timeout` 적용·되돌리기), Markdown 링크 필터 갱신, Snowflake 쿼리 비용 추정, MCP 차트 성능 도구
 
 ## 사이드 프로젝트·글
