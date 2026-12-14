@@ -3,7 +3,7 @@ title: "고칠 버그가 이미 고쳐져 있을 때: Superset의 29자리 정�
 date: 2026-12-12 05:00:00 +0900
 categories: [BI & Serving, Superset]
 tags: [open-source, superset, javascript, bigint, json, testing, sql-lab]
-description: "Superset 이슈 #44079의 'Cannot convert ... to a BigInt' 오류를 고치려고 재현해 보니 master에서는 이미 고쳐져 있었다. 그래서 고치는 대신 빠져 있던 회귀 테스트를 넣었다. 테스트는 22자리 경계와 2^53 경계 양쪽에 값을 둔다."
+description: "Superset 이슈 #44079의 'Cannot convert ... to a BigInt' 오류를 고치려고 재현해 보니 master에서는 이미 고쳐져 있었다. 고치는 대신 빠져 있던 회귀 테스트를 넣었다. 테스트는 22자리 경계와 2^53 경계 양쪽에 값을 둔다."
 image:
   path: /assets/img/posts/superset-bigint-regression-tests/thumb.webp
   alt: "apache/superset PR #47095 화면"
