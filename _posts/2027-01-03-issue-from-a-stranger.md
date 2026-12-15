@@ -31,4 +31,4 @@ macOS 쪽 PR은 다음 날 아침 9시쯤 머지됐다. 이슈가 올라온 지 
 
 이슈를 올린 사람이 이번에는 커밋을 들고 왔다. 그 덕에 이틀 연달아 릴리스할 수 있었다.
 
-자세한 구현은 [기술 글](/posts/agent-kakao-reply-react-background/)에 적었다.
+바뀐 내용은 [v1.6.0 릴리스 노트](https://github.com/seunggabi/agent-kakao/releases/tag/v1.6.0)에 있다.
