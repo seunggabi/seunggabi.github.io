@@ -229,6 +229,8 @@ Iceberg가 허용하는 타입 변경이 넓히는 방향뿐이라는 점은 [Ic
 - MySQL은 보존 기간(`binlog_expire_logs_seconds`)이 지나면 binlog를 지운다. 커넥터는 다시 붙을 때 읽던 위치를 못 찾는다. 레이크 쪽이 깨진다.
 - PostgreSQL은 slot이 WAL을 놓아 주지 않아 원천 디스크가 찬다. 원천 서비스 쪽이 깨진다.
 
+쉽게 말하면 MySQL의 binlog는 정해진 날짜가 지나면 버리는 신문이다. 읽지 않았어도 버려지니 늦게 온 커넥터는 빠진 기간을 읽을 수 없다. PostgreSQL의 slot은 수신자가 가져갈 때까지 쌓아 두는 우편함이다. 상한이 없으면 잃지 않지만 아무도 안 가져갈 때 디스크를 다 차지하고, 상한을 걸면 넘는 순간 잃는다.
+
 PostgreSQL에는 커넥터가 살아 있어도 WAL이 쌓이는 경우가 하나 더 있다. WAL은 클러스터 전체가 함께 쓴다. 다른 데이터베이스는 바쁜데 이 데이터베이스의 대상 테이블에 변경이 없으면 커넥터가 받을 이벤트가 없다. 그러면 slot 위치를 앞으로 확인해 줄 기회도 없어 WAL이 계속 쌓인다. 해법은 주기적으로 heartbeat 테이블을 갱신해 이벤트를 일부러 만드는 것이다(Debezium `heartbeat.action.query`).
 
 | | MySQL binlog | PostgreSQL slot |
@@ -244,6 +246,8 @@ slot 관리에 쓰는 설정이 두 가지 더 있다. 하나는 지운 커넥�
 다른 하나는 원천 장애 조치다. primary가 죽고 standby가 승격되면, slot은 primary에만 있었으니 함께 사라진다. failover slot은 slot 위치를 standby에도 복제해 두어 승격 뒤에도 이어 쓰게 한다. 켜는 방법은 세 단계다. Debezium `slot.failover=true`로 failover slot을 만들고, primary의 `synchronized_standby_slots`에 standby의 physical slot을 넣고, standby에 `sync_replication_slots`를 켠다.
 
 ### 위치를 잃으면 어떻게 복구하나
+
+복구의 뼈대는 세 가지다. 잃어버린 위치를 버리고, 지금부터 새 변경을 먼저 받고, 빠진 기간은 테이블을 조금씩 다시 읽어 채운다. 다시 읽기로도 못 채우는 것이 있다. 멈춘 사이에 원천에서 지워진 행은 원천에 없으니 읽히지 않고 mirror에 남아, 따로 지워야 한다. changelog의 중간 변경 이력도 되살아나지 않는다.
 
 Debezium에는 위치를 잃으면 알아서 다시 받는 `snapshot.mode=when_needed`가 있다. 하지만 이 모드는 그 원천의 모든 테이블을 처음부터 다시 받는다. 테이블 수십 개를 한꺼번에 다시 읽는 일이다.
 
