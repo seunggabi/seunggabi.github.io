@@ -14,9 +14,9 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261215d)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261215e)
 
-Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (31 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 164 pull requests to 79 repositories, 69 of them merged.
+Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (31 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 165 pull requests to 80 repositories, 71 of them merged.
 
 ## Experience
 
@@ -47,14 +47,14 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-164 pull requests to 79 repositories since 2018, 69 merged.
+165 pull requests to 80 repositories since 2018, 71 merged.
 
 - **Apache Superset** (31 merged): `epoch_us` dataset time format, MCP API key scope limits, dropdown-overlap fix in modals, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, an event log marker for async read-backs, async chart query duration in the event log, DB engine, cache age, query time and row count in the chart data event log, opt-in `chart_id` tags on chart cache and query metrics, keeping dashboard viewers on save, in-app native filter updates for Markdown links to the same dashboard, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
 - **Apache Airflow**: `TableauOperator` template fields; Helm chart release name length fix; readable long task names in the UI; auto-refresh on the Pools page ([#78609](https://github.com/apache/airflow/pull/78609))
 - **PyAthena**: complex type (MAP, ARRAY, STRUCT) parsing fix
 - **Apache Pinot**: fixed the master `pinot-core` test compile break ([#20543](https://github.com/apache/pinot/pull/20543))
-- **Apache Paimon**: fixed a flaky pypaimon concurrency test by replacing a sleep with a barrier ([#11848](https://github.com/apache/paimon/pull/11848))
+- **Apache Paimon**: fixed a flaky pypaimon concurrency test by replacing a sleep with a barrier ([#11848](https://github.com/apache/paimon/pull/11848), split the slowest Spark 3 and Spark 4 Java CI suites into two jobs each ([#11860](https://github.com/apache/paimon/pull/11860))
 - **Roboflow Supervision**: stopped `pull_request` runs from saving uv caches, so PR-scoped caches stop filling the 10 GB cache quota ([#3286](https://github.com/roboflow/supervision/pull/3286))
 - **audb**: fixed stream shuffle losing rows with duplicated index entries ([#610](https://github.com/audeering/audb/pull/610))
 - **Orca**: dropped a mobile web bundle CI cache that never got a hit ([#67611](https://github.com/stablyai/orca/pull/67611))

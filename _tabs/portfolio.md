@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215d) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215d)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215e) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215e)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 79개 저장소에 PR 164개를 보냈고 69개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 80개 저장소에 PR 165개를 보냈고 71개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -53,6 +53,7 @@ title: Portfolio
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
 | Apache Pinot | 두 PR이 엇갈려 master의 `pinot-core` 테스트 컴파일을 깨뜨린 `GroupByWithoutOrderByQueriesTest`를 새 API(`SegmentIndexCreationDriver`)로 수정([#20543](https://github.com/apache/pinot/pull/20543)) | 2026-12 머지 | [#20543](https://github.com/apache/pinot/pull/20543) |
 | Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
+| Apache Paimon | Spark 3과 Spark 4 Java 테스트 스위트가 가장 느린 CI 잡이어서 각각 잡 둘로 나눔. 모듈은 한 번씩만 실행되는지 테스트로 확인([#11860](https://github.com/apache/paimon/pull/11860)) | 2026-12 머지 | [#11860](https://github.com/apache/paimon/pull/11860) |
 | Roboflow Supervision | CI에서 `pull_request` 실행이 uv 캐시를 저장하지 않게 해 PR 전용 캐시가 저장소 캐시 한도(10 GB)를 채우지 않게 함([#3286](https://github.com/roboflow/supervision/pull/3286)) | 2026-12 머지 | [#3286](https://github.com/roboflow/supervision/pull/3286) |
 | audb | 셔플 스트리밍에서 인덱스가 중복된 행이 버퍼에서 함께 사라지던 문제를 위치 기준 슬라이스로 수정([#610](https://github.com/audeering/audb/pull/610)) | 2026-12 머지 | [#610](https://github.com/audeering/audb/pull/610) |
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [#67611](https://github.com/stablyai/orca/pull/67611) |
