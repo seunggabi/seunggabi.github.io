@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261216r1)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261216r2)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 182 pull requests to 93 repositories, 76 of them merged.
 
@@ -31,7 +31,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 **TMAP Mobility** · Data Engineer · Oct 2022 – Oct 2023
 - Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job development time from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
-- Cut EMR costs by 40%
+- Cut EMR costs by 40%: replaced on-demand instances with Spot, applied Spark dynamic allocation, and reduced query time and resource use through partitioning, partition pruning, parallelism tuning and fewer small files; automated batch work with SQL-based DAGs
 - Wrote Kotlin batch jobs: decrypt and re-save 20 million records through a decryption API (coroutines), Hive to DynamoDB, JSON to Hive, query results to S3, S3 version recovery, SQL alerts to Slack
 
 **Bucketplace (Ohouse)** · Data Engineer · Apr 2022 – Oct 2022

@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261216r1)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261216r2)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 93개 저장소에 PR 182개를 보내 76개가 머지됐습니다.
 
@@ -32,7 +32,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 **티맵모빌리티** · Data Engineer · 2022.10 – 2023.10
 - 모노 레포와 공용 core 모듈 도입을 제안하고 적용해 배치 잡 수십 개를 통합, 신규 잡 개발 기간을 3일에서 몇 시간으로 단축. Airflow DAG를 저장소 기반으로 버전 관리
-- EMR 비용 40% 절감
+- EMR 비용 40% 절감: 온디맨드 인스턴스를 스팟으로 교체하고 Spark dynamic allocation 적용, 파티셔닝·파티션 프루닝·병렬성 조정·스몰 파일 축소로 쿼리 시간과 자원 사용량을 줄임. 배치 작업은 SQL 기반 DAG로 자동화
 - Kotlin 배치 잡: 2천만 건 데이터를 복호화 API로 풀어 다시 저장(코루틴), Hive→DynamoDB 적재, JSON→Hive 적재, 쿼리 결과 S3 추출, S3 버전 복구, SQL 결과 Slack 알림
 
 **버킷플레이스 (오늘의집)** · Data Engineer · 2022.04 – 2022.10
