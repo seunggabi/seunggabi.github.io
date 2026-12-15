@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215k) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215k)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215l) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215l)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 81개 저장소에 PR 168개를 보냈고 73개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 81개 저장소에 PR 168개를 보냈고 74개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -53,6 +53,7 @@ title: Portfolio
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
 | Airflow Helm 차트 | release 이름 길이 제한을 43자에서 40자로 낮춰 StatefulSet 파드 생성 실패를 막음. 차트 8.6.1에 포함 | 2022-06 머지 | [글](/posts/airflow-helm-release-name/) |
 | Apache Pinot | 두 PR이 엇갈려 master의 `pinot-core` 테스트 컴파일을 깨뜨린 `GroupByWithoutOrderByQueriesTest`를 새 API(`SegmentIndexCreationDriver`)로 수정([#20543](https://github.com/apache/pinot/pull/20543)) | 2026-12 머지 | [#20543](https://github.com/apache/pinot/pull/20543) |
+| Apache Pinot | `SegmentIndexCreationDriver` 이름 변경 뒤 `Sum0AggregationFunctionTest` 컴파일 수정. 머지 경합으로 깨진 master 테스트 컴파일을 복구([#20562](https://github.com/apache/pinot/pull/20562)) | 2026-12 머지 | [#20562](https://github.com/apache/pinot/pull/20562) |
 | Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
 | Apache Paimon | Spark 3과 Spark 4 Java 테스트 스위트가 가장 느린 CI 잡이어서 각각 잡 둘로 나눔. 모듈은 한 번씩만 실행되는지 테스트로 확인([#11860](https://github.com/apache/paimon/pull/11860)) | 2026-12 머지 | [#11860](https://github.com/apache/paimon/pull/11860) |
 | Roboflow Supervision | CI에서 `pull_request` 실행이 uv 캐시를 저장하지 않게 해 PR 전용 캐시가 저장소 캐시 한도(10 GB)를 채우지 않게 함([#3286](https://github.com/roboflow/supervision/pull/3286)) | 2026-12 머지 | [#3286](https://github.com/roboflow/supervision/pull/3286) |
@@ -75,7 +76,6 @@ title: Portfolio
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
-| Apache Pinot | `SegmentIndexCreationDriver` 이름 변경 뒤 `Sum0AggregationFunctionTest` 컴파일 수정. 머지 경합으로 깨진 master 테스트 컴파일을 복구([#20562](https://github.com/apache/pinot/pull/20562)) | 리뷰 대기 | [#20562](https://github.com/apache/pinot/pull/20562) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
 | AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |
 
