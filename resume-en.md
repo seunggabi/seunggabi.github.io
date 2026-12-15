@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261215n)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261216r1)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 182 pull requests to 93 repositories, 76 of them merged.
 
@@ -22,15 +22,16 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 **Orange Square (WOWPASS)** · Data Engineering Team Lead (sole owner of the data platform) · Oct 2023 – Present
 - Design and run all 25 components of the data platform on my own, from ingestion and streaming to storage, batch, serving, observability and CI ([platform map](/posts/data-platform-map/))
-- **CDC pipeline**: Design and run a CDC pipeline that streams changes from 197 production MySQL tables through Debezium and MSK Connect into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle, moving analytics queries off the production database. Each topic has 6 partitions and replication factor 3, and files are Parquet with zstd at a 128 MB target size
+- **CDC pipeline**: Design and run a CDC pipeline that streams changes from 197 production MySQL tables through Debezium and MSK Connect into an Iceberg lakehouse on S3 Tables on a 3-minute commit cycle, cutting data refresh from 1 hour to 3 minutes and moving analytics queries off the production database. Each topic has 6 partitions and replication factor 3, and files are Parquet with zstd at a 128 MB target size
 - **Streaming and app event logs**: Build Kafka and Flink streaming and an app event log pipeline on Avro and Schema Registry (about 1.7 million events a day; producers with acks=all, idempotence and lz4)
 - **Flink jobs**: Develop and run two Flink 2.1 (Java 21) jobs: one reads real-time logs from Kafka into Iceberg; the other matches merchant locations by calling the Google Places API asynchronously (AsyncDataStream, 1-minute checkpoints). Wrote the Docker-based dev and prod deployment scripts and guide, and fixed a prod outage caused by a missing security group
-- **Batch operations**: Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules
+- **Batch operations**: Run 1,300+ Airflow DAGs (18 standard DAG factories, about 6,000 SQL jobs) and EMR Spark batch; manage 6 MSK and EMR alarm types as Terraform modules, so failures are detected as soon as they happen
 - **Catalog and dashboards**: Introduced a DataHub catalog, built an internal KPI dashboard, and help operate Superset on Athena (100+ dashboards, about 50 users)
 - **Integrations and workflow automation**: Build server APIs for external payment and transit card integrations; automate the development workflow with 26 GitHub Actions workflows (review assignment, release promotion, dependency audit)
 
 **TMAP Mobility** · Data Engineer · Oct 2022 – Oct 2023
 - Proposed and adopted a monorepo with a shared core module that brought dozens of batch jobs together and cut new job development time from 3 days to a few hours; moved Airflow DAGs to repository-based versioning
+- Cut EMR costs by 40%
 - Wrote Kotlin batch jobs: decrypt and re-save 20 million records through a decryption API (coroutines), Hive to DynamoDB, JSON to Hive, query results to S3, S3 version recovery, SQL alerts to Slack
 
 **Bucketplace (Ohouse)** · Data Engineer · Apr 2022 – Oct 2022
