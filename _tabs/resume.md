@@ -55,7 +55,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Apache Airflow**: `TableauOperator` 템플릿 필드 ([글](/posts/airflow-tableau-template-fields/)), Helm 차트 release 이름 길이 수정 ([글](/posts/airflow-helm-release-name/)), UI의 긴 task 이름 표시 수정 ([글](/posts/airflow-long-task-names/)), Pools 화면 자동 새로고침 ([#78609](https://github.com/apache/airflow/pull/78609))
 - **PyAthena**: Athena 복합 타입 파싱 수정 ([글](/posts/pyathena-complex-types/))
 - **Apache Pinot**: master의 `pinot-core` 테스트 컴파일 깨짐 수정 ([#20543](https://github.com/apache/pinot/pull/20543))
-- **Apache Paimon**: pypaimon 동시성 테스트의 sleep을 barrier로 바꿔 불안정한 테스트 수정 ([#11848](https://github.com/apache/paimon/pull/11848), 느린 Spark 3·4 Java CI 스위트를 잡 둘씩으로 나눔 ([#11860](https://github.com/apache/paimon/pull/11860))
+- **Apache Paimon**: pypaimon 동시성 테스트의 sleep을 barrier로 바꿔 불안정한 테스트 수정 ([#11848](https://github.com/apache/paimon/pull/11848)), 느린 Spark 3·4 Java CI 스위트를 잡 둘씩으로 나눔 ([#11860](https://github.com/apache/paimon/pull/11860))
 - **Roboflow Supervision**: `pull_request` 실행이 uv 캐시를 저장하지 않게 해 CI 캐시 한도 절약 ([#3286](https://github.com/roboflow/supervision/pull/3286))
 - **audb**: 셔플 스트리밍에서 중복 인덱스 행이 사라지던 문제 수정 ([#610](https://github.com/audeering/audb/pull/610))
 - **Orca**: 적중이 없던 모바일 웹 번들 CI 캐시 제거 ([#67611](https://github.com/stablyai/orca/pull/67611))
