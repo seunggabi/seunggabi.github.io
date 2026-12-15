@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215e)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215f)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 30건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 80개 저장소에 PR 165개를 보내 71개가 머지됐습니다.
 
@@ -59,6 +59,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Roboflow Supervision**: `pull_request` 실행이 uv 캐시를 저장하지 않게 해 CI 캐시 한도 절약 ([#3286](https://github.com/roboflow/supervision/pull/3286))
 - **audb**: 셔플 스트리밍에서 중복 인덱스 행이 사라지던 문제 수정 ([#610](https://github.com/audeering/audb/pull/610))
 - **Orca**: 적중이 없던 모바일 웹 번들 CI 캐시 제거 ([#67611](https://github.com/stablyai/orca/pull/67611))
+- **ast-grep**: clippy CI 캐시 키를 `Cargo.lock` 해시로 바꾸고 main에서만 저장해 CI 캐시 한도 절약 ([#3185](https://github.com/ast-grep/ast-grep/pull/3185))
 - 리뷰 중: **Apache Flink** `flink run`이 S3 등 원격 URI의 잡 JAR를 받아 캐시 (FLINK-6405, 2017년 이슈) ([글](/posts/flink-cli-remote-jar/)) · **Apache Airflow** 스케줄러 멈춤 수정 2건 ([글](/posts/airflow-max-active-runs-deadlock/)), DAG 목록 제외 필터 ([글](/posts/airflow-dag-list-exclude/)) · **Apache Iceberg** Kafka Connect `id-columns` 대소문자 처리 · **Apache Superset** 캐시 사용 통계, `superset doctor` 확장(SIP #47258 투표 중, 관리자 Doctor 화면, `cache_timeout` 적용·되돌리기), Markdown 링크 필터 갱신, Snowflake 쿼리 비용 추정, MCP 차트 성능 도구
 
 ## 사이드 프로젝트·글

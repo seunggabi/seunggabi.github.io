@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261215e)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261215f)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (31 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 165 pull requests to 80 repositories, 71 of them merged.
 
@@ -58,6 +58,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **Roboflow Supervision**: stopped `pull_request` runs from saving uv caches, so PR-scoped caches stop filling the 10 GB cache quota ([#3286](https://github.com/roboflow/supervision/pull/3286))
 - **audb**: fixed stream shuffle losing rows with duplicated index entries ([#610](https://github.com/audeering/audb/pull/610))
 - **Orca**: dropped a mobile web bundle CI cache that never got a hit ([#67611](https://github.com/stablyai/orca/pull/67611))
+- **ast-grep**: keyed the clippy CI cache on `Cargo.lock` and saved it only on main, so PR runs stop filling the 10 GB cache quota ([#3185](https://github.com/ast-grep/ast-grep/pull/3185))
 - In review: **Apache Flink** let `flink run` fetch and cache the job JAR from S3 and other URIs (FLINK-6405, open since 2017) · **Apache Airflow** two fixes for stalled scheduling, DAG list exclusion filters · **Apache Iceberg** Kafka Connect case-insensitive `id-columns` · **Apache Superset** cache usage stats, `superset doctor` extensions (SIP #47258, under vote; admin Doctor page, apply and undo a suggested `cache_timeout`), in-app native filter updates for Markdown links, Snowflake query cost estimation, an MCP chart performance tool
 
 ## Side Projects & Writing
