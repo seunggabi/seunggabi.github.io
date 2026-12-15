@@ -211,7 +211,7 @@ $ echo $?
 - [apache/superset#47182](https://github.com/apache/superset/pull/47182) doctor: 차트 데이터 로그에서 피할 수 있었던 캐시 미스를 가진 차트 찾기
 - [apache/superset#47183](https://github.com/apache/superset/pull/47183) doctor: 관리자 Doctor 페이지, REST API, 검토용 내보내기
 - [apache/superset#47184](https://github.com/apache/superset/pull/47184) doctor: 제안한 차트 `cache_timeout` 적용과 되돌리기
-- [apache/superset#47185](https://github.com/apache/superset/pull/47185) MCP: 캐시 타임아웃과 요청 통계를 주는 `get_chart_performance`
+- [apache/superset#47185](https://github.com/apache/superset/pull/47185) MCP: 캐시 타임아웃과 요청 통계를 주는 `get_chart_performance` (머지된 버전은 요청 통계를 빼고 실제 타임아웃과 그 출처만 준다)
 - [apache/superset#47188](https://github.com/apache/superset/pull/47188) doctor: 데이터셋·차트·데이터베이스 정의의 사용자별 캐시 키 검사
 - [apache/superset#47202](https://github.com/apache/superset/pull/47202) doctor: 변경 전 기간과 비교해 doctor 변경의 효과 재기
 
