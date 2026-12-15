@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215g) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215g)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215h) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215h)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 80개 저장소에 PR 166개를 보냈고 71개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 81개 저장소에 PR 167개를 보냈고 72개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -47,6 +47,7 @@ title: Portfolio
 | Apache Superset | SQL Lab에서 64비트를 넘는 정수가 JSON 파싱과 결과 표에서 자릿수를 잃지 않는지 회귀 테스트 추가([#47095](https://github.com/apache/superset/pull/47095)), 두 PR이 엇갈려 깨진 master `lint-frontend` 수정([#47110](https://github.com/apache/superset/pull/47110)) | 2026-12 머지 | [글](/posts/superset-bigint-regression-tests/) |
 | Apache Superset | 불안정한 테스트 정리: hive 가짜 서버의 느린 응답([#47326](https://github.com/apache/superset/pull/47326)), TreeTable 게스트 배치 테스트([#47260](https://github.com/apache/superset/pull/47260)), teams 콜백 테스트의 잠금 해제 타이머([#47253](https://github.com/apache/superset/pull/47253)), MCP 진입점 테스트의 환경 변수 설정 순서([#47237](https://github.com/apache/superset/pull/47237)) | 2026-12 머지 | [글](/posts/superset-flaky-tests/) |
 | Apache Superset | Markdown 링크가 같은 대시보드를 가리키면 앱 안에서 네이티브 필터만 갱신([#47263](https://github.com/apache/superset/pull/47263)) | 2026-12 머지 | [#47263](https://github.com/apache/superset/pull/47263) |
+| Apache Superset | MCP `get_chart_performance` 도구가 차트의 실제 적용 캐시 타임아웃과 그 값이 어디서 왔는지 보고([#47185](https://github.com/apache/superset/pull/47185)) | 2026-12 머지 | [#47185](https://github.com/apache/superset/pull/47185) |
 | Apache Airflow | 그리드와 그래프에서 긴 task 이름의 끝부분이 보이게 하고 전체 이름 툴팁 추가([#77649](https://github.com/apache/airflow/pull/77649)) | 2026-12 머지 | [글](/posts/airflow-long-task-names/) |
 | Apache Airflow | Pools 화면이 슬롯 수 변화를 따라가도록 자동 새로고침 추가. `[api] auto_refresh_interval` 주기로 `GET /api/v2/pools`를 다시 부르고, 자동 새로고침을 끄면 멈추며, 슬롯이 하나도 쓰이지 않으면 10배 느리게 조회([#78609](https://github.com/apache/airflow/pull/78609)) | 2026-12 머지 | [글](/posts/airflow-pools-auto-refresh/) |
 | Apache Airflow | `TableauOperator`에 템플릿 필드 추가. Tableau provider 4.1.0에 포함 | 2023-02 머지 | [글](/posts/airflow-tableau-template-fields/) |
@@ -69,7 +70,7 @@ title: Portfolio
 | Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안. 위 #19042로 이어짐 | 저장소 이관으로 닫힘 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
 | Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 원인 두 가지 수정: queued로 바꿀 때 정렬 키 초기화([#77603](https://github.com/apache/airflow/pull/77603)), 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 같은 정렬 문제를 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
 | Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
-| Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)), MCP `get_chart_performance` 도구([#47185](https://github.com/apache/superset/pull/47185)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
+| Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
