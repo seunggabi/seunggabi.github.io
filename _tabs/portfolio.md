@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215f) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215f)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215g) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215g)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 80개 저장소에 PR 165개를 보냈고 71개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 80개 저장소에 PR 166개를 보냈고 71개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -73,6 +73,7 @@ title: Portfolio
 | Apache Superset | Snowflake 쿼리 비용 추정([#47179](https://github.com/apache/superset/pull/47179)) | 리뷰 대기 | [#47179](https://github.com/apache/superset/pull/47179) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
+| Apache Pinot | `SegmentIndexCreationDriver` 이름 변경 뒤 `Sum0AggregationFunctionTest` 컴파일 수정. 머지 경합으로 깨진 master 테스트 컴파일을 복구([#20562](https://github.com/apache/pinot/pull/20562)) | 리뷰 대기 | [#20562](https://github.com/apache/pinot/pull/20562) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
 | AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |
 
