@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215i) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215i)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261215j) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261215j)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 81개 저장소에 PR 167개를 보냈고 72개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 81개 저장소에 PR 168개를 보냈고 73개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -59,6 +59,7 @@ title: Portfolio
 | audb | 셔플 스트리밍에서 인덱스가 중복된 행이 버퍼에서 함께 사라지던 문제를 위치 기준 슬라이스로 수정([#610](https://github.com/audeering/audb/pull/610)) | 2026-12 머지 | [#610](https://github.com/audeering/audb/pull/610) |
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [#67611](https://github.com/stablyai/orca/pull/67611) |
 | ast-grep | clippy CI 캐시 키를 커밋 해시에서 `Cargo.lock` 해시로 바꾸고 main 푸시에서만 저장하게 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#3185](https://github.com/ast-grep/ast-grep/pull/3185)) | 2026-12 머지 | [#3185](https://github.com/ast-grep/ast-grep/pull/3185) |
+| Rollup | 문서와 소스 주석의 React 이슈 링크가 저장소 이전으로 404가 되던 것을 새 주소로 수정([#6748](https://github.com/rollup/rollup/pull/6748)) | 2026-12 머지 | [#6748](https://github.com/rollup/rollup/pull/6748) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)), HUD 값을 `label:[value]`로 그려 더블클릭으로 값만 복사([#5307](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5307)) | 2026-02, 2026-12 머지 | [글](/posts/oh-my-claudecode-prs/) |
 
