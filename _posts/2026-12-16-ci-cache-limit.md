@@ -11,7 +11,7 @@ image:
 
 2026년 12월 14일, `roboflow/supervision`의 Actions 캐시는 12.3GB였다. 기본 한도 10GB를 넘긴 상태였고, 6.58GB는 PR 5개가 저장한 것이었다. `develop`도 다른 PR도 읽을 수 없는 캐시다.
 
-이런 낭비를 고치는 PR을 여러 저장소에 보냈다. `ast-grep`, `supervision`, `orca` 세 건은 머지됐다. `faiss`는 GitHub에서는 closed지만 Meta 내부 import를 거쳐 [커밋](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)으로 반영됐다. 20건은 아직 열려 있다.
+이런 낭비를 고치는 PR을 여러 저장소에 보냈다. `ast-grep`, `supervision`, `orca`, `xtable` 네 건은 머지됐다. `faiss`는 GitHub에서는 closed지만 Meta 내부 import를 거쳐 [커밋](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)으로 반영됐다. 나머지는 아직 열려 있다.
 
 ## PR이 저장한 캐시는 누가 읽나
 
