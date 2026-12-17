@@ -11,7 +11,7 @@ image:
 
 2026년 12월 14일, `roboflow/supervision`의 Actions 캐시는 12.3GB였다. 기본 한도 10GB를 넘긴 상태였고, 6.58GB는 PR 5개가 저장한 것이었다. `develop`도 다른 PR도 읽을 수 없는 캐시다.
 
-이런 낭비를 고치는 PR을 여러 저장소에 보냈다. `ast-grep`, `supervision`, `orca`, `xtable`, `elasticjob` 다섯 건은 머지됐다. `faiss`는 GitHub에서는 closed지만 Meta 내부 import를 거쳐 [커밋](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)으로 반영됐다. 나머지는 아직 열려 있다.
+이런 낭비를 고치는 PR을 여러 저장소에 보냈다. `ast-grep`, `supervision`, `orca`, `xtable`, `elasticjob`, `opendal` 여섯 건은 머지됐다. `faiss`는 GitHub에서는 closed지만 Meta 내부 import를 거쳐 [커밋](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)으로 반영됐다. 나머지는 아직 열려 있다.
 
 ## PR이 저장한 캐시는 누가 읽나
 
@@ -79,12 +79,12 @@ PR 범위와 상관없이 낭비되는 경우도 있다. `orca`의 모바일 웹
 
 그렇다고 해시 대상을 줄이면 오래된 번들이 쓰일 수 있고, 그대로 두면 두 디렉터리가 자주 바뀌어 적중하기 어렵다. [#67611](https://github.com/stablyai/orca/pull/67611)은 캐시 단계를 지웠다.
 
-## 아직 열려 있는 18건
+## 아직 열려 있는 17건
 
 | 고친 방식 | PR |
 |---|---|
 | PR에서는 저장하지 않기 | [logging-parent#539](https://github.com/apache/logging-parent/pull/539), [dolphinscheduler#18915](https://github.com/apache/dolphinscheduler/pull/18915), [starship#7978](https://github.com/starship/starship/pull/7978), [dspy#11105](https://github.com/stanfordnlp/dspy/pull/11105), [sglang#57744](https://github.com/sgl-project/sglang/pull/57744), [camel#4624](https://github.com/camel-ai/camel/pull/4624), [kyuubi#7908](https://github.com/apache/kyuubi/pull/7908), [hive#7037](https://github.com/apache/hive/pull/7037) |
-| 재사용이 어렵거나 자리만 차지하는 캐시 빼기 | [doris#71914](https://github.com/apache/doris/pull/71914), [loki#27179](https://github.com/grafana/loki/pull/27179), [posthog#150429](https://github.com/PostHog/posthog/pull/150429), [langchainjs#12531](https://github.com/langchain-ai/langchainjs/pull/12531), [zenml#5547](https://github.com/zenml-io/zenml/pull/5547), [AutoGPT#18140](https://github.com/Significant-Gravitas/AutoGPT/pull/18140), [opendal#9808](https://github.com/apache/opendal/pull/9808) |
+| 재사용이 어렵거나 자리만 차지하는 캐시 빼기 | [doris#71914](https://github.com/apache/doris/pull/71914), [loki#27179](https://github.com/grafana/loki/pull/27179), [posthog#150429](https://github.com/PostHog/posthog/pull/150429), [langchainjs#12531](https://github.com/langchain-ai/langchainjs/pull/12531), [zenml#5547](https://github.com/zenml-io/zenml/pull/5547), [AutoGPT#18140](https://github.com/Significant-Gravitas/AutoGPT/pull/18140) |
 | 죽었거나 겹친 캐시 단계 지우기 | [mem0#8334](https://github.com/mem0ai/mem0/pull/8334), [rocketmq#11715](https://github.com/apache/rocketmq/pull/11715), [pinot#20545](https://github.com/apache/pinot/pull/20545) |
 
 키가 문제인 예는 여기에도 있다. `zenml`은 키가 `run_id`로 끝나 정확히 맞는 일이 없었다. `rocketmq`는 checkout 전에 `hashFiles`를 불러 키가 늘 `Linux-maven-`이었고, 처음 저장한 캐시를 계속 복원했다.
