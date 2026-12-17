@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261217r1) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261217r1)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261217r2) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261217r2)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 110개 저장소에 PR 201개를 보냈고 79개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 110개 저장소에 PR 202개를 보냈고 80개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -63,6 +63,7 @@ title: Portfolio
 | Faiss | CI에서 ccache를 main에서만 저장하게 해 PR 실행이 PR 전용 캐시를 쓰지 않게 함. 캐시 한도(10 GB) 중 약 5 GB가 PR 캐시였음([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)). Meta가 내부에서 반영해 PR은 closed로 표시됨 | 2026-12 머지 | [#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2) |
 | Apache OpenDAL | setup-java의 JDK 캐시(3.54 GB)와 Dart 바인딩 `rust/target` 캐시(2.27 GB)를 꺼서 한도(10 GB)를 넘던 Actions 캐시(11.59 GB)에서 5.8 GB 절약([#9808](https://github.com/apache/opendal/pull/9808)) | 2026-12 머지 | [#9808](https://github.com/apache/opendal/pull/9808) |
 | Apache XTable | Spark 검증 워크플로의 Maven 캐시를 PR마다 저장하던 것을 main에서만 저장하게 바꿔 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#1074](https://github.com/apache/incubator-xtable/pull/1074)) | 2026-12 머지 | [#1074](https://github.com/apache/incubator-xtable/pull/1074) |
+| Apache Kafka | 트렁크 CI의 ASF Allowlist Check가 실패하던 것을 docker/setup-qemu-action, docker/setup-buildx-action을 허용 목록에 있는 버전으로 올려 수정([#24680](https://github.com/apache/kafka/pull/24680)) | 2026-12 머지 | [#24680](https://github.com/apache/kafka/pull/24680) |
 | Rollup | 문서와 소스 주석의 React 이슈 링크가 저장소 이전으로 404가 되던 것을 새 주소로 수정([#6748](https://github.com/rollup/rollup/pull/6748)) | 2026-12 머지 | [#6748](https://github.com/rollup/rollup/pull/6748) |
 | Delta Lake (delta-rs) | Python 문서에서 `DeltaTable`에 없는 메서드(`load_version`, `load_with_datetime`, `files`)를 실제 공개 메서드(`load_as_version`, `file_uris`)로 수정([#5231](https://github.com/delta-io/delta-rs/pull/5231)) | 2026-12 머지 | [#5231](https://github.com/delta-io/delta-rs/pull/5231) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |

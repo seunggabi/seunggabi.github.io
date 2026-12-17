@@ -15,9 +15,9 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261217r1)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261217r2)
 
-CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 110개 저장소에 PR 201개를 보내 79개가 머지됐습니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 110개 저장소에 PR 202개를 보내 80개가 머지됐습니다.
 
 ## 경력
 
@@ -49,7 +49,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 110개 저장소에 PR 201개를 보냈고 79개가 머지됐습니다.
+2018년부터 110개 저장소에 PR 202개를 보냈고 80개가 머지됐습니다.
 
 - **Apache Superset** (머지 32건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정과 모달 안 멀티 셀렉트 Done 버튼 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 태그 엔티티 페이지 viewer·수정 시각 표시, 차트 캐시 만료 시각 표시, 대시보드 캐시 데이터 나이 표시, IN 필터 캐시 키 정규화, `superset doctor` 캐시 점검 명령, 비동기 조회 이벤트 로그 표시, 비동기 차트 쿼리 소요 시간 이벤트 로그 기록, 차트 데이터 이벤트 로그에 DB 엔진·캐시 나이·쿼리 시간·행 수 기록, 캐시·쿼리 메트릭에 선택형 `chart_id` 태그, 대시보드 저장 시 viewer 유지, Markdown 링크가 같은 대시보드를 가리킬 때 앱 안에서 네이티브 필터만 갱신, MCP `get_chart_performance` 도구로 차트의 적용 캐시 타임아웃과 출처 확인, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
@@ -65,6 +65,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Faiss**: CI ccache를 main에서만 저장하게 해 PR 전용 캐시가 한도(10 GB)의 절반을 쓰던 것을 막음 ([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2))
 - **Apache OpenDAL**: setup-java의 JDK 캐시와 Dart 바인딩 target 캐시를 꺼서 10 GB 한도를 넘던 Actions 캐시(11.59 GB)에서 5.8 GB 절약 ([#9808](https://github.com/apache/opendal/pull/9808))
 - **Apache XTable**: Spark 검증 워크플로가 PR마다 Maven 캐시를 저장해 10 GB 한도를 넘기던 것을 main에서만 저장하게 변경 ([#1074](https://github.com/apache/incubator-xtable/pull/1074))
+- **Apache Kafka**: 트렁크 CI의 ASF Allowlist Check 실패를 docker setup-qemu·setup-buildx 액션을 허용 목록 버전으로 올려 수정 ([#24680](https://github.com/apache/kafka/pull/24680))
 - **Rollup**: 문서와 소스 주석의 이전된 React 이슈 링크 수정 ([#6748](https://github.com/rollup/rollup/pull/6748))
 - **delta-rs**: Python 문서의 존재하지 않는 메서드 이름을 실제 공개 메서드로 수정 ([#5231](https://github.com/delta-io/delta-rs/pull/5231))
 - 리뷰 중: **Apache Flink** `flink run`이 S3 등 원격 URI의 잡 JAR를 받아 캐시 (FLINK-6405, 2017년 이슈) ([글](/posts/flink-cli-remote-jar/)) · **Apache Airflow** 스케줄러 멈춤 수정 2건 ([글](/posts/airflow-max-active-runs-deadlock/)), DAG 목록 제외 필터 ([글](/posts/airflow-dag-list-exclude/)) · **Apache Iceberg** Kafka Connect `id-columns` 대소문자 처리 · **Apache Superset** 캐시 사용 통계, `superset doctor` 확장(SIP #47258 투표 중, 관리자 Doctor 화면, `cache_timeout` 적용·되돌리기), Markdown 링크 필터 갱신, Snowflake 쿼리 비용 추정, MCP 차트 성능 도구
