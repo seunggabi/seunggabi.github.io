@@ -15,9 +15,9 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r19)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r20)
 
-CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 102개가 머지됐습니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 103개가 머지됐습니다.
 
 ## 경력
 
@@ -49,7 +49,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 102개가 머지됐습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 103개가 머지됐습니다.
 
 - **Apache Superset** (머지 32건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정과 모달 안 멀티 셀렉트 Done 버튼 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 태그 엔티티 페이지 viewer·수정 시각 표시, 차트 캐시 만료 시각 표시, 대시보드 캐시 데이터 나이 표시, IN 필터 캐시 키 정규화, `superset doctor` 캐시 점검 명령, 비동기 조회 이벤트 로그 표시, 비동기 차트 쿼리 소요 시간 이벤트 로그 기록, 차트 데이터 이벤트 로그에 DB 엔진·캐시 나이·쿼리 시간·행 수 기록, 캐시·쿼리 메트릭에 선택형 `chart_id` 태그, 대시보드 저장 시 viewer 유지, Markdown 링크가 같은 대시보드를 가리킬 때 앱 안에서 네이티브 필터만 갱신, MCP `get_chart_performance` 도구로 차트의 적용 캐시 타임아웃과 출처 확인, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
@@ -83,6 +83,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Apache IoTDB**: `README_ZH.md`의 CI 배지 2개가 삭제된 워크플로를 가리켜 404이던 것을 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체 ([#19697](https://github.com/apache/iotdb/pull/19697))
 - **Apache SkyWalking**: trace 데이터 프로토콜 문서의 404 링크 2건을 현재 위치로 교체 ([#14327](https://github.com/apache/skywalking/pull/14327))
 - **Apache Camel**: README의 404였던 A2A 프로토콜 링크와 Camel Karaf 문서 링크를 응답하는 주소로 교체 ([#32138](https://github.com/apache/camel/pull/32138))
+- **Oxc**: `MAINTENANCE.md`의 Oxlint 에코시스템 CI 링크를 404이던 `ci.yml`에서 `oxlint-ci.yml`로 교체 ([#31591](https://github.com/oxc-project/oxc/pull/31591))
 - **Apache Paimon Rust**: README와 DataFusion 크레이트 홈페이지의 죽은 링크 5건 수정 ([#1708](https://github.com/apache/paimon-rust/pull/1708))
 - **Apache Paimon Rust**: 통합 테스트 CI의 캐시 저장을 push에서만 하게 바꿔 PR 캐시가 main 캐시를 밀어내지 않게 함 ([#1707](https://github.com/apache/paimon-rust/pull/1707))
 - **Apache brpc**: 문서의 HTTP/2 스펙 링크가 404이던 것을 RFC 9113 페이지로 교체 ([#3823](https://github.com/apache/brpc/pull/3823)), CI 빌드 캐시를 master push에서만 저장하고 PR에서는 복원만 하게 변경 ([#3822](https://github.com/apache/brpc/pull/3822))
