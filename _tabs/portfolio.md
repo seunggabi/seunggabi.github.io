@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r16) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r16)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r17) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r17)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 99개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 101개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -56,6 +56,7 @@ title: Portfolio
 | Apache Pinot | `SegmentIndexCreationDriver` 이름 변경 뒤 `Sum0AggregationFunctionTest` 컴파일 수정. 머지 경합으로 깨진 master 테스트 컴파일을 복구([#20562](https://github.com/apache/pinot/pull/20562)) | 2026-12 머지 | [#20562](https://github.com/apache/pinot/pull/20562) |
 | Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
 | Apache Paimon | Spark 3과 Spark 4 Java 테스트 스위트가 가장 느린 CI 잡이어서 각각 잡 둘로 나눔. 모듈은 한 번씩만 실행되는지 테스트로 확인([#11860](https://github.com/apache/paimon/pull/11860)) | 2026-12 머지 | [#11860](https://github.com/apache/paimon/pull/11860) |
+| Apache Paimon Rust | README와 DataFusion 크레이트 홈페이지의 죽은 링크 5건 수정. 비활성화된 Discussions 링크는 빼고, 404이던 문서 주소는 응답하는 페이지로 교체([#1708](https://github.com/apache/paimon-rust/pull/1708)) | 2026-12 머지 | [#1708](https://github.com/apache/paimon-rust/pull/1708) |
 | Roboflow Supervision | CI에서 `pull_request` 실행이 uv 캐시를 저장하지 않게 해 PR 전용 캐시가 저장소 캐시 한도(10 GB)를 채우지 않게 함([#3286](https://github.com/roboflow/supervision/pull/3286)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | audb | 셔플 스트리밍에서 인덱스가 중복된 행이 버퍼에서 함께 사라지던 문제를 위치 기준 슬라이스로 수정([#610](https://github.com/audeering/audb/pull/610)) | 2026-12 머지 | [글](/posts/audb-shuffle-duplicate-index/) |
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
@@ -65,6 +66,7 @@ title: Portfolio
 | Pinpoint | maven 워크플로가 PR마다 m2(약 2.4 GB)와 node_install(113 MB) 캐시를 저장하던 것을 `actions/cache/restore`와 `actions/cache/save`로 나눠 push에서만 저장하게 함. 저장소 캐시 10.77 GB 중 7.75 GB가 PR 캐시였음([#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896)) | 2026-12 머지 | [#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896) |
 | Apache OpenDAL | setup-java의 JDK 캐시(3.54 GB)와 Dart 바인딩 `rust/target` 캐시(2.27 GB)를 꺼서 한도(10 GB)를 넘던 Actions 캐시(11.59 GB)에서 5.8 GB 절약([#9808](https://github.com/apache/opendal/pull/9808)) | 2026-12 머지 | [#9808](https://github.com/apache/opendal/pull/9808) |
 | Apache OpenDAL | `object_store`·`dav-server`·`parquet`·`unftp-sbe` 통합 README의 `dev` 문서 링크와 Lua README의 services 링크가 404여서 게시되는 rustdoc 경로와 `/services/`로 수정([#9827](https://github.com/apache/opendal/pull/9827)) | 2026-12 머지 | [#9827](https://github.com/apache/opendal/pull/9827) |
+| Apache Camel | README의 404였던 A2A 프로토콜 링크와 Camel Karaf 문서 링크를 응답하는 주소로 교체([#32138](https://github.com/apache/camel/pull/32138)) | 2026-12 머지 | [#32138](https://github.com/apache/camel/pull/32138) |
 | Apache XTable | Spark 검증 워크플로의 Maven 캐시를 PR마다 저장하던 것을 main에서만 저장하게 바꿔 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#1074](https://github.com/apache/incubator-xtable/pull/1074)) | 2026-12 머지 | [#1074](https://github.com/apache/incubator-xtable/pull/1074) |
 | Apache Beam | Gradle·Cargo 캐시를 PR 재실행에서도 저장하던 것을 push와 schedule에서만 저장하게 하고, tox 캐시는 그 외 이벤트에서 복원만 하게 나눠 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#42262](https://github.com/apache/beam/pull/42262)) | 2026-12 머지 | [#42262](https://github.com/apache/beam/pull/42262) |
 | Apache Kafka | 트렁크 CI의 ASF Allowlist Check가 실패하던 것을 docker/setup-qemu-action, docker/setup-buildx-action을 허용 목록에 있는 버전으로 올려 수정([#24680](https://github.com/apache/kafka/pull/24680)) | 2026-12 머지 | [#24680](https://github.com/apache/kafka/pull/24680) |
