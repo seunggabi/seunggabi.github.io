@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r12) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r12)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r13) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r13)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 94개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 96개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -73,6 +73,8 @@ title: Portfolio
 | Starship | CI의 rust-cache를 `main`과 `v1-main` 푸시에서만 저장하게(`save-if`) 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#7978](https://github.com/starship/starship/pull/7978)) | 2026-12 머지 | [#7978](https://github.com/starship/starship/pull/7978) |
 | 이음오피스 (IeumOffice) | CI의 test·e2e 잡을 병렬 러너로 나눔: 정적 검사 `check` 잡 분리, 단위 테스트 4분할, Playwright 3분할(`--shard`). 포크 실행 기준 전체 소요 66분에서 25분으로 줄어듦([#944](https://github.com/pblsketch/ieumoffice/pull/944)) | 2026-12 머지 | [#944](https://github.com/pblsketch/ieumoffice/pull/944) |
 | Apache GraphAr (incubating) | README의 벤치마크 노트가 가리키던 Acero 문서 링크(`streaming_execution.html`)가 404여서 이동한 `acero/overview.html`로 교체([#1080](https://github.com/apache/incubator-graphar/pull/1080)) | 2026-12 머지 | [#1080](https://github.com/apache/incubator-graphar/pull/1080) |
+| Apache GraphAr (incubating) | C++ ccache를 PR 실행마다 새로 저장하던 것을 main 푸시에서만 저장하게 바꿔 PR 전용 캐시가 한도(10 GB) 중 6.5 GB를 차지하던 문제 해소([#1079](https://github.com/apache/incubator-graphar/pull/1079)) | 2026-12 머지 | [#1079](https://github.com/apache/incubator-graphar/pull/1079) |
+| UnoCSS | `packages-presets/reset` README의 라이선스 링크가 404이던 `./LICENSE`를 실제 파일 `LICENSE.md`로 수정([#5581](https://github.com/unocss/unocss/pull/5581)) | 2026-12 머지 | [#5581](https://github.com/unocss/unocss/pull/5581) |
 | Mermaid | README의 로고와 책 배너 이미지, 문서 링크가 문서 이동 뒤 404여서 `packages/docs` 경로로 고치고 대체 페이지가 없는 배너 링크와 Tutorials 링크는 제거([#9431](https://github.com/mermaid-js/mermaid/pull/9431)) | 2026-12 머지 | [#9431](https://github.com/mermaid-js/mermaid/pull/9431) |
 | Apache IoTDB | `README_ZH.md` 앞쪽 CI 배지 2개가 삭제된 워크플로(`main-unix.yml`, `main-win.yml`)를 가리켜 404여서 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체([#19697](https://github.com/apache/iotdb/pull/19697)) | 2026-12 머지 | [#19697](https://github.com/apache/iotdb/pull/19697) |
 | Apache brpc | 문서(`docs/en/overview.md`, `docs/cn/overview.md`)의 HTTP/2 스펙 링크(`http2.github.io/http2-spec`)가 404여서 RFC 9113 페이지(`httpwg.org/specs/rfc9113.html`)로 교체([#3823](https://github.com/apache/brpc/pull/3823)). 별도로 CI 빌드 캐시(ccache, Bazel)를 master push에서만 저장하고 PR에서는 복원만 하게 바꿈. PR 3개가 캐시 10.10 GB를 차지하던 것을 막음([#3822](https://github.com/apache/brpc/pull/3822)) | 2026-12 머지 | [#3823](https://github.com/apache/brpc/pull/3823), [#3822](https://github.com/apache/brpc/pull/3822) |
