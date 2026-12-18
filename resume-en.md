@@ -16,7 +16,7 @@ permalink: /resume-en/
 **Seunggab Kim** · Data Engineering Team Lead<br>
 seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r14)
 
-Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 96 of them merged.
+Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 97 of them merged.
 
 ## Experience
 
