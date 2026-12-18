@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r15) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r15)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r16) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r16)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 97개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 99개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -59,6 +59,7 @@ title: Portfolio
 | Roboflow Supervision | CI에서 `pull_request` 실행이 uv 캐시를 저장하지 않게 해 PR 전용 캐시가 저장소 캐시 한도(10 GB)를 채우지 않게 함([#3286](https://github.com/roboflow/supervision/pull/3286)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | audb | 셔플 스트리밍에서 인덱스가 중복된 행이 버퍼에서 함께 사라지던 문제를 위치 기준 슬라이스로 수정([#610](https://github.com/audeering/audb/pull/610)) | 2026-12 머지 | [글](/posts/audb-shuffle-duplicate-index/) |
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
+| Apache Hop | PR 빌드가 Maven 캐시를 PR마다 저장해 캐시 한도(10 GB)를 넘기던 것을, PR에서는 복원만 하고 저장은 main 푸시에서만 하게 변경([#10062](https://github.com/apache/hop/pull/10062)) | 2026-12 머지 | [#10062](https://github.com/apache/hop/pull/10062) |
 | ast-grep | clippy CI 캐시 키를 커밋 해시에서 `Cargo.lock` 해시로 바꾸고 main 푸시에서만 저장하게 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#3185](https://github.com/ast-grep/ast-grep/pull/3185)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | Faiss | CI에서 ccache를 main에서만 저장하게 해 PR 실행이 PR 전용 캐시를 쓰지 않게 함. 캐시 한도(10 GB) 중 약 5 GB가 PR 캐시였음([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)). Meta가 내부에서 반영해 PR은 closed로 표시됨 | 2026-12 머지 | [#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2) |
 | Pinpoint | maven 워크플로가 PR마다 m2(약 2.4 GB)와 node_install(113 MB) 캐시를 저장하던 것을 `actions/cache/restore`와 `actions/cache/save`로 나눠 push에서만 저장하게 함. 저장소 캐시 10.77 GB 중 7.75 GB가 PR 캐시였음([#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896)) | 2026-12 머지 | [#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896) |
@@ -78,6 +79,7 @@ title: Portfolio
 | UnoCSS | `packages-presets/reset` README의 라이선스 링크가 404이던 `./LICENSE`를 실제 파일 `LICENSE.md`로 수정([#5581](https://github.com/unocss/unocss/pull/5581)) | 2026-12 머지 | [#5581](https://github.com/unocss/unocss/pull/5581) |
 | Mermaid | README의 로고와 책 배너 이미지, 문서 링크가 문서 이동 뒤 404여서 `packages/docs` 경로로 고치고 대체 페이지가 없는 배너 링크와 Tutorials 링크는 제거([#9431](https://github.com/mermaid-js/mermaid/pull/9431)) | 2026-12 머지 | [#9431](https://github.com/mermaid-js/mermaid/pull/9431) |
 | Apache IoTDB | `README_ZH.md` 앞쪽 CI 배지 2개가 삭제된 워크플로(`main-unix.yml`, `main-win.yml`)를 가리켜 404여서 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체([#19697](https://github.com/apache/iotdb/pull/19697)) | 2026-12 머지 | [#19697](https://github.com/apache/iotdb/pull/19697) |
+| Apache SkyWalking | trace 데이터 프로토콜 문서(`trace-data-protocol-v3.md`)의 404 링크 2건을 현재 위치로 교체([#14327](https://github.com/apache/skywalking/pull/14327)) | 2026-12 머지 | [#14327](https://github.com/apache/skywalking/pull/14327) |
 | Apache brpc | 문서(`docs/en/overview.md`, `docs/cn/overview.md`)의 HTTP/2 스펙 링크(`http2.github.io/http2-spec`)가 404여서 RFC 9113 페이지(`httpwg.org/specs/rfc9113.html`)로 교체([#3823](https://github.com/apache/brpc/pull/3823)). 별도로 CI 빌드 캐시(ccache, Bazel)를 master push에서만 저장하고 PR에서는 복원만 하게 바꿈. PR 3개가 캐시 10.10 GB를 차지하던 것을 막음([#3822](https://github.com/apache/brpc/pull/3822)) | 2026-12 머지 | [#3823](https://github.com/apache/brpc/pull/3823), [#3822](https://github.com/apache/brpc/pull/3822) |
 | Apache Druid | README 링크 3건 정리: 사라진 CodeQL Config 워크플로 배지 행 삭제, 404이던 `querying/querying.html` 링크를 `querying/`로, `druid-website-src`의 `_data` 경로를 `data`로 수정([#21222](https://github.com/apache/druid/pull/21222)) | 2026-12 머지 | [#21222](https://github.com/apache/druid/pull/21222) |
 | Bacon | README의 `bacon --path ../broot` 예시가 이미 제거된 `--path` 옵션을 쓰고 있어 `--project`로 수정([#476](https://github.com/Canop/bacon/pull/476)) | 2026-12 머지 | [#476](https://github.com/Canop/bacon/pull/476) |

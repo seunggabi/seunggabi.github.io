@@ -14,9 +14,9 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r15)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r16)
 
-Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 97 of them merged.
+Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 99 of them merged.
 
 ## Experience
 
@@ -48,7 +48,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-235 pull requests to 134 repositories since 2018, 97 merged.
+235 pull requests to 134 repositories since 2018, 99 merged.
 
 - **Apache Superset** (32 merged): `epoch_us` dataset time format, MCP API key scope limits, dropdown-overlap fix in modals, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, an event log marker for async read-backs, async chart query duration in the event log, DB engine, cache age, query time and row count in the chart data event log, opt-in `chart_id` tags on chart cache and query metrics, keeping dashboard viewers on save, in-app native filter updates for Markdown links to the same dashboard, an MCP `get_chart_performance` tool reporting a chart's effective cache timeout and its source, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
@@ -59,6 +59,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **Roboflow Supervision**: stopped `pull_request` runs from saving uv caches, so PR-scoped caches stop filling the 10 GB cache quota ([#3286](https://github.com/roboflow/supervision/pull/3286))
 - **audb**: fixed stream shuffle losing rows with duplicated index entries ([#610](https://github.com/audeering/audb/pull/610))
 - **Orca**: dropped a mobile web bundle CI cache that never got a hit ([#67611](https://github.com/stablyai/orca/pull/67611))
+- **Apache Hop**: restored the Maven cache on PR builds and saved it only on pushes, so PR runs stop filling the 10 GB Actions cache quota ([#10062](https://github.com/apache/hop/pull/10062))
 - **oh-my-claudecode**: moved the lint and path-gate CI jobs from Node 20 to Node 24, where `npm ci` takes under 10 s instead of ~60 s despite a cache hit, saving about 3.5 runner-minutes per run ([#5353](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5353))
 - **ast-grep**: keyed the clippy CI cache on `Cargo.lock` and saved it only on main, so PR runs stop filling the 10 GB cache quota ([#3185](https://github.com/ast-grep/ast-grep/pull/3185))
 - **Faiss**: saved the CI ccache only on main, so PR-scoped caches (about half of the 10 GB quota) stop piling up ([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2))
@@ -79,6 +80,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **UnoCSS**: fixed the license link in the `reset` preset README that pointed at a missing `./LICENSE`, now `LICENSE.md` ([#5581](https://github.com/unocss/unocss/pull/5581))
 - **Mermaid**: fixed the README logo, book banner image and doc links that 404ed after the docs moved, pointing them at `packages/docs` and removing links with no replacement page ([#9431](https://github.com/mermaid-js/mermaid/pull/9431))
 - **Apache IoTDB**: replaced the two CI badges at the top of `README_ZH.md` that pointed at deleted workflows (404) with the `Unit-Test` and `codecov` badges `README.md` already uses ([#19697](https://github.com/apache/iotdb/pull/19697))
+- **Apache SkyWalking**: fixed two 404 links in the trace data protocol doc by pointing them at their current locations ([#14327](https://github.com/apache/skywalking/pull/14327))
 - **Apache brpc**: replaced the HTTP/2 spec link in the overview docs that returned 404 with the RFC 9113 page ([#3823](https://github.com/apache/brpc/pull/3823)), and made CI build caches save only on master push and restore-only on pull requests ([#3822](https://github.com/apache/brpc/pull/3822))
 - **Apache Druid**: fixed three dead README links: removed the CodeQL Config badge row for a deleted workflow, and repointed the 404 querying docs link and the website-src `_data` path ([#21222](https://github.com/apache/druid/pull/21222))
 - **Bacon**: fixed the README example that used the removed `--path` option, now `--project` ([#476](https://github.com/Canop/bacon/pull/476))
