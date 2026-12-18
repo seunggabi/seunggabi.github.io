@@ -15,9 +15,9 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r10)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r11)
 
-CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 92개가 머지됐습니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 94개가 머지됐습니다.
 
 ## 경력
 
@@ -49,7 +49,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 92개가 머지됐습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 94개가 머지됐습니다.
 
 - **Apache Superset** (머지 32건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정과 모달 안 멀티 셀렉트 Done 버튼 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 태그 엔티티 페이지 viewer·수정 시각 표시, 차트 캐시 만료 시각 표시, 대시보드 캐시 데이터 나이 표시, IN 필터 캐시 키 정규화, `superset doctor` 캐시 점검 명령, 비동기 조회 이벤트 로그 표시, 비동기 차트 쿼리 소요 시간 이벤트 로그 기록, 차트 데이터 이벤트 로그에 DB 엔진·캐시 나이·쿼리 시간·행 수 기록, 캐시·쿼리 메트릭에 선택형 `chart_id` 태그, 대시보드 저장 시 viewer 유지, Markdown 링크가 같은 대시보드를 가리킬 때 앱 안에서 네이티브 필터만 갱신, MCP `get_chart_performance` 도구로 차트의 적용 캐시 타임아웃과 출처 확인, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
@@ -70,6 +70,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Apache Kafka**: 트렁크 CI의 ASF Allowlist Check 실패를 docker setup-qemu·setup-buildx 액션을 허용 목록 버전으로 올려 수정 ([#24680](https://github.com/apache/kafka/pull/24680))
 - **Apache ShardingSphere ElasticJob**: Maven 캐시를 PR에서는 복원만 하도록 setup-java v6 `cache-read-only`로 바꿔 PR 실행이 10 GB 한도를 채우지 않게 함 ([#2652](https://github.com/apache/shardingsphere-elasticjob/pull/2652))
 - **Rollup**: 문서와 소스 주석의 이전된 React 이슈 링크 수정 ([#6748](https://github.com/rollup/rollup/pull/6748))
+- **Rollup**: `rollup --help`에 빠진 설정 파일 옵션 3개(`--bundleConfigAsCjs`, `--configPlugin`, `--configImportAttributesKey`) 추가 ([#6772](https://github.com/rollup/rollup/pull/6772))
 - **Apache Hudi (hudi-rs)**: `avro_to_arrow` README의 DataFusion 링크가 404이던 것을 마지막으로 해당 코드가 있는 릴리스 태그 53.1.0으로 고정 ([#1304](https://github.com/apache/hudi-rs/pull/1304))
 - **Starship**: CI의 rust-cache를 `main`과 `v1-main` 푸시에서만 저장하게(`save-if`) 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함 ([#7978](https://github.com/starship/starship/pull/7978))
 - **Apache GraphAr (incubating)**: README 벤치마크 노트의 Acero 문서 링크가 404이던 것을 이동한 `acero/overview.html`로 교체 ([#1080](https://github.com/apache/incubator-graphar/pull/1080))

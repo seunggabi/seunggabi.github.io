@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r10) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r10)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r11) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r11)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 92개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 94개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -68,6 +68,7 @@ title: Portfolio
 | Apache Kafka | 트렁크 CI의 ASF Allowlist Check가 실패하던 것을 docker/setup-qemu-action, docker/setup-buildx-action을 허용 목록에 있는 버전으로 올려 수정([#24680](https://github.com/apache/kafka/pull/24680)) | 2026-12 머지 | [#24680](https://github.com/apache/kafka/pull/24680) |
 | Apache ShardingSphere ElasticJob | Maven 캐시를 PR마다 저장하던 것을 setup-java v6의 `cache-read-only`로 PR에서는 복원만 하게 바꿔 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#2652](https://github.com/apache/shardingsphere-elasticjob/pull/2652)) | 2026-12 머지 | [#2652](https://github.com/apache/shardingsphere-elasticjob/pull/2652) |
 | Rollup | 문서와 소스 주석의 React 이슈 링크가 저장소 이전으로 404가 되던 것을 새 주소로 수정([#6748](https://github.com/rollup/rollup/pull/6748)) | 2026-12 머지 | [#6748](https://github.com/rollup/rollup/pull/6748) |
+| Rollup | `rollup --help`에 빠져 있던 `--bundleConfigAsCjs`, `--configPlugin`, `--configImportAttributesKey` 옵션을 도움말과 기대 출력에 추가([#6772](https://github.com/rollup/rollup/pull/6772)) | 2026-12 머지 | [#6772](https://github.com/rollup/rollup/pull/6772) |
 | Apache Hudi (hudi-rs) | `avro_to_arrow` README의 DataFusion 링크가 코드 삭제로 404가 되어 마지막으로 해당 디렉터리가 있는 릴리스 태그 53.1.0으로 고정([#1304](https://github.com/apache/hudi-rs/pull/1304)) | 2026-12 머지 | [#1304](https://github.com/apache/hudi-rs/pull/1304) |
 | Starship | CI의 rust-cache를 `main`과 `v1-main` 푸시에서만 저장하게(`save-if`) 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#7978](https://github.com/starship/starship/pull/7978)) | 2026-12 머지 | [#7978](https://github.com/starship/starship/pull/7978) |
 | Apache GraphAr (incubating) | README의 벤치마크 노트가 가리키던 Acero 문서 링크(`streaming_execution.html`)가 404여서 이동한 `acero/overview.html`로 교체([#1080](https://github.com/apache/incubator-graphar/pull/1080)) | 2026-12 머지 | [#1080](https://github.com/apache/incubator-graphar/pull/1080) |
