@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r17)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r18)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 101개가 머지됐습니다.
 
@@ -82,6 +82,8 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Mermaid**: 문서 이동 뒤 404이던 README 로고·책 배너 이미지와 문서 링크를 `packages/docs` 경로로 고치고, 대체 페이지가 없는 링크는 제거 ([#9431](https://github.com/mermaid-js/mermaid/pull/9431))
 - **Apache IoTDB**: `README_ZH.md`의 CI 배지 2개가 삭제된 워크플로를 가리켜 404이던 것을 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체 ([#19697](https://github.com/apache/iotdb/pull/19697))
 - **Apache SkyWalking**: trace 데이터 프로토콜 문서의 404 링크 2건을 현재 위치로 교체 ([#14327](https://github.com/apache/skywalking/pull/14327))
+- **Apache Camel**: README의 404였던 A2A 프로토콜 링크와 Camel Karaf 문서 링크를 응답하는 주소로 교체 ([#32138](https://github.com/apache/camel/pull/32138))
+- **Apache Paimon Rust**: README와 DataFusion 크레이트 홈페이지의 죽은 링크 5건 수정 ([#1708](https://github.com/apache/paimon-rust/pull/1708))
 - **Apache brpc**: 문서의 HTTP/2 스펙 링크가 404이던 것을 RFC 9113 페이지로 교체 ([#3823](https://github.com/apache/brpc/pull/3823)), CI 빌드 캐시를 master push에서만 저장하고 PR에서는 복원만 하게 변경 ([#3822](https://github.com/apache/brpc/pull/3822))
 - **Apache Druid**: README의 죽은 링크 3건 정리: 삭제된 CodeQL Config 배지 행 제거, 404이던 쿼리 문서 링크와 website-src `_data` 경로 수정 ([#21222](https://github.com/apache/druid/pull/21222))
 - **Bacon**: README의 `--path` 예시를 제거된 옵션 대신 `--project`로 수정 ([#476](https://github.com/Canop/bacon/pull/476))

@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r17)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r18)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 101 of them merged.
 
@@ -81,6 +81,8 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **Mermaid**: fixed the README logo, book banner image and doc links that 404ed after the docs moved, pointing them at `packages/docs` and removing links with no replacement page ([#9431](https://github.com/mermaid-js/mermaid/pull/9431))
 - **Apache IoTDB**: replaced the two CI badges at the top of `README_ZH.md` that pointed at deleted workflows (404) with the `Unit-Test` and `codecov` badges `README.md` already uses ([#19697](https://github.com/apache/iotdb/pull/19697))
 - **Apache SkyWalking**: fixed two 404 links in the trace data protocol doc by pointing them at their current locations ([#14327](https://github.com/apache/skywalking/pull/14327))
+- **Apache Camel**: replaced the 404 A2A protocol and Camel Karaf doc links in the README with working URLs ([#32138](https://github.com/apache/camel/pull/32138))
+- **Apache Paimon Rust**: fixed five dead links in the READMEs and the DataFusion crate homepage ([#1708](https://github.com/apache/paimon-rust/pull/1708))
 - **Apache brpc**: replaced the HTTP/2 spec link in the overview docs that returned 404 with the RFC 9113 page ([#3823](https://github.com/apache/brpc/pull/3823)), and made CI build caches save only on master push and restore-only on pull requests ([#3822](https://github.com/apache/brpc/pull/3822))
 - **Apache Druid**: fixed three dead README links: removed the CodeQL Config badge row for a deleted workflow, and repointed the 404 querying docs link and the website-src `_data` path ([#21222](https://github.com/apache/druid/pull/21222))
 - **Bacon**: fixed the README example that used the removed `--path` option, now `--project` ([#476](https://github.com/Canop/bacon/pull/476))
