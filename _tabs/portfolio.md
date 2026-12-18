@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r4) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r4)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r5) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r5)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 133개 저장소에 PR 234개를 보냈고 86개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 133개 저장소에 PR 234개를 보냈고 87개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -71,6 +71,7 @@ title: Portfolio
 | Apache Hudi (hudi-rs) | `avro_to_arrow` README의 DataFusion 링크가 코드 삭제로 404가 되어 마지막으로 해당 디렉터리가 있는 릴리스 태그 53.1.0으로 고정([#1304](https://github.com/apache/hudi-rs/pull/1304)) | 2026-12 머지 | [#1304](https://github.com/apache/hudi-rs/pull/1304) |
 | Starship | CI의 rust-cache를 `main`과 `v1-main` 푸시에서만 저장하게(`save-if`) 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#7978](https://github.com/starship/starship/pull/7978)) | 2026-12 머지 | [#7978](https://github.com/starship/starship/pull/7978) |
 | Apache GraphAr (incubating) | README의 벤치마크 노트가 가리키던 Acero 문서 링크(`streaming_execution.html`)가 404여서 이동한 `acero/overview.html`로 교체([#1080](https://github.com/apache/incubator-graphar/pull/1080)) | 2026-12 머지 | [#1080](https://github.com/apache/incubator-graphar/pull/1080) |
+| Mermaid | README의 로고와 책 배너 이미지, 문서 링크가 문서 이동 뒤 404여서 `packages/docs` 경로로 고치고 대체 페이지가 없는 배너 링크와 Tutorials 링크는 제거([#9431](https://github.com/mermaid-js/mermaid/pull/9431)) | 2026-12 머지 | [#9431](https://github.com/mermaid-js/mermaid/pull/9431) |
 | Delta Lake (delta-rs) | Python 문서에서 `DeltaTable`에 없는 메서드(`load_version`, `load_with_datetime`, `files`)를 실제 공개 메서드(`load_as_version`, `file_uris`)로 수정([#5231](https://github.com/delta-io/delta-rs/pull/5231)) | 2026-12 머지 | [#5231](https://github.com/delta-io/delta-rs/pull/5231) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)), HUD 값을 `label:[value]`로 그려 더블클릭으로 값만 복사([#5307](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5307)), lint·경로 게이트 CI 잡을 Node 20에서 24로 옮겨 `npm ci` 약 60초를 10초 안쪽으로 단축([#5353](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5353)) | 2026-02, 2026-12 머지 | [글](/posts/oh-my-claudecode-prs/) |
