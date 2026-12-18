@@ -15,9 +15,9 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r13)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r14)
 
-CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 96개가 머지됐습니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 97개가 머지됐습니다.
 
 ## 경력
 
@@ -49,7 +49,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 
 ## 오픈소스
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 96개가 머지됐습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 97개가 머지됐습니다.
 
 - **Apache Superset** (머지 32건): 데이터셋 시간 포맷 `epoch_us` ([글](/posts/superset-epoch-us/)), MCP API 키 발급 범위 제한 ([글](/posts/superset-api-key-scopes/)), 모달 드롭다운 겹침 수정과 모달 안 멀티 셀렉트 Done 버튼 ([글](/posts/superset-select-modal-footer/)), 태그 칩 말줄임, 목록 열 너비 조절, 태그 다중 선택 필터, 태그 엔티티 페이지 viewer·수정 시각 표시, 차트 캐시 만료 시각 표시, 대시보드 캐시 데이터 나이 표시, IN 필터 캐시 키 정규화, `superset doctor` 캐시 점검 명령, 비동기 조회 이벤트 로그 표시, 비동기 차트 쿼리 소요 시간 이벤트 로그 기록, 차트 데이터 이벤트 로그에 DB 엔진·캐시 나이·쿼리 시간·행 수 기록, 캐시·쿼리 메트릭에 선택형 `chart_id` 태그, 대시보드 저장 시 viewer 유지, Markdown 링크가 같은 대시보드를 가리킬 때 앱 안에서 네이티브 필터만 갱신, MCP `get_chart_performance` 도구로 차트의 적용 캐시 타임아웃과 출처 확인, CI 수정. 다운로드 사유 기록 기능을 SIP-230으로 제안해 투표 통과 후 머지 ([글](/posts/superset-download-reason-sip/))
 - **Apache Spark**: `SparkSession.builder.config(Map)` 추가, 3.4.0 포함 ([글](/posts/spark-session-config-map/))
@@ -63,6 +63,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **oh-my-claudecode**: lint·경로 게이트 CI 잡을 Node 20에서 24로 옮겨 `npm ci`가 캐시 적중에도 약 60초 걸리던 것을 10초 안쪽으로 단축, 실행당 러너 약 3.5분 절약 ([#5353](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5353))
 - **ast-grep**: clippy CI 캐시 키를 `Cargo.lock` 해시로 바꾸고 main에서만 저장해 CI 캐시 한도 절약 ([#3185](https://github.com/ast-grep/ast-grep/pull/3185))
 - **Faiss**: CI ccache를 main에서만 저장하게 해 PR 전용 캐시가 한도(10 GB)의 절반을 쓰던 것을 막음 ([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2))
+- **Pinpoint**: maven 워크플로가 PR마다 m2(약 2.4 GB)·node_install 캐시를 저장하던 것을 push에서만 저장하게 해 PR 전용 캐시가 한도를 채우지 않게 함 ([#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896))
 - **Apache OpenDAL**: setup-java의 JDK 캐시와 Dart 바인딩 target 캐시를 꺼서 10 GB 한도를 넘던 Actions 캐시(11.59 GB)에서 5.8 GB 절약 ([#9808](https://github.com/apache/opendal/pull/9808))
 - **Apache OpenDAL**: 통합 README 4개의 `dev` 문서 링크와 Lua README의 services 링크가 404이던 것을 올바른 경로로 수정 ([#9827](https://github.com/apache/opendal/pull/9827))
 - **Apache XTable**: Spark 검증 워크플로가 PR마다 Maven 캐시를 저장해 10 GB 한도를 넘기던 것을 main에서만 저장하게 변경 ([#1074](https://github.com/apache/incubator-xtable/pull/1074))

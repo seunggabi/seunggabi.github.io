@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r13) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r13)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r14) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r14)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 96개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 97개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -61,6 +61,7 @@ title: Portfolio
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | ast-grep | clippy CI 캐시 키를 커밋 해시에서 `Cargo.lock` 해시로 바꾸고 main 푸시에서만 저장하게 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#3185](https://github.com/ast-grep/ast-grep/pull/3185)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | Faiss | CI에서 ccache를 main에서만 저장하게 해 PR 실행이 PR 전용 캐시를 쓰지 않게 함. 캐시 한도(10 GB) 중 약 5 GB가 PR 캐시였음([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2)). Meta가 내부에서 반영해 PR은 closed로 표시됨 | 2026-12 머지 | [#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2) |
+| Pinpoint | maven 워크플로가 PR마다 m2(약 2.4 GB)와 node_install(113 MB) 캐시를 저장하던 것을 `actions/cache/restore`와 `actions/cache/save`로 나눠 push에서만 저장하게 함. 저장소 캐시 10.77 GB 중 7.75 GB가 PR 캐시였음([#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896)) | 2026-12 머지 | [#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896) |
 | Apache OpenDAL | setup-java의 JDK 캐시(3.54 GB)와 Dart 바인딩 `rust/target` 캐시(2.27 GB)를 꺼서 한도(10 GB)를 넘던 Actions 캐시(11.59 GB)에서 5.8 GB 절약([#9808](https://github.com/apache/opendal/pull/9808)) | 2026-12 머지 | [#9808](https://github.com/apache/opendal/pull/9808) |
 | Apache OpenDAL | `object_store`·`dav-server`·`parquet`·`unftp-sbe` 통합 README의 `dev` 문서 링크와 Lua README의 services 링크가 404여서 게시되는 rustdoc 경로와 `/services/`로 수정([#9827](https://github.com/apache/opendal/pull/9827)) | 2026-12 머지 | [#9827](https://github.com/apache/opendal/pull/9827) |
 | Apache XTable | Spark 검증 워크플로의 Maven 캐시를 PR마다 저장하던 것을 main에서만 저장하게 바꿔 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함([#1074](https://github.com/apache/incubator-xtable/pull/1074)) | 2026-12 머지 | [#1074](https://github.com/apache/incubator-xtable/pull/1074) |

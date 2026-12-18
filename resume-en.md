@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r13)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r14)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 96 of them merged.
 
@@ -48,7 +48,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 
 ## Open Source
 
-235 pull requests to 134 repositories since 2018, 96 merged.
+235 pull requests to 134 repositories since 2018, 97 merged.
 
 - **Apache Superset** (32 merged): `epoch_us` dataset time format, MCP API key scope limits, dropdown-overlap fix in modals, a Done action for multi-selects inside modals, tag chip ellipsis, resizable list columns, multi-select tag filter, viewers and last modified on the tag entities page, chart cache expiry display, dashboard cache data age, IN filter cache key normalization, `superset doctor` cache check command, an event log marker for async read-backs, async chart query duration in the event log, DB engine, cache age, query time and row count in the chart data event log, opt-in `chart_id` tags on chart cache and query metrics, keeping dashboard viewers on save, in-app native filter updates for Markdown links to the same dashboard, an MCP `get_chart_performance` tool reporting a chart's effective cache timeout and its source, CI fixes; download reason logging, proposed as SIP-230, passed the vote and merged
 - **Apache Spark**: added `SparkSession.builder.config(Map)`, shipped in 3.4.0
@@ -62,6 +62,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **oh-my-claudecode**: moved the lint and path-gate CI jobs from Node 20 to Node 24, where `npm ci` takes under 10 s instead of ~60 s despite a cache hit, saving about 3.5 runner-minutes per run ([#5353](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5353))
 - **ast-grep**: keyed the clippy CI cache on `Cargo.lock` and saved it only on main, so PR runs stop filling the 10 GB cache quota ([#3185](https://github.com/ast-grep/ast-grep/pull/3185))
 - **Faiss**: saved the CI ccache only on main, so PR-scoped caches (about half of the 10 GB quota) stop piling up ([#6091](https://github.com/facebookresearch/faiss/commit/3634d63b734440a1bc3895bae9e2293c69799fe2))
+- **Pinpoint**: saved the maven workflow's m2 (about 2.4 GB) and node_install caches only on push, so PR runs stop saving their own caches ([#14896](https://github.com/pinpoint-apm/pinpoint/pull/14896))
 - **Apache OpenDAL**: stopped caching JDKs and the Dart binding target directory, freeing 5.8 GB of an 11.59 GB Actions cache that was over the 10 GB limit ([#9808](https://github.com/apache/opendal/pull/9808))
 - **Apache OpenDAL**: fixed dead documentation links in four integration READMEs and the Lua README ([#9827](https://github.com/apache/opendal/pull/9827))
 - **Apache XTable**: saved the Spark validation workflow's Maven cache only on main, so PR runs stop filling the 10 GB Actions cache quota ([#1074](https://github.com/apache/incubator-xtable/pull/1074))
