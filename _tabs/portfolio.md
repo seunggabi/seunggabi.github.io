@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r8) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r8)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r9) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r9)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 133개 저장소에 PR 234개를 보냈고 90개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 91개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -73,7 +73,7 @@ title: Portfolio
 | Apache GraphAr (incubating) | README의 벤치마크 노트가 가리키던 Acero 문서 링크(`streaming_execution.html`)가 404여서 이동한 `acero/overview.html`로 교체([#1080](https://github.com/apache/incubator-graphar/pull/1080)) | 2026-12 머지 | [#1080](https://github.com/apache/incubator-graphar/pull/1080) |
 | Mermaid | README의 로고와 책 배너 이미지, 문서 링크가 문서 이동 뒤 404여서 `packages/docs` 경로로 고치고 대체 페이지가 없는 배너 링크와 Tutorials 링크는 제거([#9431](https://github.com/mermaid-js/mermaid/pull/9431)) | 2026-12 머지 | [#9431](https://github.com/mermaid-js/mermaid/pull/9431) |
 | Apache IoTDB | `README_ZH.md` 앞쪽 CI 배지 2개가 삭제된 워크플로(`main-unix.yml`, `main-win.yml`)를 가리켜 404여서 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체([#19697](https://github.com/apache/iotdb/pull/19697)) | 2026-12 머지 | [#19697](https://github.com/apache/iotdb/pull/19697) |
-| Apache brpc | 문서(`docs/en/overview.md`, `docs/cn/overview.md`)의 HTTP/2 스펙 링크(`http2.github.io/http2-spec`)가 404여서 RFC 9113 페이지(`httpwg.org/specs/rfc9113.html`)로 교체([#3823](https://github.com/apache/brpc/pull/3823)) | 2026-12 머지 | [#3823](https://github.com/apache/brpc/pull/3823) |
+| Apache brpc | 문서(`docs/en/overview.md`, `docs/cn/overview.md`)의 HTTP/2 스펙 링크(`http2.github.io/http2-spec`)가 404여서 RFC 9113 페이지(`httpwg.org/specs/rfc9113.html`)로 교체([#3823](https://github.com/apache/brpc/pull/3823)). 별도로 CI 빌드 캐시(ccache, Bazel)를 master push에서만 저장하고 PR에서는 복원만 하게 바꿈. PR 3개가 캐시 10.10 GB를 차지하던 것을 막음([#3822](https://github.com/apache/brpc/pull/3822)) | 2026-12 머지 | [#3823](https://github.com/apache/brpc/pull/3823), [#3822](https://github.com/apache/brpc/pull/3822) |
 | Apache Druid | README 링크 3건 정리: 사라진 CodeQL Config 워크플로 배지 행 삭제, 404이던 `querying/querying.html` 링크를 `querying/`로, `druid-website-src`의 `_data` 경로를 `data`로 수정([#21222](https://github.com/apache/druid/pull/21222)) | 2026-12 머지 | [#21222](https://github.com/apache/druid/pull/21222) |
 | Delta Lake (delta-rs) | Python 문서에서 `DeltaTable`에 없는 메서드(`load_version`, `load_with_datetime`, `files`)를 실제 공개 메서드(`load_as_version`, `file_uris`)로 수정([#5231](https://github.com/delta-io/delta-rs/pull/5231)) | 2026-12 머지 | [#5231](https://github.com/delta-io/delta-rs/pull/5231) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
