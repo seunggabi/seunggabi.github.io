@@ -14,7 +14,7 @@ permalink: /resume-en/
 </style>
 
 **Seunggab Kim** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r11)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [한국어](/resume/) · [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r12)
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. In my current role I am the sole owner of the whole data platform. When the root cause is in open source, I fix it upstream: my fixes have been merged into Apache Superset (32 merged), Apache Spark and Apache Airflow, and since 2018 I have sent 235 pull requests to 134 repositories, 94 of them merged.
 
@@ -72,6 +72,7 @@ Data engineer who designs and runs data platforms from CDC and streaming to a la
 - **Rollup**: added three config-file flags (`--bundleConfigAsCjs`, `--configPlugin`, `--configImportAttributesKey`) missing from `rollup --help` ([#6772](https://github.com/rollup/rollup/pull/6772))
 - **Apache Hudi (hudi-rs)**: pinned a DataFusion link in the `avro_to_arrow` README that 404ed to tag 53.1.0, the last release that still has that directory ([#1304](https://github.com/apache/hudi-rs/pull/1304))
 - **Starship**: saved the CI rust-cache only on pushes to `main` and `v1-main` (`save-if`), so PR runs stop filling the 10 GB Actions cache quota ([#7978](https://github.com/starship/starship/pull/7978))
+- **IeumOffice**: split the CI test and e2e jobs over parallel runners (a separate check job, 4 unit-test slices, 3 Playwright shards), cutting wall time on a fork run from 66 to 25 minutes ([#944](https://github.com/pblsketch/ieumoffice/pull/944))
 - **Apache GraphAr (incubating)**: replaced the Acero docs link in the README benchmark notes that returned 404 with the moved `acero/overview.html` ([#1080](https://github.com/apache/incubator-graphar/pull/1080))
 - **Mermaid**: fixed the README logo, book banner image and doc links that 404ed after the docs moved, pointing them at `packages/docs` and removing links with no replacement page ([#9431](https://github.com/mermaid-js/mermaid/pull/9431))
 - **Apache IoTDB**: replaced the two CI badges at the top of `README_ZH.md` that pointed at deleted workflows (404) with the `Unit-Test` and `codecov` badges `README.md` already uses ([#19697](https://github.com/apache/iotdb/pull/19697))

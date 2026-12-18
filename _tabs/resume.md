@@ -15,7 +15,7 @@ title: Resume
 </style>
 
 **김승갑 (Seunggab Kim)** · Data Engineering Team Lead<br>
-seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r11)
+seunggabi@gmail.com · [LinkedIn](https://www.linkedin.com/in/seunggabi/) · [GitHub](https://github.com/seunggabi) · [Blog](https://seunggabi.github.io/) · [English](/resume-en/) · [PDF](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r12)
 
 CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 데이터 플랫폼 전체를 단독으로 설계·운영합니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올리고, Apache Superset에 32건, Apache Spark·Airflow에도 머지됐습니다. 2018년부터 134개 저장소에 PR 235개를 보내 94개가 머지됐습니다.
 
@@ -73,6 +73,7 @@ CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·
 - **Rollup**: `rollup --help`에 빠진 설정 파일 옵션 3개(`--bundleConfigAsCjs`, `--configPlugin`, `--configImportAttributesKey`) 추가 ([#6772](https://github.com/rollup/rollup/pull/6772))
 - **Apache Hudi (hudi-rs)**: `avro_to_arrow` README의 DataFusion 링크가 404이던 것을 마지막으로 해당 코드가 있는 릴리스 태그 53.1.0으로 고정 ([#1304](https://github.com/apache/hudi-rs/pull/1304))
 - **Starship**: CI의 rust-cache를 `main`과 `v1-main` 푸시에서만 저장하게(`save-if`) 해 PR 실행이 캐시 한도(10 GB)를 채우지 않게 함 ([#7978](https://github.com/starship/starship/pull/7978))
+- **이음오피스 (IeumOffice)**: CI의 test·e2e 잡을 병렬 러너로 분할해(검사 잡 분리, 단위 테스트 4분할, Playwright 3분할) 포크 실행 기준 전체 소요를 66분에서 25분으로 단축 ([#944](https://github.com/pblsketch/ieumoffice/pull/944))
 - **Apache GraphAr (incubating)**: README 벤치마크 노트의 Acero 문서 링크가 404이던 것을 이동한 `acero/overview.html`로 교체 ([#1080](https://github.com/apache/incubator-graphar/pull/1080))
 - **Mermaid**: 문서 이동 뒤 404이던 README 로고·책 배너 이미지와 문서 링크를 `packages/docs` 경로로 고치고, 대체 페이지가 없는 링크는 제거 ([#9431](https://github.com/mermaid-js/mermaid/pull/9431))
 - **Apache IoTDB**: `README_ZH.md`의 CI 배지 2개가 삭제된 워크플로를 가리켜 404이던 것을 `README.md`와 같은 `Unit-Test`·`codecov` 배지로 교체 ([#19697](https://github.com/apache/iotdb/pull/19697))
