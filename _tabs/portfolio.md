@@ -8,7 +8,7 @@ title: Portfolio
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 단독으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r18) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r18)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261218r19) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261218r19)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,7 +23,7 @@ title: Portfolio
 
 ## 오픈소스 기여
 
-2018년부터 134개 저장소에 PR 235개를 보냈고 101개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
+2018년부터 134개 저장소에 PR 235개를 보냈고 102개가 머지됐습니다. 그중 데이터 도구와 개발 도구 쪽 기여만 추렸습니다.
 
 | 프로젝트 | 기여 | 결과 | 글 |
 |---|---|---|---|
@@ -57,6 +57,7 @@ title: Portfolio
 | Apache Paimon | pypaimon `global_index_evaluator_test`의 같은 필드 동시성 테스트에서 sleep으로 타이밍을 맞추던 것을 barrier로 바꿔 결정적으로 수정([#11848](https://github.com/apache/paimon/pull/11848)) | 2026-12 머지 | [#11848](https://github.com/apache/paimon/pull/11848) |
 | Apache Paimon | Spark 3과 Spark 4 Java 테스트 스위트가 가장 느린 CI 잡이어서 각각 잡 둘로 나눔. 모듈은 한 번씩만 실행되는지 테스트로 확인([#11860](https://github.com/apache/paimon/pull/11860)) | 2026-12 머지 | [#11860](https://github.com/apache/paimon/pull/11860) |
 | Apache Paimon Rust | README와 DataFusion 크레이트 홈페이지의 죽은 링크 5건 수정. 비활성화된 Discussions 링크는 빼고, 404이던 문서 주소는 응답하는 페이지로 교체([#1708](https://github.com/apache/paimon-rust/pull/1708)) | 2026-12 머지 | [#1708](https://github.com/apache/paimon-rust/pull/1708) |
+| Apache Paimon Rust | 통합 테스트 CI가 PR마다 cargo·target 캐시를 따로 저장해 10 GB 한도에서 main 캐시를 밀어내던 문제 수정. 캐시 저장은 push에서만 하게 함([#1707](https://github.com/apache/paimon-rust/pull/1707)) | 2026-12 머지 | [#1707](https://github.com/apache/paimon-rust/pull/1707) |
 | Roboflow Supervision | CI에서 `pull_request` 실행이 uv 캐시를 저장하지 않게 해 PR 전용 캐시가 저장소 캐시 한도(10 GB)를 채우지 않게 함([#3286](https://github.com/roboflow/supervision/pull/3286)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
 | audb | 셔플 스트리밍에서 인덱스가 중복된 행이 버퍼에서 함께 사라지던 문제를 위치 기준 슬라이스로 수정([#610](https://github.com/audeering/audb/pull/610)) | 2026-12 머지 | [글](/posts/audb-shuffle-duplicate-index/) |
 | Orca | 키가 계속 바뀌어 한 번도 적중하지 않던 모바일 웹 번들 CI 캐시를 제거([#67611](https://github.com/stablyai/orca/pull/67611)) | 2026-12 머지 | [글](/posts/ci-cache-limit/) |
