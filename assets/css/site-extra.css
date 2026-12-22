@@ -53,7 +53,7 @@
   .sync-box { opacity: 1; padding-top: .9rem; }
   .sync-hint { margin-top: .45rem; font-size: .72rem; line-height: 1.4; color: var(--text-muted-color, #6c757d); word-break: break-all; }
   /* Sidebar section labels: 커리어 (profile, resume, portfolio) and 글 찾기 (categories, tags, archives) */
-  #sidebar li.nav-item:has(> a[href$="/about/"])::before,
+  #sidebar li.nav-item:has(> a[href$="/profile/"])::before,
   #sidebar li.nav-item:has(> a[href$="/categories/"])::before {
     display: block;
     margin: 1rem 0 .25rem;
@@ -63,7 +63,7 @@
     letter-spacing: .08em;
     opacity: .75;
   }
-  #sidebar li.nav-item:has(> a[href$="/about/"])::before { content: "커리어"; }
+  #sidebar li.nav-item:has(> a[href$="/profile/"])::before { content: "커리어"; }
   #sidebar li.nav-item:has(> a[href$="/categories/"])::before { content: "글 찾기"; }
   .sidebar-intro { align-self: stretch; margin: 0; padding: 1.25rem 1rem 0 2.5rem; font-size: .8rem; line-height: 1.6; opacity: .8; }
   /* Sidebar bottom: the mode toggle sits on its own row so the five icons (github, email, rss, linkedin, music) fit on one line */
@@ -143,7 +143,7 @@
   #series-nav li.is-read-item a { opacity: .75; }
   #read-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1060; transform: scaleX(0); transform-origin: 0 50%; background: var(--link-color, #2a408e); pointer-events: none; }
   @media print { #read-bar { display: none !important; } }
-  /* Profile page (/about/): hero and cards. Tints mix a hue (--h) into the page background, so light and dark need no separate rules. */
+  /* Profile page (/profile/): hero and cards. Tints mix a hue (--h) into the page background, so light and dark need no separate rules. */
   .pf-hero { padding: 1rem 0 1.5rem; text-align: center; }
   .pf-hero p { margin: 0; }
   .content .pf-hero .pf-avatar { display: inline-block; width: 120px; height: 120px; border: 0; border-radius: 50%; overflow: hidden; }
