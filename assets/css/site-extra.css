@@ -52,8 +52,8 @@
   .post-stats { margin-top: .5rem; font-size: .8rem; color: var(--text-muted-color, #6c757d); }
   .sync-box { opacity: 1; padding-top: .9rem; }
   .sync-hint { margin-top: .45rem; font-size: .72rem; line-height: 1.4; color: var(--text-muted-color, #6c757d); word-break: break-all; }
-  /* Sidebar section labels: 커리어 (resume, portfolio) and 글 찾기 (categories, tags, archives) */
-  #sidebar li.nav-item:has(> a[href$="/resume/"])::before,
+  /* Sidebar section labels: 커리어 (profile, resume, portfolio) and 글 찾기 (categories, tags, archives) */
+  #sidebar li.nav-item:has(> a[href$="/about/"])::before,
   #sidebar li.nav-item:has(> a[href$="/categories/"])::before {
     display: block;
     margin: 1rem 0 .25rem;
@@ -63,7 +63,7 @@
     letter-spacing: .08em;
     opacity: .75;
   }
-  #sidebar li.nav-item:has(> a[href$="/resume/"])::before { content: "커리어"; }
+  #sidebar li.nav-item:has(> a[href$="/about/"])::before { content: "커리어"; }
   #sidebar li.nav-item:has(> a[href$="/categories/"])::before { content: "글 찾기"; }
   .sidebar-intro { align-self: stretch; margin: 0; padding: 1.25rem 1rem 0 2.5rem; font-size: .8rem; line-height: 1.6; opacity: .8; }
   /* Sidebar bottom: the mode toggle sits on its own row so the five icons (github, email, rss, linkedin, music) fit on one line */
@@ -143,3 +143,35 @@
   #series-nav li.is-read-item a { opacity: .75; }
   #read-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1060; transform: scaleX(0); transform-origin: 0 50%; background: var(--link-color, #2a408e); pointer-events: none; }
   @media print { #read-bar { display: none !important; } }
+  /* Profile page (/about/): hero and cards. Tints mix a hue (--h) into the page background, so light and dark need no separate rules. */
+  .pf-hero { padding: 1rem 0 1.5rem; text-align: center; }
+  .pf-hero p { margin: 0; }
+  .content .pf-hero .pf-avatar { display: inline-block; width: 120px; height: 120px; border: 0; border-radius: 50%; overflow: hidden; }
+  .pf-hero .pf-avatar img { display: block; width: 120px; height: 120px; margin: 0; border-radius: 50%; }
+  .content .pf-hero .pf-name { margin-top: 1rem; font-weight: 600; color: var(--heading-color); }
+  .pf-hero .pf-name span { font-weight: 400; color: var(--text-muted-color); }
+  .content .pf-hero .pf-lead { max-width: 24ch; margin: .6rem auto; font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.35; color: var(--heading-color); word-break: keep-all; text-wrap: balance; }
+  .content .pf-hero .pf-sub { max-width: 34rem; margin: 0 auto; word-break: keep-all; text-wrap: pretty; }
+  .content .pf-hero .pf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.5rem; }
+  .content .pf-actions a.pf-btn { padding: .55rem 1.1rem; border: 1px solid var(--btn-border-color); border-radius: .6rem; font-weight: 600; line-height: 1.4; color: var(--heading-color); text-decoration: none; }
+  .content .pf-actions a.pf-btn:hover { border-color: var(--link-color); color: var(--link-color) !important; }
+  .content .pf-actions a.pf-btn-main { background: var(--heading-color); border-color: var(--heading-color); color: var(--main-bg); }
+  .content .pf-actions a.pf-btn-main:hover { color: var(--main-bg) !important; opacity: .88; }
+  .content .pf-stack { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+  .content .pf-stack li { margin: 0; padding: .3rem .85rem; border-radius: 999px; font-size: .92rem; background: color-mix(in srgb, var(--heading-color) 8%, var(--main-bg)); }
+  .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+  .pf-grid.pf-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf-card { display: flex; flex-direction: column; padding: 1.4rem 1.5rem; border-radius: 1rem; background: color-mix(in srgb, var(--heading-color) 5%, var(--main-bg)); word-break: keep-all; overflow-wrap: anywhere; }
+  .pf-wide { grid-column: 1 / -1; }
+  .pf-tint { background: color-mix(in srgb, hsl(var(--h) 75% 50%) 13%, var(--main-bg)); }
+  .content .pf-card p { margin: 0 0 .5rem; line-height: 1.65; }
+  .content .pf-card .pf-when { margin: 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .content .pf-card .pf-title { margin-bottom: .1rem; font-size: 1.25rem; font-weight: 700; color: var(--heading-color); }
+  .content .pf-card .pf-role { font-weight: 600; font-size: .92rem; }
+  .content .pf-card .pf-links { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: auto 0 0; padding-top: .4rem; font-size: .92rem; }
+  .pf-stats { display: flex; flex-wrap: wrap; gap: .8rem 2.2rem; margin: .5rem 0 .8rem; }
+  .pf-stats dt { font-size: .82rem; font-weight: 400; }
+  .pf-stats dd { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--heading-color); }
+  @media (max-width: 767px) {
+    .pf-grid, .pf-grid.pf-three { grid-template-columns: minmax(0, 1fr); }
+  }

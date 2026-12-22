@@ -9,7 +9,7 @@ CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인, �
 | 경로 | 내용 |
 |---|---|
 | `_posts/` | 글. 파일 이름은 `YYYY-MM-DD-slug.md` |
-| `_tabs/` | Resume, Portfolio, Essay 등 상단 탭 |
+| `_tabs/` | Profile, Resume, Portfolio, Essay 등 상단 탭 |
 | `resume-en.md` | 영문 이력서 (`/resume-en/`) |
 | `assets/pdf/` | 이력서 PDF |
 | `assets/img/posts/` | 글에 쓰는 이미지 |
