@@ -175,3 +175,37 @@
   @media (max-width: 767px) {
     .pf-grid, .pf-grid.pf-three { grid-template-columns: minmax(0, 1fr); }
   }
+  /* Resume (/resume/, /resume-en/): reuses the profile cards; print rules below produce the PDFs. */
+  .content .cv-head p { margin: 0 0 .7rem; word-break: keep-all; }
+  .content .cv-head .cv-name { margin: 0; font-size: 1.9rem; font-weight: 700; line-height: 1.3; color: var(--heading-color); }
+  .cv-head .cv-name span { font-size: 1rem; font-weight: 400; color: var(--text-muted-color); }
+  .content .cv-head .cv-title { font-weight: 600; color: var(--heading-color); }
+  .content .cv-head .cv-contact { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; }
+  .cv-job { margin: 0 0 1rem; }
+  .content .cv-job ul { margin: .4rem 0 0; padding-left: 1.1rem; }
+  .content .cv-job li { margin: .25rem 0; line-height: 1.65; }
+  .content:has(.cv-head) table :is(th, td) { white-space: normal; word-break: keep-all; }
+  .content:has(.cv-head) table td:first-child { min-width: 7.5rem; }
+  @media print {
+    @page { size: A4; margin: 12mm 14mm; }
+    body:has(.cv-head) { font-size: 9.5pt; }
+    body:has(.cv-head) :is(footer, .dynamic-title, #music-extra, #music-btn, .anchor) { display: none !important; }
+    body:has(.cv-head) :is(#main-wrapper, #main-wrapper > .container, main, article) { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
+    body:has(.cv-head) .content { font-size: 9.5pt; line-height: 1.5; }
+    body:has(.cv-head) .content h2 { margin: 4mm 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #ccc; font-size: 12.5pt; font-weight: 700; break-after: avoid; }
+    body:has(.cv-head) .content code { padding: 0; background: none; font-size: 9pt; }
+    .cv-head .cv-contact a[href*=".pdf"] { display: none; }
+    body:has(.cv-head) :is(.content, .cv-head) { margin-top: 0 !important; padding-top: 0 !important; }
+    .content .cv-head .cv-name { font-size: 18pt; }
+    .cv-job { display: block; position: relative; margin: 0 0 3mm; padding: 0; background: none; border-radius: 0; break-inside: avoid; }
+    .content .cv-job .pf-when { position: absolute; top: 0; right: 0; font-size: 9pt; }
+    .content .cv-job .pf-title { font-size: 11pt; }
+    .content .cv-job .pf-role { margin: 0; font-size: 9.5pt; }
+    .content .cv-job ul { margin-top: 1mm; }
+    body:has(.cv-head) .content li { margin: 0 0 .5mm; line-height: 1.5; break-inside: avoid; }
+    body:has(.cv-head) .content :is(p, ul, .table-wrapper, .pf-stats) { margin-bottom: 1.5mm; }
+    body:has(.cv-head) .pf-stats { margin-top: 1mm; }
+    body:has(.cv-head) .pf-stats dd { font-size: 12pt; }
+    body:has(.cv-head) .content table :is(th, td) { padding: .8mm 2mm; font-size: 9pt; white-space: normal; }
+    body:has(.cv-head) .content tr { break-inside: avoid; }
+  }
