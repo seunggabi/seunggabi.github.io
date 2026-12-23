@@ -3,6 +3,11 @@ layout: page
 title: Seunggab Kim Resume
 permalink: /resume-en/
 description: Resume of Seunggab Kim, data engineer. CDC, streaming, lakehouse and open source.
+image:
+  path: /assets/img/og-profile-en.png
+  width: 1200
+  height: 630
+  alt: "Seunggab Kim, Data Engineering Team Lead"
 ---
 
 <!-- The PDFs in assets/pdf are printed from this page. Every contribution is listed in Portfolio; keep only highlights here. Styles: .pf-* and .cv-* in assets/css/site-extra.css -->
