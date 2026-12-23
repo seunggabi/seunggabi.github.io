@@ -2,7 +2,7 @@
 # the default layout is 'page'
 icon: fas fa-user
 order: 0
-title: Profile
+title: 김승갑 프로필
 description: CDC, 스트리밍, 레이크하우스를 설계·운영하는 데이터 엔지니어 김승갑의 경력, 오픈소스 기여, 사이드 프로젝트 요약.
 ---
 

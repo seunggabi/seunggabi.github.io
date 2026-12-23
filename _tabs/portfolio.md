@@ -2,7 +2,8 @@
 # the default layout is 'page'
 icon: fas fa-briefcase
 order: 2
-title: Portfolio
+title: 김승갑 포트폴리오
+description: 데이터 엔지니어 김승갑의 포트폴리오. 데이터 플랫폼 설계·운영 사례와 오픈소스 기여 전체 목록.
 ---
 
 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 1인 팀으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
