@@ -4,6 +4,11 @@ icon: fas fa-file-lines
 order: 1
 title: 김승갑 이력서
 description: 데이터 엔지니어 김승갑의 이력서. CDC, 스트리밍, 레이크하우스 경력과 오픈소스 기여.
+image:
+  path: /assets/img/og-profile-ko.png
+  width: 1200
+  height: 630
+  alt: "김승갑, Data Engineering Team Lead"
 ---
 
 <!-- The PDFs in assets/pdf are printed from this page. Every contribution is listed in Portfolio; keep only highlights here. Styles: .pf-* and .cv-* in assets/css/site-extra.css -->

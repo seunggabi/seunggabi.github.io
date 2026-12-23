@@ -4,6 +4,11 @@ icon: fas fa-user
 order: 0
 title: 김승갑 프로필
 description: CDC, 스트리밍, 레이크하우스를 설계·운영하는 데이터 엔지니어 김승갑의 경력, 오픈소스 기여, 사이드 프로젝트 요약.
+image:
+  path: /assets/img/og-profile-ko.png
+  width: 1200
+  height: 630
+  alt: "김승갑, Data Engineering Team Lead"
 ---
 
 <!-- One-page profile. Details and changing totals (PR counts, stars) live in Resume and Portfolio only. Styles: .pf-* in assets/css/site-extra.css -->
