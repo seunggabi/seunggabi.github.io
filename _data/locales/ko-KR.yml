@@ -1,0 +1,13 @@
+# Merged over the theme's ko-KR locale; only the missing tab names are listed.
+# The theme looks up tabs by two keys: the file name (sidebar, breadcrumb) and the
+# page title (<title>, h1). Without a title key, <title> is rendered as " | seunggabi".
+tabs:
+  profile: Profile
+  resume: Resume
+  portfolio: Portfolio
+  essay: Essay
+  김승갑 프로필: 김승갑 프로필
+  김승갑 이력서: 김승갑 이력서
+  김승갑 포트폴리오: 김승갑 포트폴리오
+  인기 글: 인기 글
+  나중에 읽기: 나중에 읽기

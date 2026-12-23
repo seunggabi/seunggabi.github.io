@@ -2,7 +2,7 @@
 # the default layout is 'page'
 icon: fas fa-file-lines
 order: 1
-title: Resume
+title: 김승갑 이력서
 description: 데이터 엔지니어 김승갑의 이력서. CDC, 스트리밍, 레이크하우스 경력과 오픈소스 기여.
 ---
 

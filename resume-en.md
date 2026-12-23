@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Resume (EN)
+title: Seunggab Kim Resume
 permalink: /resume-en/
 description: Resume of Seunggab Kim, data engineer. CDC, streaming, lakehouse and open source.
 ---
