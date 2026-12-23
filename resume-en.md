@@ -15,8 +15,7 @@ Data Engineering Team Lead
 
 Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. When the root cause is in open source, I fix it upstream.
 
-[seunggabi@gmail.com](mailto:seunggabi@gmail.com) [linkedin.com/in/seunggabi](https://www.linkedin.com/in/seunggabi/) [github.com/seunggabi](https://github.com/seunggabi) [seunggabi.github.io](https://seunggabi.github.io/) [한국어](/resume/) [PDF](/assets/pdf/seunggabi-resume-en.pdf?v=20261223r2)
-{: .cv-contact}
+{% include cv-contact.html lang="en" %}
 </div>
 
 ## Experience
