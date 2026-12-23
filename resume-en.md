@@ -18,7 +18,7 @@ Seunggab Kim
 Data Engineering Team Lead
 {: .cv-title}
 
-Data engineer who designs and runs data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. When the root cause is in open source, I fix it upstream.
+Data engineer who cut data latency from 1 hour to 3 minutes and EMR costs by 40%. I design and run data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. When the root cause is in open source, I fix it upstream.
 
 {% include cv-contact.html lang="en" %}
 </div>
