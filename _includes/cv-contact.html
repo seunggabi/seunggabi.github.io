@@ -1,0 +1,18 @@
+{%- comment -%} Resume contact row. include.lang: ko or en (language of the current page). On screen the contacts are icons; in print (the PDFs) the text is shown instead. {%- endcomment -%}
+{%- assign pdf_version = '20261223r3' -%}
+<div class="cv-contact">
+<span class="cv-icons">
+<a href="mailto:seunggabi@gmail.com" title="seunggabi@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i><span>seunggabi@gmail.com</span></a>
+<a href="https://www.linkedin.com/in/seunggabi/" title="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i><span>linkedin.com/in/seunggabi</span></a>
+<a href="https://github.com/seunggabi" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i><span>github.com/seunggabi</span></a>
+<a href="https://seunggabi.github.io/" title="Blog"><i class="fas fa-globe" aria-hidden="true"></i><span>seunggabi.github.io</span></a>
+</span>
+<span class="cv-lang">
+<a href="/resume/" lang="ko" aria-label="한국어 이력서"{% if include.lang == 'ko' %} aria-current="page"{% endif %}>KO</a>
+<a href="/resume-en/" lang="en" aria-label="English resume"{% if include.lang == 'en' %} aria-current="page"{% endif %}>EN</a>
+</span>
+<span class="cv-pdf">
+<a href="/assets/pdf/seunggabi-resume-ko.pdf?v={{ pdf_version }}"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
+<a href="/assets/pdf/seunggabi-resume-en.pdf?v={{ pdf_version }}"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
+</span>
+</div>
