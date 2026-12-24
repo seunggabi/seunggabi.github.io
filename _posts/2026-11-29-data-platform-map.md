@@ -4,6 +4,7 @@ date: 2026-11-29 07:20:00 +0900
 categories: [Platform & Infra, AWS]
 tags: [data-platform, architecture, kafka, iceberg, airflow, flink, emr, athena, superset]
 mermaid: true
+pin: true
 description: "수집, 전송, 저장, 처리, 소비, 관측, 개발 도구까지 혼자 운영하는 데이터 플랫폼 25개 구성요소를 한 장 지도로 그리고, 경로마다 그렇게 나눈 이유와 이중화를 어디에 먼저 했는지 적었다."
 image:
   path: /assets/img/posts/data-platform-map/thumb.webp
