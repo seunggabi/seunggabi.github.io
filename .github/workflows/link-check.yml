@@ -30,7 +30,8 @@ jobs:
         env:
           JEKYLL_ENV: "production"
 
-      # Only broken (4xx) external links fail the run. Bot-blocking codes and
+      # Only broken (4xx) external links fail the run. Bot-blocking codes (415: exp-platform.com,
+      # experimentguide.com reject the checker but open in a browser) and
       # transient server errors are ignored to avoid false alarms.
       - name: Check external links
         run: |
