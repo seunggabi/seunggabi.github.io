@@ -176,7 +176,7 @@ lookback 길이를 추측하는 대신 이번 실행의 상한을 열린 트랜�
 
 이 추론은 `updated_at`을 DB 서버의 시계로 채울 때만 맞는다. 몇 시간 열린 트랜잭션 하나가 있으면 상한이 그 자리에 멈춰 적재가 늦어진다. 그래도 행을 조용히 빠뜨리는 것보다 원인을 찾기 쉽다.
 
-## 오래 읽는 쿼리는 원천의 정리를 멈춘다
+## 오래 읽는 쿼리는 원천의 정리를 붙잡는다
 
 ### InnoDB: purge가 멈춘다
 
@@ -190,7 +190,7 @@ InnoDB의 옛 버전은 purge(이제 어떤 스냅샷도 보지 않는 옛 버�
 
 읽기만 하는 트랜잭션도 자주 커밋하라는 이유다.
 
-### PostgreSQL: VACUUM이 멈춘다
+### PostgreSQL: VACUUM이 옛 버전을 못 지운다
 
 PostgreSQL에서는 같은 일이 테이블 bloat(지우지 못한 옛 행 버전이 쌓여 테이블이 부푸는 것)로 나타난다. VACUUM(어떤 스냅샷도 볼 수 없게 된 옛 행 버전을 치우는 PostgreSQL 작업)은 아직 누군가 볼 수 있는 버전은 지우지 못한다. 그 경계를 잡아 두는 것은 세 가지다.
 
@@ -227,4 +227,4 @@ PostgreSQL에서는 같은 일이 테이블 bloat(지우지 못한 옛 행 버�
 
 ## English summary
 
-Isolation levels with the same name behave differently. InnoDB REPEATABLE READ reads a snapshot but runs DML and locking reads against the latest committed rows, so a read-then-write silently loses updates. PostgreSQL REPEATABLE READ is snapshot isolation that fails the second writer, and SERIALIZABLE adds SSI checks for write skew. For data pipelines this decides how a CDC snapshot lines up with the log position, why a watermark query misses rows stamped but not yet committed, and why one long read transaction stops InnoDB purge or PostgreSQL VACUUM on the source. In my metric batches at a music service, the shared MySQL writer deleted rows by unique key and inserted them again, a design that keeps reruns simple as long as one job owns a date range at a time.
+Isolation levels with the same name behave differently. InnoDB REPEATABLE READ reads a snapshot but runs DML and locking reads against the latest committed rows, so a read-then-write silently loses updates. PostgreSQL REPEATABLE READ is snapshot isolation that fails the second writer, and SERIALIZABLE adds SSI checks for write skew. For data pipelines this decides how a CDC snapshot lines up with the log position, why a watermark query misses rows stamped but not yet committed, and why one long read transaction holds back InnoDB purge or PostgreSQL VACUUM cleanup on the source. In my metric batches at a music service, the shared MySQL writer deleted rows by unique key and inserted them again, a design that keeps reruns simple as long as one job owns a date range at a time.

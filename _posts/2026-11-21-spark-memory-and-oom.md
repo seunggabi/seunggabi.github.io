@@ -84,7 +84,7 @@ spill이 크면 디스크를 오가느라 느려지지만 잡은 끝난다.
 
 이렇게 JVM 안에서 OOM이 나면 로그에 무엇이 남는지 보자. 프로세스는 끝날 때 종료 코드라는 숫자를 남기고, 이 숫자로 "스스로 끝났는지, 밖에서 죽었는지"를 가를 수 있다.
 
-executor JVM이 `OutOfMemoryError`를 만나면 Spark의 예외 처리기가 이를 잡아 종료 코드 52로 스스로 프로세스를 끝낸다. 52는 Spark가 "OOM으로 끝났다"는 뜻으로 정해 둔 값이다. YARN에서 이 executor를 잃으면 Spark 로그에 exit status 52와 `OutOfMemoryError` 설명이 함께 남는다. 52가 보이면 힙 문제다.
+executor JVM이 `OutOfMemoryError`를 만나면 Spark의 예외 처리기가 이를 잡아 종료 코드 52로 스스로 프로세스를 끝낸다. 52는 Spark가 "OOM으로 끝났다"는 뜻으로 정해 둔 값이다. YARN에서 이 executor를 잃으면 Spark 로그에 exit status 52와 `OutOfMemoryError` 설명이 함께 남는다. 다만 direct buffer나 metaspace가 모자라 난 `OutOfMemoryError`도 같은 52다. 대개는 힙이지만 에러 메시지로 어느 쪽인지 확인한다.
 
 ## 힙 바깥은 overhead가 맡는다
 
