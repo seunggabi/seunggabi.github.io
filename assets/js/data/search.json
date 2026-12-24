@@ -1,0 +1,23 @@
+---
+layout: compress
+swcache: true
+---
+{%- comment -%}
+  Overrides the theme's search index. The theme stores every post's full text (about 800 KB gzipped,
+  fetched on each page before any search). This keeps the description plus the first 1000 characters,
+  so search covers title, tags, categories, description and the opening of each post.
+{%- endcomment -%}
+
+[
+  {% for post in site.posts %}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "date": {{ post.date | jsonify }},
+    {% capture content -%}{% include post-summary.html full_text=true %}{%- endcapture -%}
+    "content": {{ post.description | escape | append: ' ' | append: content | strip | truncate: 1000, '' | jsonify }}
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
+]
