@@ -39,7 +39,7 @@ Data Engineering Team Lead · 1인 팀으로 데이터 플랫폼 담당
 - 수집부터 저장·처리·서빙·관측·CI까지 데이터 플랫폼 구성요소 25개를 혼자 설계·운영 ([플랫폼 지도](/posts/data-platform-map/))
 - **CDC**: MySQL 테이블 약 200개를 [Debezium·MSK Connect로 Iceberg에 3분마다 커밋](/posts/cdc-connectors-to-iceberg/)해 반영 주기를 1시간에서 3분으로 단축, 무거운 분석 쿼리부터 운영 DB에서 분리. 분 단위 반영이 필요한 테이블만 CDC로 두고 나머지는 일 덤프
 - **스트리밍**: 앱 이벤트 로그(하루 약 170만 건)를 Kafka·Flink로 Iceberg에 적재. Kafka 장애 때는 [수집 서버가 파일로 받아 재전송](/posts/log-server-kafka-fallback/)
-- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 한 대로 운영(DAG 팩토리 18종), EMR Spark는 일회성 클러스터로 실행
+- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 2~4대로 운영(DAG 팩토리 18종), EMR Spark는 일회성 클러스터로 실행
 - **관측**: consumer lag로는 보이지 않는 [CDC source 정지](/posts/data-platform-alarms/)를 별도 알람으로 감지, MSK·EMR 알람을 Terraform 모듈로 관리
 - **서빙**: DataHub 카탈로그 도입, Superset 운영 참여(대시보드 100여 개), 사내 KPI 대시보드 개발
 - **개발**: 외부 결제·교통카드 연동 서버 API 개발, GitHub Actions 26개로 리뷰·릴리스 자동화

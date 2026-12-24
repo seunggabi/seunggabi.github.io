@@ -39,7 +39,7 @@ Data Engineering Team Lead · one-person team running the data platform
 - Design and run 25 platform components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/))
 - **CDC**: Stream about 200 MySQL tables into Iceberg [through Debezium and MSK Connect on a 3-minute commit cycle](/posts/cdc-connectors-to-iceberg/) (previously hourly), moving heavy analytics queries off the production database first. Only tables that need minute-level freshness use CDC; the rest stay as daily dumps
 - **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Kafka and Flink; the collector [falls back to local files](/posts/log-server-kafka-fallback/) when Kafka is down
-- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on a single scheduler (18 DAG factories), with EMR Spark on transient clusters
+- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories), with EMR Spark on transient clusters
 - **Observability**: A separate alarm catches a [stalled CDC source](/posts/data-platform-alarms/) that consumer lag cannot show; MSK and EMR alarms are Terraform modules
 - **Serving**: Introduced a DataHub catalog, built an internal KPI dashboard, and co-operate Superset (100+ dashboards)
 - **Development**: Build server APIs for payment and transit card integrations; automate reviews and releases with 26 GitHub Actions workflows

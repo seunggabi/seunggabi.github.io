@@ -10,7 +10,7 @@ image:
   alt: apache/airflow PR 77604 화면
 ---
 
-운영 중인 Airflow는 2.8.1이고 스케줄러를 2대 띄운다. 많은 run을 한꺼번에 다시 큐에 넣은 뒤, DAG 400개 가까이가 같은 상태로 멈췄다.
+운영 중인 Airflow는 2.8.1이고 스케줄러를 2~4대 띄운다. 많은 run을 한꺼번에 다시 큐에 넣은 뒤, DAG 400개 가까이가 같은 상태로 멈췄다.
 
 | run | 상태 | 기다리는 것 |
 |---|---|---|
@@ -182,4 +182,4 @@ PR을 올리고 일주일 뒤 다른 사용자가 [#77604](https://github.com/ap
 
 ## English summary
 
-I run Airflow 2.8.1 with two schedulers. After many runs were re-queued at once, about 400 DAGs got stuck. They used `max_active_runs=1` and `depends_on_past=True`. A later run held the only slot and waited for an earlier run that could not start. I found two causes. Marking a run as queued kept its old `last_scheduling_decision`, so later runs were picked first. [#77603](https://github.com/apache/airflow/pull/77603) resets it, like clearing does. Two schedulers could also each count zero running runs before either one committed. [#77604](https://github.com/apache/airflow/pull/77604) locks the `dag` rows with `SKIP LOCKED` before counting, as backfills already do. I also commented on [#64109](https://github.com/apache/airflow/pull/64109), which used the same ordering inside each DAG. Inside one DAG, runs should start in date order. The fairness key belongs only between DAGs.
+I run Airflow 2.8.1 with two to four schedulers. After many runs were re-queued at once, about 400 DAGs got stuck. They used `max_active_runs=1` and `depends_on_past=True`. A later run held the only slot and waited for an earlier run that could not start. I found two causes. Marking a run as queued kept its old `last_scheduling_decision`, so later runs were picked first. [#77603](https://github.com/apache/airflow/pull/77603) resets it, like clearing does. Two schedulers could also each count zero running runs before either one committed. [#77604](https://github.com/apache/airflow/pull/77604) locks the `dag` rows with `SKIP LOCKED` before counting, as backfills already do. I also commented on [#64109](https://github.com/apache/airflow/pull/64109), which used the same ordering inside each DAG. Inside one DAG, runs should start in date order. The fairness key belongs only between DAGs.
