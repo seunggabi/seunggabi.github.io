@@ -198,6 +198,10 @@ defaults:
     values:
       sitemap: false
   - scope:
+      path: navercd8d3d2409adf7adc50043a9f85232aa.html # Naver ownership file, not a page
+    values:
+      sitemap: false
+  - scope:
       path: _drafts
     values:
       comments: false
