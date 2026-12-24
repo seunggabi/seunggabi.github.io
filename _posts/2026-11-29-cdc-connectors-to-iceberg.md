@@ -29,7 +29,7 @@ Debezium MySQL source 커넥터는 스스로를 복제 서버처럼 붙여 binlo
 
 ## Kafka에서 Iceberg로는 어떻게 내리나
 
-토픽에 쌓인 변경 이벤트는 Iceberg sink 커넥터가 읽어 Iceberg 테이블에 반영한다. 원천에서 행이 바뀌면 Iceberg에서도 기본 키가 같은 행을 덮어써야 한다. 그래서 upsert(키가 있으면 고치고 없으면 넣는 쓰기)로 쓴다.
+토픽에 쌓인 변경 이벤트는 Iceberg sink 커넥터가 읽어 Iceberg 테이블에 반영한다. 원천에서 행이 바뀌면 Iceberg에서도 기본 키가 같은 행을 덮어써야 한다. 그래서 upsert(키가 있으면 고치고 없으면 넣는 쓰기)로 쓴다. Apache Iceberg의 Kafka Connect sink는 append만 하므로, upsert 모드가 있는 databricks 커넥터를 쓴다.
 
 upsert를 하려면 sink가 어떤 컬럼이 키인지 알아야 한다. 그 컬럼을 sink 설정에 식별자 컬럼(id columns, 행을 구분하는 키로 쓸 컬럼. 보통 원천 테이블의 기본 키)으로 지정한다. 예를 들어 주문 테이블이면 `id`를 식별자 컬럼으로 두고, 같은 `id`의 변경이 오면 그 행을 새 값으로 바꾼다.
 
@@ -67,7 +67,7 @@ Iceberg sink는 레코드를 받는 대로 데이터 파일에 쓰고, 커밋은
 
 커밋 주기는 lag 모양도 바꾼다. 이유는 lag를 재는 기준에 있다. lag는 파티션의 마지막 오프셋에서 컨슈머가 커밋한 오프셋(여기까지 처리했다고 Kafka에 남긴 위치)을 뺀 값이다.
 
-sink는 Iceberg에 커밋할 때 컨슈머 오프셋도 같이 넘긴다. Iceberg 커밋이 끝나야 "여기까지 처리했다"고 기록한다는 뜻이다. 그래서 커밋 사이에는 이미 읽어서 파일에 쓴 레코드도 아직 처리 안 한 것으로 보여 lag로 잡힌다.
+sink는 커밋 주기마다 파일 정보를 control 토픽에 보내면서, 같은 트랜잭션으로 컨슈머 오프셋도 커밋한다. 테이블 커밋은 그 뒤 coordinator가 한다. 그래서 커밋 사이에는 이미 읽어서 파일에 쓴 레코드도 아직 처리 안 한 것으로 보여 lag로 잡힌다.
 
 예를 들어 초당 100건이 3분 쌓이면 1만 8천 건이다. lag는 커밋 직전까지 오르다가, 커밋하면 오프셋이 한꺼번에 앞으로 가면서 떨어진다. 그래서 톱니 모양이 된다.
 
@@ -94,4 +94,4 @@ upsert는 sink가 식별자 컬럼으로 행을 찾아 덮어쓴다. 테이블�
 
 ## English summary
 
-Analytics should not query the production database, so I copy only its changes. A Debezium source connector reads the MySQL binlog once and writes per-table Kafka topics, and an Iceberg sink upserts them into hundreds of Iceberg tables on S3 Tables. Reading the binlog once for many tables avoids extra replication connections. The sink commits every 3 minutes, so lag rises and falls in a sawtooth between commits, and I alarm on one representative topic instead of the whole group. Tables that only need a daily snapshot stay as Airflow dumps, because they avoid the maintenance that CDC tables need.
+Analytics should not query the production database, so I copy only its changes. A Debezium source connector reads the MySQL binlog once and writes per-table Kafka topics, and an upsert-capable Iceberg sink (the databricks connector) writes them into hundreds of Iceberg tables on S3 Tables. Reading the binlog once for many tables avoids extra replication connections. The sink commits every 3 minutes, so lag rises and falls in a sawtooth between commits, and I alarm on one representative topic instead of the whole group. Tables that only need a daily snapshot stay as Airflow dumps, because they avoid the maintenance that CDC tables need.

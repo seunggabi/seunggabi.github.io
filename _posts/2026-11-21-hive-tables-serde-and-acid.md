@@ -149,7 +149,7 @@ compaction은 세 역할이 나눈다.
 
 이 구조는 Hive 3 ACID 형식을 아는 엔진만 읽을 수 있다. base, delta, delete_delta를 쓰기 ID 순서로 합치는 규칙을 엔진이 직접 구현해야 하기 때문이다. Trino는 메타스토어 3.x에 붙으면 insert-only와 ACID 테이블을 읽고 쓰며, `UPDATE`는 ORC ACID 테이블에서만 된다.
 
-Spark에는 Hive ACID 지원이 없다. SPARK-15348은 구현 없이 닫혔다. 여러 엔진이 같은 테이블을 고쳐 써야 한다면 이 자리는 Iceberg 같은 테이블 포맷이 맡는다.
+Apache Spark 자체에는 Hive ACID 지원이 없다. SPARK-15348은 구현 없이 닫혔다. 여러 엔진이 같은 테이블을 고쳐 써야 한다면 이 자리는 Iceberg 같은 테이블 포맷이 맡는다.
 
 ## 실행 엔진은 MapReduce에서 Tez로 옮겨 갔다
 
@@ -196,4 +196,4 @@ Trino는 메타스토어의 메타데이터와 파일만 쓰고, HiveQL이나 Hi
 
 ## English summary
 
-A Hive table's metastore entry holds more than columns and partitions: whether it is managed or external (which decides what DROP deletes), the SerDe and InputFormat that turn bytes into rows, the bucket spec and its hash version, and the transactional flag. Each engine interprets these on its own, so Spark's Murmur3 bucketing is not Hive bucketing, Hive 3+ ACID tables with base and delta directories are readable by Hive and Trino but not by Spark, and Trino only supports the SerDes it implements. Hive 4.2 runs on Tez by default, with LLAP as a caching layer rather than a separate engine. In my music service batches, Spark wrote Hive intermediate tables with partition-level INSERT OVERWRITE, which avoids these cross-engine gaps at the cost of rewriting a whole partition for any row change.
+A Hive table's metastore entry holds more than columns and partitions: whether it is managed or external (which decides what DROP deletes), the SerDe and InputFormat that turn bytes into rows, the bucket spec and its hash version, and the transactional flag. Each engine interprets these on its own, so Spark's Murmur3 bucketing is not Hive bucketing, Hive 3+ ACID tables with base and delta directories are readable by Hive and Trino but not by Apache Spark itself, and Trino only supports the SerDes it implements. Hive 4.2 runs on Tez by default, with LLAP as a caching layer rather than a separate engine. In my music service batches, Spark wrote Hive intermediate tables with partition-level INSERT OVERWRITE, which avoids these cross-engine gaps at the cost of rewriting a whole partition for any row change.

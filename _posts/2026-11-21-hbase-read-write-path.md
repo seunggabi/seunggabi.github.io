@@ -48,7 +48,7 @@ HBase에 Put을 보내고 성공 응답을 받은 순간, 그 데이터는 아�
 
 HMaster는 데이터 경로에 없다. RegionServer 장애 처리, 리전 배치와 밸런싱, 분할 마무리, 테이블 생성 같은 메타데이터 변경을 맡는다. 그래서 2.x에서는 HMaster가 잠시 내려가도 읽기와 쓰기는 이어진다.
 
-3.0부터는 이 점이 바뀐다. 클라이언트가 1단계를 ZooKeeper 대신 HMaster에 묻는다(`RpcConnectionRegistry`). 그래서 연결을 맺으려면 활성이든 대기든 HMaster가 하나는 떠 있어야 한다.
+3.0부터는 이 점이 바뀐다. 클라이언트가 1단계를 ZooKeeper 대신 부트스트랩 노드(기본은 HMaster)에 묻는다(`RpcConnectionRegistry`). 부트스트랩 노드를 따로 지정하지 않으면 HMaster 주소를 쓰므로, 활성이든 대기든 HMaster가 하나는 떠 있어야 한다. `hbase.client.bootstrap.servers`에 RegionServer를 지정할 수도 있다.
 
 ZooKeeper는 세 가지를 맡는다.
 

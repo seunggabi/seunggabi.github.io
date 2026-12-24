@@ -42,7 +42,7 @@ Spark 데이터 소스 테이블은 `INSERT OVERWRITE`를 할 때 기본으로 �
 
 이 기본값을 정하는 키가 `spark.sql.sources.partitionOverwriteMode`이고 기본값이 `STATIC`이다. 날짜 파티션만 바꾸는 쓰기는 [멱등 DAG 글](/posts/airflow-idempotent-dags/)과 [지표 테이블 grain 글](/posts/metric-table-grain/)에 적었다.
 
-외부(external) 테이블(메타스토어는 스키마와 위치만 알고, 데이터 파일은 관리하지 않는 테이블)로 만들면 `DROP TABLE`은 메타데이터만 지우고 데이터는 남긴다. Athena의 Hive 스타일 테이블이 이 방식이다.
+외부(external) 테이블(메타스토어는 스키마와 위치만 알고, 데이터 파일은 관리하지 않는 테이블)로 만들면 `DROP TABLE`은 메타데이터만 지우고 데이터는 남긴다. Athena의 Hive 스타일 테이블이 이 방식이다. 단, Hive 4.0부터 `external.table.purge=true`인 외부 테이블은 데이터까지 지운다.
 
 외부 테이블에서는 다른 잡이 S3나 HDFS에 데이터를 직접 쓴다. 메타스토어는 그 잡이 무엇을 썼는지 모르니, 등록 단계가 따로 필요하다.
 
@@ -72,7 +72,7 @@ MSCK REPAIR TABLE logs SYNC PARTITIONS;
 | `MSCK REPAIR TABLE` | 실행할 때 | 테이블 위치 전체 | Hive 스타일이 아닌 경로 |
 | Glue 크롤러 | 스케줄마다 | 크롤 대상 경로 | 증분 크롤은 기존 파티션의 변경과 삭제 |
 | Glue ETL `enableUpdateCatalog` | 쓰는 동안 | 없음 | 그 잡 밖에서 쓴 파일 |
-| Athena 파티션 프로젝션 | 등록하지 않는다 | 없음 | Athena 밖의 엔진 |
+| Athena 파티션 프로젝션 | 등록하지 않는다 | 없음 | 프로젝션을 지원하지 않는 엔진 |
 
 `ADD PARTITION`은 `IF NOT EXISTS`를 붙이면 다시 돌려도 에러가 나지 않고, `key=value` 모양이 아닌 경로는 `LOCATION`을 직접 준다.
 
@@ -140,7 +140,7 @@ ALTER TABLE logs SET TBLPROPERTIES (
 
 - date 타입 값은 쿼리 시점에 UTC 기준으로 만든다.
 - S3에 없는 파티션도 만들어 내고, 에러 없이 0건을 돌려준다. 범위 밖의 값을 물어도 0건이다. 계산한 파티션의 절반 넘게 비어 있으면 일반 파티션이 낫다.
-- Athena에서만 동작한다. 같은 테이블을 EMR의 Spark, Redshift Spectrum, Athena for Spark로 읽으면 Glue의 파티션 항목을 쓴다.
+- 모든 엔진이 읽는 설정은 아니다. Trino Hive 커넥터는 지원한다. 같은 테이블을 EMR의 Spark, Redshift Spectrum, Athena for Spark로 읽으면 Glue의 파티션 항목을 쓴다.
 - `SHOW PARTITIONS`는 계산한 파티션을 보여 주지 않는다.
 
 셋째 항목 때문에 프로젝션만 믿고 등록을 멈추면, Athena에서는 보이는 데이터가 Spark에서는 안 보인다. 여러 엔진이 같은 테이블을 읽는다면 등록은 계속하고, 프로젝션은 Athena의 조회 속도를 위해 얹는 쪽이 된다.
@@ -170,4 +170,4 @@ ALTER TABLE logs SET TBLPROPERTIES (
 
 ## English summary
 
-A Hive-style partition exists in two places, a directory of files and an entry in the metastore, and queries only read partitions that are registered, so a mismatch returns zero rows instead of an error. You can register partitions with ALTER TABLE ADD PARTITION, scan for them with MSCK REPAIR TABLE (Hive 3 added DROP and SYNC, while Athena only adds), let a Glue crawler or Glue ETL job do it, or skip registration in Athena with partition projection, which other engines ignore. Engines that write with INSERT register partitions themselves, but Spark's default static overwrite mode can delete every partition when no value is fixed. In my ad report batch, a cross-account S3 copy job ran MSCK REPAIR after each copy, so it did not need to know the path layout, at the cost of listing the whole table location on every run.
+A Hive-style partition exists in two places, a directory of files and an entry in the metastore, and queries only read partitions that are registered, so a mismatch returns zero rows instead of an error. You can register partitions with ALTER TABLE ADD PARTITION, scan for them with MSCK REPAIR TABLE (Hive 3 added DROP and SYNC, while Athena only adds), let a Glue crawler or Glue ETL job do it, or skip registration in Athena with partition projection, which Spark and Redshift Spectrum ignore. Engines that write with INSERT register partitions themselves, but Spark's default static overwrite mode can delete every partition when no value is fixed. In my ad report batch, a cross-account S3 copy job ran MSCK REPAIR after each copy, so it did not need to know the path layout, at the cost of listing the whole table location on every run.

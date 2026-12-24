@@ -25,7 +25,7 @@ map.keys.forEach {
 }
 ```
 
-`SparkSession.Builder.config`가 `String`, `Long`, `Double`, `Boolean` 네 가지 오버로드만 있어서다. 맵을 통째로 받는 메서드가 있으면 이 분기가 한 줄로 줄어든다.
+키와 값을 받는 `SparkSession.Builder.config` 오버로드가 `String`, `Long`, `Double`, `Boolean` 네 가지뿐이어서다. 맵을 통째로 받는 메서드가 있으면 이 분기가 한 줄로 줄어든다.
 
 ```kotlin
 return builder.config(map)

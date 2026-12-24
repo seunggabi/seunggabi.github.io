@@ -17,7 +17,7 @@ image:
 | 앞 날짜 run | queued | 실행 슬롯 |
 | 뒤 날짜 run | running | 앞 날짜 run의 같은 태스크 (`depends_on_past=True`) |
 
-`max_active_runs=1`은 한 DAG에서 동시에 running일 수 있는 run을 하나로 묶는 설정이다. 그래서 슬롯은 하나다. `depends_on_past=True`는 태스크가 바로 앞 날짜 run의 같은 태스크가 성공해야 시작한다는 뜻이다.
+`max_active_runs=1`은 한 DAG에서 동시에 running일 수 있는 run을 하나로 묶는 설정이다. 그래서 슬롯은 하나다. `depends_on_past=True`는 태스크가 바로 앞 날짜 run의 같은 태스크가 성공하거나 건너뛰어져야 시작한다는 뜻이다.
 
 뒤 날짜 run이 그 슬롯을 잡았고, 그 태스크들은 앞 날짜 run이 끝나기를 기다린다. 앞 날짜 run은 슬롯이 비기를 기다린다. 어느 쪽도 먼저 끝나지 않는다.
 

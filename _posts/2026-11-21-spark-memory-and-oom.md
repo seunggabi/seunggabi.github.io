@@ -84,7 +84,7 @@ spill이 크면 디스크를 오가느라 느려지지만 잡은 끝난다.
 
 이렇게 JVM 안에서 OOM이 나면 로그에 무엇이 남는지 보자. 프로세스는 끝날 때 종료 코드라는 숫자를 남기고, 이 숫자로 "스스로 끝났는지, 밖에서 죽었는지"를 가를 수 있다.
 
-executor JVM이 `OutOfMemoryError`를 만나면 Spark의 예외 처리기가 이를 잡아 종료 코드 52로 스스로 프로세스를 끝낸다. 52는 Spark가 "OOM으로 끝났다"는 뜻으로 정해 둔 값이다. YARN에서 이 executor를 잃으면 Spark 로그에 exit status 52와 `OutOfMemoryError` 설명이 함께 남는다. 다만 direct buffer나 metaspace가 모자라 난 `OutOfMemoryError`도 같은 52다. 대개는 힙이지만 에러 메시지로 어느 쪽인지 확인한다.
+executor JVM이 `OutOfMemoryError`를 만나면 Spark의 예외 처리기가 이를 잡아 종료 코드 52로 스스로 프로세스를 끝낸다. 52는 Spark가 "OOM으로 끝났다"는 뜻으로 정해 둔 값이다. YARN에서 이 executor를 잃으면 Spark 로그에 exit status 52와 `OutOfMemoryError` 설명이 함께 남는다. 다만 direct buffer나 metaspace가 모자라 난 `OutOfMemoryError`도 같은 52다. 대개는 힙이지만 에러 메시지로 어느 쪽인지 확인한다. 또 Spark 4.3.0은 YARN executor JVM에 `-XX:OnOutOfMemoryError='kill %p'`를 기본으로 붙이므로(`spark.yarn.executor.oomKill.enabled`), 52 대신 143이 보일 수도 있다.
 
 ## 힙 바깥은 overhead가 맡는다
 
@@ -164,7 +164,7 @@ skew(특정 키에 데이터가 몰려 일부 파티션만 큰 상태)를 AQE가
 
 | 증상 | 죽인 주체 | 먼저 볼 것 |
 |---|---|---|
-| `OutOfMemoryError: Java heap space`, executor exit 52 | executor JVM | skew, 파티션 수, UDF, 넓은 행 |
+| `OutOfMemoryError: Java heap space`, executor exit 52(YARN에서는 143일 수 있음) | executor JVM | skew, 파티션 수, UDF, 넓은 행 |
 | 긴 GC 시간, `GC overhead limit exceeded`(Parallel GC. JDK 17·21 기본 G1은 이 오류 없이 heap space로 끝난다) | executor JVM | 위와 같음, 캐시 양 |
 | `exceeding physical memory limits`, -104, 143 | YARN NodeManager | Python 워커, off-heap, 네이티브 메모리, overhead |
 | OOMKilled, 137 | Kubernetes(cgroup) | 위와 같음, 비JVM 잡의 overhead 비율 |
@@ -197,4 +197,4 @@ skew(특정 키에 데이터가 몰려 일부 파티션만 큰 상태)를 AQE가
 
 ## English summary
 
-Spark sets aside 300MB of the executor heap, gives 60% of the rest to a unified region shared by execution and storage, and leaves 40% for user objects; execution can evict cached blocks down to the protected storage share, but storage can never take execution memory back. Operators that go through the memory manager spill to disk, while UDF objects, huge rows and whole pandas groups do not, so they cause a JVM OutOfMemoryError, which ends the executor with exit code 52. Native memory and Python workers live in memoryOverhead, and when they push the container past its limit YARN kills the process instead, so the fix is overhead, not heap. In my ad report jobs and my Spark Streaming job, results were collected to the driver, which fits small results such as mail attachments but makes driver memory the ceiling on result size.
+Spark sets aside 300MB of the executor heap, gives 60% of the rest to a unified region shared by execution and storage, and leaves 40% for user objects; execution can evict cached blocks down to the protected storage share, but storage can never take execution memory back. Operators that go through the memory manager spill to disk, while UDF objects, huge rows and whole pandas groups do not, so they cause a JVM OutOfMemoryError, which ends the executor with exit code 52 (on YARN it can show as 143). Native memory and Python workers live in memoryOverhead, and when they push the container past its limit YARN kills the process instead, so the fix is overhead, not heap. In my ad report jobs and my Spark Streaming job, results were collected to the driver, which fits small results such as mail attachments but makes driver memory the ceiling on result size.
