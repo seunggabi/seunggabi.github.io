@@ -112,7 +112,7 @@ Spark는 Parquet과 ORC에서 쿼리에 필요 없는 중첩 필드를 읽지 �
 
 현재 값을 복사하면 Type 1 차원을 팩트에 굳혀 둔 것과 같다. Kimball은 Type 1로 덮어쓴 속성에 기대는 집계는 다시 계산해야 한다고 하는데, OBT는 테이블 전체가 그 집계다. 고치지 않은 파티션의 행과 고친 파티션의 행이 서로 다른 값으로 남는다.
 
-사건 당시 값을 복사하면 적재할 때 Type 2 차원에서 사건 시각이 들어가는 행을 찾아 붙인다. 이 조인과 유효 기간 설계는 앞의 차원 모델링 글에 있다. 이때 속성 값만 복사하지 말고 차원의 대리 키도 같이 넣어 둔다. 키가 있으면 "지금 값으로 다시 보자"는 질문에 차원과 한 번 조인해 답할 수 있다. 키 없이 값만 남긴 넓은 테이블은 그 질문에 답하려면 원천부터 다시 만들어야 한다.
+사건 당시 값을 복사하면 적재할 때 Type 2 차원에서 사건 시각이 들어가는 행을 찾아 붙인다. 이 조인과 유효 기간 설계는 앞의 차원 모델링 글에 있다. 이때 속성 값만 복사하지 말고 `user_id` 같은 원천 키도 같이 넣어 둔다. 대리 키는 그때의 버전 행 하나를 가리키지만, 원천 키는 버전이 바뀌어도 그대로다. 원천 키가 있으면 "지금 값으로 다시 보자"는 질문에 차원의 현재 행과 한 번 조인해 답할 수 있다. 키 없이 값만 남긴 넓은 테이블은 그 질문에 답하려면 원천부터 다시 만들어야 한다.
 
 ## 참고 자료
 
@@ -131,4 +131,4 @@ Spark는 Parquet과 ORC에서 쿼리에 필요 없는 중첩 필드를 읽지 �
 
 ## English summary
 
-Normalization keeps each fact in one place, so an OLTP update touches one row and the schema prevents update, insert, and delete anomalies. Analytical tables are read far more than they are written, so star schemas flatten dimensions, and one big table or nested STRUCT and ARRAY columns go further and remove joins at read time. In a distributed engine a small dimension is broadcast cheaply, so pre-joining pays off mainly for large-to-large joins, fixed serving reads, and attributes that rarely change. In my year-end recap jobs, the batch did all joins and wrote one HBase row per user, which made reads a single key lookup but meant every new question needed a batch change. Copying the value at event time together with the dimension key keeps both past and current groupings answerable, while copying only the current value turns the wide table into a Type 1 copy that must be rewritten whenever the attribute changes.
+Normalization keeps each fact in one place, so an OLTP update touches one row and the schema prevents update, insert, and delete anomalies. Analytical tables are read far more than they are written, so star schemas flatten dimensions, and one big table or nested STRUCT and ARRAY columns go further and remove joins at read time. In a distributed engine a small dimension is broadcast cheaply, so pre-joining pays off mainly for large-to-large joins, fixed serving reads, and attributes that rarely change. In my year-end recap jobs, the batch did all joins and wrote one HBase row per user, which made reads a single key lookup but meant every new question needed a batch change. Copying the value at event time together with the source key of the dimension keeps both past and current groupings answerable, while copying only the current value turns the wide table into a Type 1 copy that must be rewritten whenever the attribute changes.
