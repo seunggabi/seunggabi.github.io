@@ -94,16 +94,17 @@ Front End Developer → Data Engineer → Data Engineering TL
 {: .cv-break}
 
 <dl class="pf-stats">
-  <div><dt>머지된 PR (2018년부터)</dt><dd>103개</dd></div>
-  <div><dt>그중 Apache Superset</dt><dd>32개</dd></div>
+  <div><dt>머지된 PR (2018년부터)</dt><dd>129개</dd></div>
+  <div><dt>그중 Apache Superset</dt><dd>38개</dd></div>
 </dl>
 
 - **Apache Superset**: 다운로드 사유 기록 기능을 [SIP-230으로 제안](/posts/superset-download-reason-sip/)해 dev@ 투표(binding +1 네 표) 통과 후 머지, 시간 포맷 [`epoch_us`](/posts/superset-epoch-us/), `superset doctor` 캐시 점검 명령
 - **Apache Spark**: [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/) 추가, 3.4.0 포함
+- **Apache Iceberg**: Kafka Connect [`id-columns` 대소문자 처리](/posts/iceberg-kafka-connect-mixed-case/) 수정
 - **Apache Airflow**: [`TableauOperator` 템플릿 필드](/posts/airflow-tableau-template-fields/), [긴 task 이름 표시](/posts/airflow-long-task-names/) 수정. 커뮤니티 Helm 차트의 [release 이름 길이 검증](/posts/airflow-helm-release-name/) 수정
 - **PyAthena**: [복합 타입(MAP·ARRAY·STRUCT) 파싱](/posts/pyathena-complex-types/) 수정
 - **CI·문서 유지보수**: Apache Beam·OpenDAL·Paimon·Pinot 등의 [CI 캐시 한도 초과](/posts/ci-cache-limit/), 깨진 빌드, 문서 링크 수정
-- **진행 중**: Apache Iceberg Kafka Connect [`id-columns` 대소문자 처리](/posts/iceberg-kafka-connect-mixed-case/), Apache Airflow [스케줄러 멈춤](/posts/airflow-max-active-runs-deadlock/) 수정(리뷰 중), Apache Flink [원격 잡 JAR 실행](/posts/flink-cli-remote-jar/)(FLINK-6405, 논의 중)
+- **진행 중**: Apache Airflow [스케줄러 멈춤](/posts/airflow-max-active-runs-deadlock/) 수정(리뷰 중), Apache Flink [원격 잡 JAR 실행](/posts/flink-cli-remote-jar/)(FLINK-6405, 논의 중)
 
 [더 많은 기여는 Portfolio에 정리했습니다.](/portfolio/)
 
