@@ -168,7 +168,7 @@ Spark 쪽이 버티는 열쇠는 `rewrite_data_files`의 `use-starting-sequence-
 
 compaction이 실제로 지는 경우는 두 가지다. 입력 파일이 사라졌거나, 그 파일에 Spark merge-on-read `DELETE`의 position delete나 deletion vector가 붙었을 때다. 커밋이 아주 잦으면 재시도 횟수를 다 쓰기도 한다.
 
-진 작업은 이미 읽고 쓴 비용을 버린다. 상대가 그 작업의 한 주기보다 자주 커밋하면 계속 지는 livelock(둘 다 계속 움직이지만 한쪽은 끝내 못 끝내는 상태)이 된다. 예를 들어 compaction 한 번이 10분 걸리는데 sink가 1분마다 커밋하면, compaction은 매번 낡은 기준에서 끝난다.
+포인터 경합에서만 밀리면 새 기준 위에 커밋을 다시 시도할 뿐이라, 다시 쓴 파일은 그대로 쓴다. 검증에 실패하거나 재시도 횟수를 다 쓰면 이미 읽고 쓴 비용을 버린다. 이 실패가 반복되면 livelock(둘 다 계속 움직이지만 한쪽은 끝내 못 끝내는 상태)이 된다. 예를 들어 compaction 한 번이 10분 걸리는 동안 `DELETE`가 입력 파일에 계속 붙으면, 다시 돌려도 또 실패한다.
 
 `partial-progress.enabled`로 파일 그룹마다 나눠 커밋하면 한 번 질 때 버리는 양이 줄어든다. 경합이 잦으면 sink 커밋 주기를 늘리거나 compaction 목표 파일 크기를 낮추는 방법이 있다. 둘 다 경합의 빈도나 한 번에 버리는 양을 줄이는 쪽이다.
 

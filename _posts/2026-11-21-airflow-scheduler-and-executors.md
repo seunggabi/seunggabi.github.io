@@ -126,7 +126,6 @@ executor는 섞어 쓸 수도 있다. 짧은 태스크는 Celery로, 무거운 �
 |---|---|---|
 | `[core] parallelism` | 스케줄러 하나가 동시에 돌리는 태스크 인스턴스 | 32 |
 | pool 슬롯 | 같은 풀을 쓰는 모든 DAG의 태스크 | `default_pool` 128 |
-| DAG `max_active_runs` | 한 DAG에서 동시에 도는 run | 16 |
 | DAG `max_active_tasks` | run 하나 안에서 동시에 도는 태스크 (2.x에서는 DAG 전체) | 16 |
 | 태스크 `max_active_tis_per_dag` | 같은 태스크의 동시 실행 인스턴스 | 없음 |
 
@@ -135,6 +134,8 @@ executor는 섞어 쓸 수도 있다. 짧은 태스크는 Celery로, 무거운 �
 무거운 태스크는 `pool_slots`를 2 이상 줘서 슬롯을 더 차지하게 한다. 슬롯이 비면 `priority_weight`가 높은 태스크부터 나간다.
 
 `parallelism`은 스케줄러당 값이다. 스케줄러가 둘이면 전체 상한도 대략 두 배다.
+
+DAG의 `max_active_runs`(기본 16)는 이 표보다 앞에서 걸린다. 스케줄러는 `running` 상태인 run의 태스크만 executor 후보로 고른다. 한도가 차면 새 스케줄 run은 아예 만들어지지 않고, 수동으로 트리거한 run은 `queued`에서 기다린다. 어느 쪽이든 태스크는 `scheduled`까지 가지 않는다.
 
 3에서 `max_active_tasks`는 run 단위로 바뀌었다. 그래서 한 DAG 전체의 동시 실행은 두 값을 곱해서 봐야 한다. `max_active_runs=3`, `max_active_tasks=4`라면 run 3개가 각자 4개씩, 그 DAG에서만 최대 12개가 동시에 돌 수 있다.
 
@@ -215,4 +216,4 @@ Airflow 밖의 시스템이 쓴 데이터는 Airflow가 모른다. REST API로 a
 
 ## English summary
 
-Airflow 3 splits the work into a scheduler, a separate DAG processor, an API server, an optional triggerer, and workers that report through the Task Execution API instead of touching the metadata database. Top-level code in a DAG file runs on every parse, so heavy imports and network calls belong inside tasks or templates. A task must pass several limits before it runs: scheduler parallelism, pool slots, `max_active_runs`, and `max_active_tasks`, which became a per-run limit in Airflow 3. A poke sensor holds a worker slot while it waits, reschedule mode frees it between checks, and a deferrable task hands the wait to the triggerer. In the DAG from my TableauOperator PR post, the operator waits for the refresh itself, which keeps the DAG simple at the cost of one worker slot for the whole refresh.
+Airflow 3 splits the work into a scheduler, a separate DAG processor, an API server, an optional triggerer, and workers that report through the Task Execution API instead of touching the metadata database. Top-level code in a DAG file runs on every parse, so heavy imports and network calls belong inside tasks or templates. `max_active_runs` limits how many DAG runs are active, and a scheduled task must then pass scheduler parallelism, pool slots, and `max_active_tasks`, which became a per-run limit in Airflow 3. A poke sensor holds a worker slot while it waits, reschedule mode frees it between checks, and a deferrable task hands the wait to the triggerer. In the DAG from my TableauOperator PR post, the operator waits for the refresh itself, which keeps the DAG simple at the cost of one worker slot for the whole refresh.
