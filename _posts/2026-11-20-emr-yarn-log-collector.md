@@ -45,8 +45,8 @@ sh start-collector.sh -m 3
 ### Yarn Cluter API target: http://<ip-1>:8088/ws/v1/cluster/apps
 ```
 
-이 PR은 2026년 11월 현재 리뷰 없이 열려 있다. 저장소의 마지막 push는 2024년 5월이다.
+이 PR은 리뷰 없이 남아 있다가 2026년 12월에 닫았다. 저장소의 마지막 push는 2024년 5월이다.
 
 ## English summary
 
-AWS's migration-hadoop-to-emr-tco-simulator estimates the cost of moving on-premises Hadoop to Amazon EMR, and its first step collects application history from the YARN ResourceManager REST API with curl, in Kerberos HTTPS, HTTPS, or HTTP mode. My PR made the collector call `aws emr list-clusters --active` when no ResourceManager host is given and collect from every active cluster in turn, using `jq` to read the addresses. The PR has been open without review since February 2023.
+AWS's migration-hadoop-to-emr-tco-simulator estimates the cost of moving on-premises Hadoop to Amazon EMR, and its first step collects application history from the YARN ResourceManager REST API with curl, in Kerberos HTTPS, HTTPS, or HTTP mode. My PR made the collector call `aws emr list-clusters --active` when no ResourceManager host is given and collect from every active cluster in turn, using `jq` to read the addresses. I opened the PR in February 2023. It got no review, and it was closed in December 2026.
