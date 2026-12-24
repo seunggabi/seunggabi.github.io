@@ -109,8 +109,8 @@ image:
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
-| Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중이라 draft | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
-| AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 대기 | [글](/posts/emr-yarn-log-collector/) |
+| Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중 | 논의 중 | [글](/posts/flink-cli-remote-jar/) |
+| AWS EMR TCO 시뮬레이터 | YARN 작업 기록 수집 스크립트가 활성 EMR 클러스터를 모두 돌도록 | 리뷰 없이 닫음 | [글](/posts/emr-yarn-log-collector/) |
 
 ## 사이드 프로젝트
 

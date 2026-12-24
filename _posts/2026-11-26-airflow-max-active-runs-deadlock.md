@@ -33,7 +33,7 @@ t5  t3과 t4가 서로를 기다리며 그대로 멈춤
 
 문제는 t2다. 원래라면 앞 날짜인 11-01이 먼저 running이 돼야 한다.
 
-뒤 날짜 run이 먼저 running이 되는 길은 두 개였다. 하나는 스케줄러가 한 대여도 생기고, 다른 하나는 두 대 이상일 때만 생긴다. 그래서 PR도 둘([#77603](https://github.com/apache/airflow/pull/77603), [#77604](https://github.com/apache/airflow/pull/77604))로 나눴다.
+뒤 날짜 run이 먼저 running이 되는 길은 두 개였다. 하나는 스케줄러가 한 대여도 생기고, 다른 하나는 두 대 이상일 때만 생긴다. 그래서 PR도 둘([#77603](https://github.com/apache/airflow/pull/77603), [#77604](https://github.com/apache/airflow/pull/77604))로 나눴다. #77603은 2026년 12월에 잠시 닫아 두었다. apache/airflow는 한 사람이 동시에 열 수 있는 PR을 5개로 제한하는데, 다른 변경에 자리가 필요했다.
 
 ## 정렬 키에 남은 옛 값
 
@@ -182,4 +182,4 @@ PR을 올리고 일주일 뒤 다른 사용자가 [#77604](https://github.com/ap
 
 ## English summary
 
-I run Airflow 2.8.1 with two to four schedulers. After many runs were re-queued at once, about 400 DAGs got stuck. They used `max_active_runs=1` and `depends_on_past=True`. A later run held the only slot and waited for an earlier run that could not start. I found two causes. Marking a run as queued kept its old `last_scheduling_decision`, so later runs were picked first. [#77603](https://github.com/apache/airflow/pull/77603) resets it, like clearing does. Two schedulers could also each count zero running runs before either one committed. [#77604](https://github.com/apache/airflow/pull/77604) locks the `dag` rows with `SKIP LOCKED` before counting, as backfills already do. I also commented on [#64109](https://github.com/apache/airflow/pull/64109), which used the same ordering inside each DAG. Inside one DAG, runs should start in date order. The fairness key belongs only between DAGs.
+I run Airflow 2.8.1 with two to four schedulers. After many runs were re-queued at once, about 400 DAGs got stuck. They used `max_active_runs=1` and `depends_on_past=True`. A later run held the only slot and waited for an earlier run that could not start. I found two causes. Marking a run as queued kept its old `last_scheduling_decision`, so later runs were picked first. [#77603](https://github.com/apache/airflow/pull/77603) resets it, like clearing does; I closed it for now in December 2026 because of the limit of five open PRs. Two schedulers could also each count zero running runs before either one committed. [#77604](https://github.com/apache/airflow/pull/77604) locks the `dag` rows with `SKIP LOCKED` before counting, as backfills already do. I also commented on [#64109](https://github.com/apache/airflow/pull/64109), which used the same ordering inside each DAG. Inside one DAG, runs should start in date order. The fairness key belongs only between DAGs.
