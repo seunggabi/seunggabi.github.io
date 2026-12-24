@@ -18,8 +18,8 @@ image:
   <p class="pf-lead">데이터가 흐르는 길을 끝까지 따라가는 데이터 엔지니어</p>
   <p class="pf-sub">10년 차 개발자, 데이터 엔지니어링 8년 이상. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계하고 운영합니다. 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.</p>
   <p class="pf-actions">
-    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261224r1" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
-    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261224r1" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
+    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261225r1" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
+    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261225r1" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
     <a class="pf-btn" href="/resume/">Resume</a>
     <a class="pf-btn" href="/portfolio/">Portfolio</a>
   </p>
@@ -41,7 +41,7 @@ image:
     <p>1인 팀으로 데이터 플랫폼을 설계·운영합니다.</p>
     <dl class="pf-stats">
       <div><dt>데이터 반영 주기</dt><dd>1시간 → 3분</dd></div>
-      <div><dt>CDC 대상 테이블</dt><dd>197개</dd></div>
+      <div><dt>CDC 대상 테이블</dt><dd>약 200개</dd></div>
       <div><dt>Airflow DAG</dt><dd>1,200여 개</dd></div>
     </dl>
     <p class="pf-links"><a href="/posts/data-platform-map/">플랫폼 지도</a> <a href="/posts/cdc-connectors-to-iceberg/">CDC 파이프라인</a> <a href="/posts/flink-realtime-log-and-poi/">Flink 잡</a></p>

@@ -235,3 +235,8 @@
     body:has(.cv-head) .content table :is(th, td) { padding: .8mm 2mm; font-size: 9pt; white-space: normal; }
     body:has(.cv-head) .content tr { break-inside: avoid; }
   }
+
+/* Home intro block (index.html) */
+.home-intro { margin: 0 0 1.25rem; padding: 0 0 1rem; border-bottom: 1px solid var(--main-border-color); word-break: keep-all; }
+.home-intro p { margin: 0 0 .4rem; }
+.home-intro p:last-child { margin-bottom: 0; }

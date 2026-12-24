@@ -5,6 +5,14 @@
 {% if page.type == 'tag' and page.posts.size < 2 %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/site-extra.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% assign featured = "data-platform-map,cdc-connectors-to-iceberg,data-platform-alarms,superset-download-reason-sip" | split: "," %}
+{% if page.layout == 'home' and paginator.page == 1 %}
+<template id="home-intro">
+  <div class="home-intro">
+    <p><strong>김승갑 (Seunggab Kim)</strong> · 데이터 엔지니어. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계하고 운영합니다. 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.</p>
+    <p><a href="{{ '/profile/' | relative_url }}">프로필</a> · <a href="{{ '/resume/' | relative_url }}">이력서</a> · <a href="{{ '/portfolio/' | relative_url }}">포트폴리오</a> · <a href="{{ '/resume-en/' | relative_url }}">Resume (EN)</a></p>
+  </div>
+</template>
+{% endif %}
 <template id="panel-extra">
   <section id="access-featured">
     <h2 class="panel-heading">먼저 볼 글</h2>
@@ -171,6 +179,8 @@
       if (nav) nav.after(document.getElementById('sidebar-extra').content.cloneNode(true));
       var access = document.querySelector('#panel-wrapper .access');
       if (access) access.prepend(document.getElementById('panel-extra').content.cloneNode(true));
+      var intro = document.getElementById('home-intro'), list = document.getElementById('post-list');
+      if (intro && list) list.before(intro.content.cloneNode(true));
       function updateProgress() {
         if (!access) return;
         var total = {{ site.posts.size }};
