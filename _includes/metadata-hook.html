@@ -1,8 +1,9 @@
 <!-- Read marks: the reader marks a post as read with a button on the post page; marked posts are dimmed in every post list. Stored in localStorage; when site.firebase is configured, a Google sign-in syncs them across browsers through Firestore (users/{uid}.reads). -->
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+{% if page.url == '/resume/' or page.url == '/resume-en/' %}<link rel="alternate" hreflang="ko" href="{{ '/resume/' | absolute_url }}"><link rel="alternate" hreflang="en" href="{{ '/resume-en/' | absolute_url }}">{% endif %}
 {% if page.type == 'tag' and page.posts.size < 2 %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/site-extra.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-{% assign featured = "superset-epoch-us,spark-session-config-map,pyathena-complex-types,spark-streaming-to-hive" | split: "," %}
+{% assign featured = "data-platform-map,cdc-connectors-to-iceberg,data-platform-alarms,superset-download-reason-sip" | split: "," %}
 <template id="panel-extra">
   <section id="access-featured">
     <h2 class="panel-heading">먼저 볼 글</h2>
@@ -67,7 +68,7 @@
     var FB = {{ site.firebase | jsonify }};
     var POSTS = [{% if page.layout == 'home' or page.layout == 'post' or page.url == '/popular/' or page.url == '/later/' %}{% for p in site.posts %}[{{ p.url | jsonify }},{{ p.title | jsonify }},{{ p.date | date: '%Y/%m/%d' | jsonify }}]{% unless forloop.last %},{% endunless %}{% endfor %}{% endif %}];
     var seen;
-    try { seen = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { return; }
+    try { seen = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) { seen = new Set(); }
     var LATER_KEY = 'later-marks';
     var later;
     try { later = new Set(JSON.parse(localStorage.getItem(LATER_KEY) || '[]')); } catch (e) { later = new Set(); }
@@ -332,16 +333,6 @@
       });
       listeners.push(render);
       render();
-      var bar = document.createElement('div');
-      bar.className = 'read-progress';
-      document.body.appendChild(bar);
-      function updateBar() {
-        var h = document.documentElement;
-        var max = h.scrollHeight - h.clientHeight;
-        bar.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
-      }
-      window.addEventListener('scroll', updateBar, { passive: true });
-      updateBar();
       var laterBtn = document.createElement('button');
       laterBtn.type = 'button';
       laterBtn.onclick = function () { setLater(here, !later.has(here)); };
@@ -431,15 +422,6 @@
         var heading = document.querySelector('h1');
         if (heading && heading.textContent.trim()) document.title = heading.textContent.trim() + ' | ' + {{ site.title | jsonify }};
       }
-      document.addEventListener('keydown', function (e) {
-        var t = e.target;
-        if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || (t && (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable))) return;
-        var trigger = document.getElementById('search-trigger');
-        if (!trigger) return;
-        e.preventDefault();
-        trigger.click();
-        setTimeout(function () { var i = document.getElementById('search-input'); if (i) i.focus(); }, 60);
-      });
       var authBtn = document.getElementById('auth-btn');
       if (FB && FB.apiKey && authBtn) {
         var SDK = 'https://www.gstatic.com/firebasejs/10.14.1/';
@@ -510,7 +492,9 @@
               f.F.setDoc(ref, { theme: mode }, { merge: true }).catch(function () {});
             }
           };
-          unsub = f.F.onSnapshot(ref, function (snap) {
+          unsub = f.F.onSnapshot(ref, { includeMetadataChanges: true }, function (snap) {
+            /* Offline or blocked Firestore emits cached snapshots; applying one would wipe local marks. Wait for the server copy. No line comments here: compress_html joins this script into one line. */
+            if (snap.metadata.fromCache) return;
             var next = new Set((snap.exists() && snap.data().reads) || []);
             if (first && state.merge) {
               var extra = [];
@@ -577,7 +561,11 @@
           ensure().then(function (f) {
             state.merge = true;
             return f.A.signInWithPopup(f.auth, new f.A.GoogleAuthProvider());
-          }).then(function () { setFlag(true); }).catch(function () { state.merge = false; });
+          }).then(function () { setFlag(true); }).catch(function () {
+            state.merge = false;
+            var hint = document.getElementById('sync-hint');
+            if (hint) { hint.textContent = '로그인하지 못했습니다. 다시 눌러 주세요'; hint.hidden = false; }
+          });
         };
         if (statsEl) {
           var showStats = function () {

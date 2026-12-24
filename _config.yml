@@ -99,7 +99,7 @@ theme_mode: # [light | dark]
 cdn:
 
 # the avatar on sidebar, support local or CORS resources
-avatar: https://avatars.githubusercontent.com/seunggabi
+avatar: https://avatars.githubusercontent.com/seunggabi?s=224
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
@@ -193,6 +193,10 @@ defaults:
       # DO NOT modify the following parameter unless you are confident enough
       # to update the code of all other post links in this project.
       permalink: /posts/:title/
+  - scope:
+      path: music # the player page is noindex; keep it out of sitemap.xml
+    values:
+      sitemap: false
   - scope:
       path: _drafts
     values:
