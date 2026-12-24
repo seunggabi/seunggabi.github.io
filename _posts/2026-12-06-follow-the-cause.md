@@ -57,4 +57,4 @@ databricks 저장소에 고친 PR([#349](https://github.com/databricks/iceberg-k
 
 원래 프로젝트에서 고치면 다른 사람도 그 수정을 만난다. Airflow 스케줄러가 [queued run에서 멈추던 문제](/posts/airflow-max-active-runs-deadlock/)로 올린 PR([#77604](https://github.com/apache/airflow/pull/77604))에는 일주일 뒤 다른 사용자가 다른 버전에서 비슷한 현상을 봤다는 댓글을 남겼다. Spark에 [`config(map)`](/posts/spark-session-config-map/)이 들어가고([#37478](https://github.com/apache/spark/pull/37478)) 나흘 뒤에는 PySpark에도 같은 기능이 들어갔다([SPARK-40202](https://issues.apache.org/jira/browse/SPARK-40202)).
 
-Iceberg에 다시 올린 [#19042](https://github.com/apache/iceberg/pull/19042)는 11월 20일부터 리뷰를 기다리고 있다.
+Iceberg에 다시 올린 [#19042](https://github.com/apache/iceberg/pull/19042)는 한 달 넘게 리뷰를 거쳐 12월 24일 머지됐다.

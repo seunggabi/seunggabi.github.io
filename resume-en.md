@@ -93,16 +93,17 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 {: .cv-break}
 
 <dl class="pf-stats">
-  <div><dt>Merged PRs since 2018</dt><dd>103</dd></div>
-  <div><dt>In Apache Superset</dt><dd>32</dd></div>
+  <div><dt>Merged PRs since 2018</dt><dd>129</dd></div>
+  <div><dt>In Apache Superset</dt><dd>38</dd></div>
 </dl>
 
 - **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; [`epoch_us`](/posts/superset-epoch-us/) time format; `superset doctor` cache check command
 - **Apache Spark**: added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
+- **Apache Iceberg**: [case-insensitive `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect
 - **Apache Airflow**: [`TableauOperator` template fields](/posts/airflow-tableau-template-fields/), [readable long task names](/posts/airflow-long-task-names/); [release name length check](/posts/airflow-helm-release-name/) in the community Helm chart
 - **PyAthena**: [complex type (MAP, ARRAY, STRUCT) parsing](/posts/pyathena-complex-types/) fix
 - **CI and docs maintenance**: fixed [CI cache-limit overruns](/posts/ci-cache-limit/), broken builds and dead links in Apache Beam, OpenDAL, Paimon, Pinot and others
-- **In progress**: [case-insensitive `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Iceberg Kafka Connect and [stalled scheduling](/posts/airflow-max-active-runs-deadlock/) fixes in Apache Airflow (in review), [remote job JARs](/posts/flink-cli-remote-jar/) in Apache Flink (FLINK-6405, under discussion)
+- **In progress**: [stalled scheduling](/posts/airflow-max-active-runs-deadlock/) fixes in Apache Airflow (in review), [remote job JARs](/posts/flink-cli-remote-jar/) in Apache Flink (FLINK-6405, under discussion)
 
 [More contributions are in the Portfolio (Korean).](/portfolio/)
 
