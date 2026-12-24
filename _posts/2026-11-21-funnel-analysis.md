@@ -2,7 +2,7 @@
 title: "퍼널 전환율은 단계 순서와 시간 창에서 갈린다"
 date: 2026-11-21 05:00:00 +0900
 categories: [Batch & Query, SQL]
-tags: [funnel, sql, trino, spark, window-functions, concept]
+tags: [sql, trino, spark, concept]
 description: "퍼널 전환율은 단계 순서, 전환 시간 창, 세는 단위를 먼저 정하지 않으면 같은 로그에서도 쿼리마다 달라지므로, Trino와 Spark SQL로 기준을 정리한다."
 ---
 

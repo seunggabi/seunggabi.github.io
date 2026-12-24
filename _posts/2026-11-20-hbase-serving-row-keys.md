@@ -2,7 +2,7 @@
 title: "HBase 서빙 테이블은 행 키를 어떻게 읽어야 빠를까"
 date: 2026-11-20 04:52:00 +0900
 categories: [Lakehouse & Storage, HBase]
-tags: [hbase, row-key, hotspotting, spark, bulk-load, key-value, concept]
+tags: [hbase, spark, concept]
 description: "배치로 미리 계산한 결과를 키 하나로 꺼내는 HBase 서빙 테이블에서, 행 키 설계가 조회 속도와 핫스팟을 어떻게 좌우하는지 Spark 벌크 로드와 함께 설명한다."
 ---
 

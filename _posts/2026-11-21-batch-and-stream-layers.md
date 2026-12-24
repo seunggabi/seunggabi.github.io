@@ -2,7 +2,7 @@
 title: "실시간 테이블과 일별 테이블 중 어느 쪽을 믿을까"
 date: 2026-11-21 03:22:00 +0900
 categories: [Streaming, Spark Streaming]
-tags: [lambda-architecture, kappa-architecture, kafka, spark, flink, iceberg, late-data, concept]
+tags: [kafka, spark, flink, iceberg, streaming, concept]
 description: "같은 로그를 실시간 테이블과 일별 테이블에 쌓을 때 건수가 달라지는 문제를 Lambda와 Kappa 아키텍처로 풀어 보고, 어느 쪽 테이블을 믿을지 정리한다."
 ---
 

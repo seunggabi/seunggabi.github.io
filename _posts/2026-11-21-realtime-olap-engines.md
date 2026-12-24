@@ -2,7 +2,7 @@
 title: "실시간 OLAP 엔진은 무엇을 미리 해 두고 빨라지나"
 date: 2026-11-21 05:26:00 +0900
 categories: [BI & Serving, OLAP]
-tags: [clickhouse, druid, pinot, trino, athena, olap, concept]
+tags: [trino, athena, concept]
 description: "필터를 바꿀 때마다 1초 안에 답해야 하는 대시보드를 위해, ClickHouse, Druid, Pinot이 적재 시점에 무엇을 미리 해 두는지 Trino, Athena와 견주어 살핀다."
 ---
 

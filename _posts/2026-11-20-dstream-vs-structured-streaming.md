@@ -2,7 +2,7 @@
 title: "Structured Streaming은 Kafka 오프셋을 어디 둘까"
 date: 2026-11-20 04:53:00 +0900
 categories: [Streaming, Spark Streaming]
-tags: [spark-streaming, structured-streaming, kafka, checkpoint, watermark, concept]
+tags: [spark, kafka, checkpoint, concept]
 description: "Spark Streaming(DStream)과 Structured Streaming이 Kafka 오프셋을 어디에 기억하고 출력이 몇 번 쓰이는지 어떻게 다른지 비교한다."
 ---
 

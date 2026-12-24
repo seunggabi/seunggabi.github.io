@@ -3,7 +3,7 @@ published: false
 title: "gRPC와 REST를 한 서비스로 열 때 오류와 재시도 규칙 정하기"
 date: 2026-11-20 05:11:00 +0900
 categories: [Platform & Infra, gRPC]
-tags: [grpc, rest, protobuf, http2, retry, concept]
+tags: [schema-evolution, concept]
 description: "같은 로직을 gRPC와 REST로 함께 열 때 클라이언트가 받는 오류 형태가 달라지는 점을 짚고, 오류 매핑과 재시도 규칙을 정하는 방법을 다룬다."
 ---
 

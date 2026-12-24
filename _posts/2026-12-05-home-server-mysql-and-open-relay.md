@@ -2,7 +2,7 @@
 title: "집 서버 점검에서 찾은 두 구멍, 인터넷에 열린 MySQL과 오픈 릴레이 메일 서버"
 date: 2026-12-05 19:30:00 +0900
 categories: [Platform & Infra, Security]
-tags: [security, mysql, postfix, wsl, docker, windows-firewall, retrospective]
+tags: [mysql]
 mermaid: true
 description: "집 서버에서 외부에 열린 MySQL과 오픈 릴레이가 된 postfix를 찾았다. 에러 로그로 시도 규모와 침입 여부를 가늠한 방법, portproxy가 출발지 IP를 바꾼 원인, WSL 연결을 끊지 않고 막은 방법을 정리한다."
 ---

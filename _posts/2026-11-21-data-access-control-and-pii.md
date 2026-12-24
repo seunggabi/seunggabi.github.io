@@ -2,7 +2,7 @@
 title: "데이터 레이크의 권한은 어디서 집행되는가"
 date: 2026-11-21 06:08:00 +0900
 categories: [Data Quality, Governance]
-tags: [access-control, lake-formation, pii, trino, iceberg, aws, concept]
+tags: [data-governance, aws, trino, iceberg, concept]
 description: "데이터 레이크에서 컬럼을 숨겨도 S3 권한이 남으면 소용없는 이유를 짚고, Lake Formation 권한 집행과 개인정보 삭제, 감사 기록을 정리한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "NULL 하나가 SQL 결과를 조용히 바꾸는 곳들"
 date: 2026-11-21 06:11:00 +0900
 categories: [Batch & Query, SQL]
-tags: [sql, null, spark, trino, postgresql, mysql, sqlite, concept]
+tags: [sql, spark, trino, postgresql, mysql, concept]
 description: "NOT IN은 NULL이 한 행만 있어도 빈 결과를 내고 <> 조건은 NULL 행을 함께 뺀다. 3값 논리가 SQL 결과를 조용히 바꾸는 지점을 여러 엔진 기준으로 정리한다."
 ---
 

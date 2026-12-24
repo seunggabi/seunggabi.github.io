@@ -2,7 +2,7 @@
 title: "Flink SQL의 UPDATE는 왜 두 줄로 나올까"
 date: 2026-11-21 03:42:00 +0900
 categories: [Streaming, Flink]
-tags: [flink, flink-sql, cdc, debezium, kafka, iceberg, concept]
+tags: [flink, cdc, debezium, kafka, iceberg, concept]
 description: "Debezium 토픽을 Flink SQL로 읽을 때 행마다 붙는 변경 종류 RowKind와, append 또는 upsert sink가 그것을 받는 방식의 차이를 설명한다."
 ---
 

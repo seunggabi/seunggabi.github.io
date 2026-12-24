@@ -2,7 +2,7 @@
 title: "끝나지 않는 스트림끼리 조인하면 상태가 남는다"
 date: 2026-11-21 06:06:00 +0900
 categories: [Streaming, Flink]
-tags: [flink, flink-sql, spark-streaming, structured-streaming, kafka-streams, join, watermark, concept]
+tags: [flink, spark, kafka, sql, concept]
 description: "끝없는 스트림끼리 조인하면 상태가 계속 쌓인다. regular, interval, window, temporal, lookup 조인이 상태를 어떻게 지우고 다루는지 Flink와 Spark 기준으로 비교한다."
 ---
 

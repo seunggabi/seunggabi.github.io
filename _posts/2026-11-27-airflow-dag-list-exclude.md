@@ -2,7 +2,7 @@
 title: "Airflow DAG 목록에서 태그와 이름으로 DAG 빼기"
 date: 2026-11-27 01:50:00 +0900
 categories: [Orchestration, Airflow]
-tags: [open-source, airflow, fastapi, sqlalchemy, react]
+tags: [open-source, airflow, python, frontend]
 description: "Airflow 3 DAG 목록에서 태그(exclude_tags)와 검색어(-term)로 DAG를 제외하게 한 PR 77622. NOT EXISTS로 태그 없는 DAG를 남기는 이유와, - 접두를 DAG 이름 검색에만 켠 이유를 다룬다."
 image:
   path: /assets/img/posts/airflow-dag-list-exclude/thumb.webp

@@ -2,7 +2,7 @@
 title: "LSM 트리는 랜덤 쓰기를 어떻게 순차 쓰기로 바꾸나"
 date: 2026-11-21 06:00:00 +0900
 categories: [Lakehouse & Storage, Storage Engines]
-tags: [lsm-tree, b-tree, rocksdb, cassandra, leveldb, compaction, bloom-filter, concept]
+tags: [compaction, concept]
 description: "B-tree가 페이지를 제자리에서 고치는 것과 달리, LSM 트리는 쓰기를 메모리에 모았다가 정렬된 파일로 한꺼번에 내려 랜덤 쓰기를 순차 쓰기로 바꾼다. compaction 전략의 차이도 다룬다."
 ---
 

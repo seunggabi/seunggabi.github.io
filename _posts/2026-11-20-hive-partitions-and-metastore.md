@@ -2,7 +2,7 @@
 title: "Hive 파티션은 메타스토어와 어긋나면 에러 없이 빈 결과를 낸다"
 date: 2026-11-20 05:12:00 +0900
 categories: [Lakehouse & Storage, Partitioning]
-tags: [hive, hive-metastore, partitioning, athena, aws-glue, spark, concept]
+tags: [hive, partitioning, athena, aws, spark, concept]
 description: "S3에 파티션 폴더와 파일이 있어도 메타스토어에 등록되지 않으면 Athena가 에러 없이 0건을 내는 이유와 MSCK REPAIR 등 대처를 정리한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "GitHub PR과 이슈에 나만 보이는 Viewed 체크박스, Viewed Marker"
 date: 2026-12-11 01:00:00 +0900
 categories: [AI & Tooling, Browser Extension]
-tags: [open-source, github, chrome-extension, whale, javascript, manifest-v3]
+tags: [open-source, frontend]
 description: "GitHub에는 파일 단위 Viewed 체크박스는 있지만 PR과 이슈 단위는 없다. 제목 앞에 나만 보이는 체크박스를 붙이는 브라우저 확장을 만들었다. 제목을 찾는 방법, updated 판단 기준, 권한을 줄인 이유를 적었다."
 ---
 

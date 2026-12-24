@@ -2,7 +2,7 @@
 title: "AI 에이전트에게 카카오톡을 맡기는 CLI를 만들었다"
 date: 2026-11-29 17:30:00 +0900
 categories: [AI & Tooling, Automation]
-tags: [open-source, mcp, ai-agents, kakaotalk, windows, macos, python, automation]
+tags: [open-source, ai-agents, python, automation]
 description: "공식 API가 없는 카카오톡 데스크톱 앱을 AI 에이전트가 읽고 보내게 한 agent-kakao를 만들면서, 화면을 어떻게 읽는지, 무엇을 막는지, 확인하지 못하면 왜 멈추는지를 정리했다."
 image:
   path: /assets/img/posts/agent-kakao/thumb.webp

@@ -2,7 +2,7 @@
 title: "커넥터 두 개로 서비스 DB를 Iceberg에 옮기는 CDC"
 date: 2026-11-29 08:10:00 +0900
 categories: [Ingestion & CDC, Debezium]
-tags: [cdc, debezium, kafka-connect, msk-connect, iceberg, s3-tables, schema-registry, avro]
+tags: [cdc, debezium, kafka-connect, iceberg, s3, schema-evolution]
 description: "운영 DB를 직접 읽지 않고 binlog로 변경분만 받아 Iceberg 테이블 수백 개에 반영하는 CDC를, 왜 이렇게 하는지부터 커밋 주기와 lag, 컬럼 추가, 덤프로 남긴 테이블까지 한 단계씩 넓혀 가며 정리했다."
 mermaid: true
 image:

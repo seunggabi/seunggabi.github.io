@@ -2,7 +2,7 @@
 title: "접근성 트리가 없는 카카오톡 Windows 앱에서 답장과 공감 누르기"
 date: 2026-12-16 06:00:00 +0900
 categories: [AI & Tooling, Automation]
-tags: [open-source, kakaotalk, windows, ocr, automation, python, ai-agents]
+tags: [open-source, automation, python, ai-agents]
 mermaid: true
 description: "agent-kakao v1.5.0에서 Windows 카카오톡에 인용 답장과 공감을 넣었다. 메시지 목록이 화면에 직접 그려져 있어서 말풍선 색, 우클릭 후 복사, 4배 확대 OCR, 입력창 위치로 상태를 읽었다."
 image:

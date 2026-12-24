@@ -2,7 +2,7 @@
 title: "테이블은 언제 나누고 언제 합칠까"
 date: 2026-11-21 05:24:00 +0900
 categories: [Transformation & Modeling, Data Modeling]
-tags: [data-modeling, normalization, kimball, star-schema, spark, iceberg, parquet, concept]
+tags: [data-modeling, spark, iceberg, parquet, concept]
 description: "고객 도시 같은 값이 주문 행마다 중복되면 갱신 이상이 생긴다. 정규화로 테이블을 나누는 기준과, 분석에서 스타 스키마나 OBT로 다시 합치는 기준을 정리한다."
 ---
 

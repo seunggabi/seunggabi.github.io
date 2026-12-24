@@ -2,7 +2,7 @@
 title: "EMR 클러스터를 잡마다 띄우고 내리는 배치"
 date: 2026-11-29 07:50:00 +0900
 categories: [Batch & Query, Spark]
-tags: [emr, spark, airflow, kotlin, iceberg, cost, aws]
+tags: [aws, spark, airflow, kotlin, iceberg]
 description: "EMR이 무엇을 맡는지부터, 왜 상시 클러스터를 두지 않는지, Airflow가 클러스터를 어떻게 띄우는지, 내려가지 않은 클러스터를 어떻게 찾는지까지 차례로 정리했다."
 mermaid: true
 image:

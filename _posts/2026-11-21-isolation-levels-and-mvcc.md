@@ -2,7 +2,7 @@
 title: "읽기만 해도 원천을 붙잡는 격리 수준과 MVCC"
 date: 2026-11-21 06:03:00 +0900
 categories: [Batch & Query, SQL]
-tags: [isolation-level, mvcc, mysql, innodb, postgresql, debezium, cdc, concept]
+tags: [mysql, postgresql, debezium, cdc, concept]
 description: "읽기만 하는 긴 추출 트랜잭션이 MVCC에서 옛 버전을 붙잡아 원천을 느리게 만드는 원리와, MySQL과 PostgreSQL의 격리 수준별 동작을 정리한다."
 ---
 

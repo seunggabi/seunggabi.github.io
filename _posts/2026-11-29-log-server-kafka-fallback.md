@@ -2,7 +2,7 @@
 title: "Kafka가 멈춰도 앱 로그를 받는 수집 서버"
 date: 2026-11-29 07:40:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, avro, schema-registry, spring-boot, kotlin, log-pipeline, alb]
+tags: [kafka, schema-evolution, java, kotlin, aws]
 description: "앱 로그를 왜 서버가 대신 받는지부터, 몇 대로 얼마나 받는지, Kafka에 어떤 모양으로 넣는지, Kafka가 멈추면 로그를 어떻게 지키는지까지 차례로 정리했다."
 mermaid: true
 image:

@@ -2,7 +2,7 @@
 title: "데이터 플랫폼 알람이 Slack까지 가는 길"
 date: 2026-11-29 08:00:00 +0900
 categories: [Data Quality, Observability]
-tags: [cloudwatch, sns, lambda, slack, terraform, kafka, msk, kafka-connect, monitoring]
+tags: [aws, kafka, kafka-connect, monitoring]
 description: "무엇을 알람으로 볼지부터, lag와 디스크와 source 정지를 각각 어떻게 거는지, 알람이 Slack까지 어떤 길로 오는지, 기준값을 어디에 두는지까지 차례로 정리했다."
 mermaid: true
 image:

@@ -2,7 +2,7 @@
 title: "활성 EMR 클러스터를 모두 도는 YARN 기록 수집 PR"
 date: 2026-11-20 03:55:00 +0900
 categories: [Platform & Infra, AWS]
-tags: [open-source, emr, hadoop, yarn, aws-cli]
+tags: [open-source, aws]
 description: "Hadoop을 EMR로 옮길 때 비용 산정에 쓰는 TCO 시뮬레이터의 yarn-log-collector가, 활성 EMR 클러스터를 모두 돌며 YARN 작업 기록을 수집하도록 고친 PR을 설명한다."
 ---
 

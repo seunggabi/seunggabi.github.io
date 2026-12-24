@@ -2,7 +2,7 @@
 title: "Airflow Pools 페이지가 슬롯 숫자를 다시 읽게 하기"
 date: 2026-12-12 07:00:00 +0900
 categories: [Orchestration, Airflow]
-tags: [open-source, airflow, react, tanstack-query, frontend]
+tags: [open-source, airflow, frontend]
 description: "Airflow 3 Pools 페이지는 풀 목록을 한 번만 불러왔다. PR 78609 이후로는 auto_refresh_interval 주기마다 GET /api/v2/pools를 다시 부르고, 페이지의 풀이 모두 비어 있으면 10배 느리게 부른다."
 image:
   path: /assets/img/posts/airflow-pools-auto-refresh/thumb.webp

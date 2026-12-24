@@ -2,7 +2,7 @@
 title: "스트림 옆 Redis로 중복 거르고 윈도 세기"
 date: 2026-11-21 03:18:00 +0900
 categories: [Streaming, Flink]
-tags: [redis, flink, kafka, deduplication, rate-limiting, concept]
+tags: [redis, flink, kafka, data-quality, concept]
 description: "스트림 처리기 옆 Redis로 중복 클릭을 거르고 윈도 단위로 세는 구조를 다룬다. 키가 만료, 축출, 장애로 사라질 때 판정이 어떻게 틀어지는지 짚는다."
 ---
 

@@ -2,7 +2,7 @@
 title: "배정부터 SRM 검사까지 A/B 테스트 데이터 파이프라인"
 date: 2026-11-21 05:27:00 +0900
 categories: [Batch & Query, SQL]
-tags: [ab-test, experimentation, spark, sql, statistics, concept]
+tags: [spark, sql, concept]
 description: "50:50 실험에서 대조군과 실험군 인원이 어긋나는 SRM 문제를 출발점으로, 해시 버킷팅 배정부터 노출 로깅, SRM 검사까지 A/B 테스트 데이터 파이프라인을 정리한다."
 ---
 

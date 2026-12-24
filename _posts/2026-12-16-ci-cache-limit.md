@@ -2,7 +2,7 @@
 title: "아무도 다시 읽지 않는 GitHub Actions 캐시가 10GB를 채운다"
 date: 2026-12-16 06:00:00 +0900
 categories: [Platform & Infra, GitHub Actions]
-tags: [open-source, github-actions, cache, ci]
+tags: [open-source, ci, cache]
 description: "pull_request 실행이 저장한 캐시는 그 PR만 읽을 수 있는데 저장소 용량은 같이 쓴다. 한 번도 적중하지 않는 키까지, 여러 오픈소스 저장소의 캐시 낭비를 고친 PR을 정리했다."
 image:
   path: /assets/img/posts/ci-cache-limit/thumb.webp

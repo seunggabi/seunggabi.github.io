@@ -2,7 +2,7 @@
 title: "Athena 쿼리 비용은 어디서 정해질까"
 date: 2026-11-21 03:14:00 +0900
 categories: [Batch & Query, Trino·Athena]
-tags: [athena, trino, partitioning, iceberg, parquet, cost, concept]
+tags: [athena, trino, partitioning, iceberg, parquet, concept]
 description: "Athena 요금이 쿼리 시간이 아니라 S3에서 읽은 바이트로 정해지는 구조와, WHERE 절, 파일 포맷, 테이블 포맷이 스캔량과 비용에 미치는 영향을 설명한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "한 번 늘리면 줄일 수 없는 Kafka 파티션과 순서, 병렬성"
 date: 2026-11-20 05:10:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, partition, consumer-group, rebalance, consumer-lag, concept]
+tags: [kafka, partitioning, concept]
 description: "컨슈머를 늘려도 처리량이 그대로인 이유를 출발점으로, Kafka 파티션 수가 순서 보장과 병렬성, 리밸런스, 컨슈머 랙에 미치는 영향을 설명한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "CSV, Avro, Parquet, ORC는 파일에 무엇을 남기나"
 date: 2026-11-21 06:05:00 +0900
 categories: [Lakehouse & Storage, Parquet]
-tags: [csv, json, avro, parquet, orc, compression, schema-evolution, concept]
+tags: [schema-evolution, parquet, orc, concept]
 description: "CSV, JSON, Avro, Parquet, ORC가 파일 안에 남기는 레코드 경계, 스키마, 컬럼 통계가 분할, 건너뛰기, 스키마 변경을 어떻게 정하는지 비교한다."
 ---
 

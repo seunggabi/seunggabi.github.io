@@ -2,7 +2,7 @@
 title: "Flink 잡은 재시작할 때 무엇을 들고 돌아오나"
 date: 2026-11-21 03:10:00 +0900
 categories: [Streaming, Flink]
-tags: [flink, checkpoint, savepoint, state-backend, rocksdb, kafka, exactly-once, concept]
+tags: [flink, checkpoint, kafka, streaming, concept]
 description: "Flink 잡이 재시작하면 연산자 상태와 source 오프셋은 체크포인트로 함께 복구되지만 sink 결과는 쓰는 방식에 따라 중복될 수 있어, 그 차이를 두 가상 잡으로 비교한다."
 ---
 

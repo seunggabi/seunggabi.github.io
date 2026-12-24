@@ -2,7 +2,7 @@
 title: "Superset 대시보드를 편집 모드에서 저장하면 뷰어가 빠지던 문제"
 date: 2026-12-12 05:30:00 +0900
 categories: [BI & Serving, Superset]
-tags: [open-source, superset, react, typescript, frontend, access-control]
+tags: [open-source, superset, frontend, data-governance]
 description: "ENABLE_VIEWERS를 켠 Superset에서 편집 모드 속성 창으로 바꾼 뷰어가 저장 요청에 실리지 않던 문제를, 값이 떨어진 세 곳을 모두 고쳐 해결했다."
 image:
   path: /assets/img/posts/superset-dashboard-viewers-on-save/thumb.webp

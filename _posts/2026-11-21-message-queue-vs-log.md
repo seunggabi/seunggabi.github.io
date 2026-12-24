@@ -2,7 +2,7 @@
 title: "메시지 큐는 지우고 분산 로그는 남긴다"
 date: 2026-11-21 06:13:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, rabbitmq, sqs, kinesis, pulsar, share-group, concept]
+tags: [kafka, aws, concept]
 description: "메시지 큐는 ack를 받으면 메시지를 지우고 분산 로그는 오프셋만 옮기며 남겨 둔다. 이 차이가 replay와 소비 방식을 어떻게 가르는지 Kafka, RabbitMQ, SQS, Pulsar로 비교한다."
 ---
 

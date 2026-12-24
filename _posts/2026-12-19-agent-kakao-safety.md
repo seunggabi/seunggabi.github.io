@@ -2,7 +2,7 @@
 title: "AI 에이전트에게 카카오톡을 맡기면서 막아 둔 것들"
 date: 2026-12-19 22:00:00 +0900
 categories: [AI & Tooling, Automation]
-tags: [open-source, mcp, ai-agents, kakaotalk, safety, python]
+tags: [open-source, ai-agents, python]
 description: "카카오톡 앱을 조작하는 agent-kakao에서 에이전트가 할 수 있는 일을 어디서 어떻게 막았는지 코드 기준으로 적었다. 방 범위, MCP 도구 프로필, 전송 전 검사, 확인 못 한 전송을 다룬다."
 image:
   path: /assets/img/posts/agent-kakao-safety/thumb.webp

@@ -2,7 +2,7 @@
 title: "셔플 버퍼에서 한 행을 꺼냈는데 두 행이 사라졌다: pandas drop과 중복 인덱스"
 date: 2026-12-16 06:15:00 +0900
 categories: [Data Quality, Testing]
-tags: [open-source, audb, pandas, python, streaming, shuffle]
+tags: [open-source, python, streaming]
 description: "audb의 셔플 스트리밍은 인덱스에 같은 값이 두 번 있으면 아직 반환하지 않은 행까지 버퍼에서 지웠다. drop(index=...)를 위치 슬라이싱으로 바꿔 고쳤다."
 image:
   path: /assets/img/posts/audb-shuffle-duplicate-index/thumb.webp

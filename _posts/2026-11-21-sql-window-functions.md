@@ -2,7 +2,7 @@
 title: "윈도 함수의 기본 프레임은 동점에서 어긋난다"
 date: 2026-11-21 05:29:00 +0900
 categories: [Batch & Query, SQL]
-tags: [sql, window-functions, trino, spark, sqlite, concept]
+tags: [sql, trino, spark, concept]
 description: "윈도 함수에 프레임을 적지 않으면 기본 프레임이 적용되어 동점 행에서 누적값과 LAST_VALUE가 어긋난다. ROWS, RANGE, GROUPS의 차이와 엔진별 동작을 비교한다."
 ---
 

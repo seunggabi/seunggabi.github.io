@@ -2,7 +2,7 @@
 title: "Facade 패턴: Athena 쿼리 한 줄 뒤에 숨긴 세 가지 API"
 date: 2026-12-02 23:00:00 +0900
 categories: [Batch & Query, Athena]
-tags: [design-pattern, facade, python, boto3, athena, spark, airflow, concept]
+tags: [python, athena, spark, airflow, concept]
 description: "DAG마다 복사되던 Athena 실행 코드를 query(sql) 하나로 묶는 예로 Facade 패턴이 무엇을 숨기고 무엇은 열어 둬야 하는지, SparkSession, SLF4J, Airflow Hook에서는 어떤 모양인지 다룬다."
 mermaid: true
 ---

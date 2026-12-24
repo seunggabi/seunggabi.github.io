@@ -2,7 +2,7 @@
 title: "코호트 리텐션 표는 무엇을 정하고 어떻게 쌓을까"
 date: 2026-11-21 05:20:00 +0900
 categories: [Batch & Query, SQL]
-tags: [retention, cohort, sql, spark, trino, concept]
+tags: [sql, spark, trino, concept]
 description: "코호트 리텐션 표에서 0%와 아직 모름이 섞이는 문제를 짚고, N-day와 unbounded, bracket 리텐션의 정의와 SQL로 쌓는 방법을 Spark, Trino 기준으로 설명한다."
 ---
 

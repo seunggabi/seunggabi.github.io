@@ -2,7 +2,7 @@
 title: "다른 PR의 CI에서 가끔 깨지던 Superset 테스트 네 개"
 date: 2026-12-12 06:30:00 +0900
 categories: [BI & Serving, Superset]
-tags: [open-source, superset, pytest, flaky-test, python, ci]
+tags: [open-source, superset, ci, python]
 mermaid: true
 description: "apache/superset에서 상관없는 PR의 CI를 가끔 깨뜨리던 테스트 네 개를 고쳤다. 소켓 타임아웃, 락 해제 타이머, 무작위 데이터, import 때 바뀌는 전역 상태가 원인이었다."
 image:

@@ -2,7 +2,7 @@
 title: "Kafka 전달 보장, 개념과 실무에서 고르는 방법"
 date: 2026-11-20 04:41:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, consumer-group, offset, exactly-once, deduplication, concept]
+tags: [kafka, streaming, data-quality, concept]
 description: "Kafka 컨슈머가 처리와 오프셋 커밋 중 무엇을 먼저 하느냐에 따라 달라지는 at-most-once, at-least-once, exactly-once 전달 보장을 정리한다."
 ---
 

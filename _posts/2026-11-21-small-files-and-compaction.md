@@ -2,7 +2,7 @@
 title: "작은 파일은 쓰는 쪽에서 막고 남은 것만 합친다"
 date: 2026-11-21 05:22:00 +0900
 categories: [Lakehouse & Storage, Iceberg]
-tags: [small-files, compaction, iceberg, spark, hive, s3-tables, concept]
+tags: [compaction, iceberg, spark, hive, s3, concept]
 description: "태스크 수와 파티션 수가 곱해져 생기는 작은 파일을 쓰는 쪽에서 먼저 막는 방법과, 남은 파일을 Iceberg 등에서 compaction으로 합치는 방법을 정리한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "혼자 운영하는 데이터 플랫폼의 개발 자동화"
 date: 2026-11-29 08:30:00 +0900
 categories: [AI & Tooling, Automation]
-tags: [github-actions, claude-code, ci, code-review, slack, notion, monorepo, automation]
+tags: [ci, claude-code, automation]
 description: "요청이 Slack으로 들어와 티켓이 되고, Claude Code 커맨드와 SQL 예시로 코드가 되고, PR마다 테스트와 AI 리뷰를 거쳐 릴리스되고, 매주 점검받기까지. 일이 흘러가는 순서대로 자동화한 단계를 정리했다."
 mermaid: true
 image:

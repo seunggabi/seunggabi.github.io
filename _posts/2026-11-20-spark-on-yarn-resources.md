@@ -2,7 +2,7 @@
 title: "YARN 컨테이너는 왜 Spark executor 힙보다 크게 잡힐까"
 date: 2026-11-20 05:04:00 +0900
 categories: [Batch & Query, Spark]
-tags: [spark, yarn, hadoop, emr, dynamic-allocation, concept]
+tags: [spark, aws, concept]
 description: "executor-memory 4g로 띄웠는데 YARN 컨테이너는 5GB로 잡히고 가끔 물리 메모리 초과로 죽는 이유를 Spark가 YARN에 컨테이너 크기를 요청하는 방식으로 설명한다."
 ---
 

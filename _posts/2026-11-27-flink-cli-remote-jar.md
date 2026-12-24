@@ -2,7 +2,7 @@
 title: "flink run이 S3의 잡 JAR를 바로 받게 하는 PR (FLINK-6405)"
 date: 2026-11-27 01:30:00 +0900
 categories: [Streaming, Flink]
-tags: [open-source, flink, cli, s3, java]
+tags: [open-source, flink, s3, java]
 mermaid: true
 description: "Flink CLI의 flink run, flink info가 원격 URI의 잡 JAR를 받아 실행하고, s3://, hdfs:// JAR는 캐시해 한 번만 받도록 한 PR 30140. 캐시 때문에 넣은 권한 검사와 동시 실행 처리를 다룬다."
 image:

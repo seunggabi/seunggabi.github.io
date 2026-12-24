@@ -2,7 +2,7 @@
 title: "고유 사용자 수를 근사로 세고 스케치로 합치기"
 date: 2026-11-21 05:25:00 +0900
 categories: [Batch & Query, SQL]
-tags: [hyperloglog, datasketches, trino, spark, athena, concept]
+tags: [trino, spark, athena, concept]
 description: "일간 고유 사용자 수를 더해도 주간 값이 되지 않는 이유와, HyperLogLog 스케치로 고유 수를 근사해 합치는 방법을 Trino, Spark, Athena 기준으로 설명한다."
 ---
 

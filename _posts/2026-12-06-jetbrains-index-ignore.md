@@ -2,7 +2,7 @@
 title: "JetBrains IDE에서 .gitignore처럼 쓰는 인덱싱 제외 파일, Index Ignore"
 date: 2026-12-06 07:30:00 +0900
 categories: [AI & Tooling, JetBrains]
-tags: [open-source, intellij, jetbrains, plugin, java, claude-code]
+tags: [open-source, java, claude-code]
 description: "에이전트 도구 폴더와 빌드 결과물이 인덱스를 채우는 문제를 .indexignore 파일 하나로 푸는 JetBrains 플러그인. .iml을 건드리지 않게 바꾼 과정, .analysisignore, 플랫폼 PR을 적었다."
 ---
 

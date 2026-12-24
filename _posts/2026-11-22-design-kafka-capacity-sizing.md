@@ -2,7 +2,7 @@
 title: "초당 10만 건 이벤트로 Kafka 파티션, 디스크, 네트워크 크기 잡기"
 date: 2026-11-22 15:40:00 +0900
 categories: [System Design, Messaging]
-tags: [kafka, capacity-planning, partition, replication, system-design]
+tags: [kafka, partitioning, system-design]
 description: "하루 20억 건, 피크 4배 가정에서 Kafka 파티션 수, 브로커 디스크, 네트워크가 각각 다른 숫자에서 나온다는 점을 단계별로 계산하며 크기를 잡는 과정을 보인다."
 ---
 

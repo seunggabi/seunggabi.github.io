@@ -2,7 +2,7 @@
 title: "다시 돌려도 안전한 Airflow DAG의 날짜와 파티션 다루기"
 date: 2026-11-20 04:44:00 +0900
 categories: [Orchestration, Airflow]
-tags: [airflow, idempotency, backfill, concept]
+tags: [airflow, idempotency, concept]
 description: "retry, clear, 백필로 태스크가 여러 번 돌아도 같은 결과가 나오도록 Airflow DAG의 날짜와 파티션을 DAG run 기준으로 다루는 방법을 정리한다."
 ---
 

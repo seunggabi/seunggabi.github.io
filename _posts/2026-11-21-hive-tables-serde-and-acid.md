@@ -2,7 +2,7 @@
 title: "같은 Hive 테이블을 엔진마다 다르게 읽는 지점"
 date: 2026-11-21 05:15:00 +0900
 categories: [Lakehouse & Storage, Hive]
-tags: [hive, hive-metastore, serde, orc, bucketing, acid, spark, trino, concept]
+tags: [hive, orc, partitioning, spark, trino, concept]
 description: "Hive 메타스토어의 테이블 종류, SerDe, 버킷, transactional 속성을 엔진마다 다르게 해석해 생기는 DROP, 버킷, ACID 문제를 설명한다."
 ---
 

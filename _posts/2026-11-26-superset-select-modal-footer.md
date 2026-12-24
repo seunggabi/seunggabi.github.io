@@ -2,7 +2,7 @@
 title: "Superset 모달에서 드롭다운이 Save 버튼을 덮던 문제"
 date: 2026-11-26 05:40:00 +0900
 categories: [BI & Serving, Superset]
-tags: [open-source, superset, react, antd, frontend]
+tags: [open-source, superset, frontend]
 description: "Superset 모달에서 Roles 드롭다운이 Save 버튼을 덮던 원인과, 공통 Select가 열릴 때 팝업 방향을 정하도록 바꾼 과정(PR 46572, 머지). CI를 막은 master 린트 오류(PR 46582)도 함께 고쳤다."
 image:
   path: /assets/img/posts/superset-select-modal-footer/thumb.webp

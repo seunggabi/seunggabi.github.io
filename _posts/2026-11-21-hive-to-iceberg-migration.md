@@ -2,7 +2,7 @@
 title: "Hive에서 Iceberg로 갈 때 데이터 파일은 두고 메타데이터부터 만든다"
 date: 2026-11-21 11:30:00 +0900
 categories: [Lakehouse & Storage, Iceberg]
-tags: [iceberg, hive, migration, spark, athena, partitioning, concept]
+tags: [iceberg, hive, spark, athena, partitioning, concept]
 description: "Hive 테이블을 데이터 재작성 없이 Iceberg로 옮기는 migrate, snapshot, add_files 프로시저의 차이와 파티션 재설계 시점을 설명한다."
 ---
 

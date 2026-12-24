@@ -2,7 +2,7 @@
 title: "자정을 넘긴 세션은 어느 날짜에 넣을까"
 date: 2026-11-21 06:17:00 +0900
 categories: [Batch & Query, SQL]
-tags: [sessionization, sql, spark, flink, window-functions, concept]
+tags: [streaming, sql, spark, flink, concept]
 description: "자정을 넘긴 세션이 일 배치에서 둘로 쪼개지는 문제를 출발점으로, 세션 번호와 세션 ID, carry-over, 세션 윈도 함수를 Spark와 Flink 기준으로 정리한다."
 ---
 

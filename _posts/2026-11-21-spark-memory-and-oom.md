@@ -2,7 +2,7 @@
 title: "Spark OOM은 누가 프로세스를 죽였는지부터 읽는다"
 date: 2026-11-21 05:11:00 +0900
 categories: [Batch & Query, Spark]
-tags: [spark, memory, oom, yarn, pyspark, concept]
+tags: [spark, concept]
 description: "Spark OOM은 JVM이 힙을 못 구한 경우와 YARN이나 Kubernetes가 컨테이너 한도 초과로 프로세스를 죽인 경우로 갈린다. 힙 구성과 먼저 터지는 지점을 짚는다."
 ---
 

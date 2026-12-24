@@ -2,7 +2,7 @@
 title: "AWS 데이터 플랫폼 비용은 어디서 새는가"
 date: 2026-11-21 03:26:00 +0900
 categories: [Platform & Infra, AWS]
-tags: [aws, emr, aws-msk, s3, athena, s3-tables, cost, concept]
+tags: [aws, kafka, s3, athena, concept]
 description: "EMR, MSK, S3, Athena, 데이터 전송 다섯 줄로 나뉘는 AWS 데이터 플랫폼 청구서에서 서비스별 과금 단위와 비용이 새는 곳, 줄이는 손잡이를 정리한다."
 ---
 

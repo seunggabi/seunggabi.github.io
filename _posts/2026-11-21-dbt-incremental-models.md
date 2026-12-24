@@ -2,7 +2,7 @@
 title: "dbt 증분 모델은 다시 읽는 범위와 키로 정해진다"
 date: 2026-11-21 05:23:00 +0900
 categories: [Transformation & Modeling, dbt]
-tags: [dbt, incremental, spark, trino, athena, scd, ci, concept]
+tags: [dbt, idempotency, trino, athena, data-modeling, ci, concept]
 description: "dbt 증분 모델에서 새 행을 어디서부터 읽을지와 기존 테이블에 어떻게 합칠지를 정하는 lookback, incremental_strategy, unique_key 설정을 정리한다."
 ---
 

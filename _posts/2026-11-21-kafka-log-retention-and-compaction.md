@@ -2,7 +2,7 @@
 title: "Kafka는 세그먼트 단위로 지우고 키 단위로 압축한다"
 date: 2026-11-21 05:13:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, log-segment, retention, log-compaction, tiered-storage, concept]
+tags: [kafka, concept]
 description: "Kafka가 레코드가 아닌 세그먼트 단위로 보존 기간을 적용하는 이유와, 같은 세그먼트 위에서 키 기준으로 도는 compaction을 설명한다."
 ---
 

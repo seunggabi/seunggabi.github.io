@@ -2,7 +2,7 @@
 title: "SCD로 지난 숫자를 지키는 차원 모델링"
 date: 2026-11-20 06:03:00 +0900
 categories: [Transformation & Modeling, Data Modeling]
-tags: [data-modeling, kimball, scd, iceberg, spark, cdc, concept]
+tags: [data-modeling, iceberg, spark, cdc, concept]
 description: "사용자 속성이 바뀌어도 지난 집계가 틀어지지 않도록, 팩트와 차원의 grain을 정하고 SCD로 변경 이력을 보존하는 Kimball식 차원 모델링을 설명한다."
 ---
 

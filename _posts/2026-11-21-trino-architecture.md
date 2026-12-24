@@ -2,7 +2,7 @@
 title: "Trino는 쿼리를 어떻게 쪼개 메모리로 흘려보내는가"
 date: 2026-11-21 05:21:00 +0900
 categories: [Batch & Query, Trino·Athena]
-tags: [trino, athena, query-engine, dynamic-filtering, fault-tolerant-execution, cost-based-optimizer, concept]
+tags: [trino, athena, concept]
 description: "Trino가 쿼리를 stage 트리로 쪼개 워커에 나눠 주고 메모리로 흘려보내는 실행 모델을 설명하고, 동적 필터링과 fault-tolerant 실행이 Athena에서 갖는 의미를 다룬다."
 ---
 

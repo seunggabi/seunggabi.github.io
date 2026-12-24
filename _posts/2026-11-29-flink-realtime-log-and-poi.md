@@ -2,7 +2,7 @@
 title: "Flink 실시간 로그와 POI 매칭"
 date: 2026-11-29 08:20:00 +0900
 categories: [Streaming, Flink]
-tags: [flink, kafka, iceberg, kotlin, realtime, checkpoint, poi]
+tags: [flink, kafka, iceberg, kotlin, streaming, checkpoint]
 description: "실시간 테이블이 왜 배치 옆에 따로 있는지부터, Flink가 Iceberg에 쓴 데이터가 언제 보이는지, 잡이 죽으면 어떻게 이어지는지, 가볍게 운영하는 이유까지 차례로 정리했다."
 mermaid: true
 image:

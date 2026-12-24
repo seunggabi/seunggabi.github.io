@@ -2,7 +2,7 @@
 title: "수집, 적재, 적재 후로 나눈 데이터 품질 검사"
 date: 2026-11-20 04:54:00 +0900
 categories: [Data Quality, Testing]
-tags: [data-quality, dbt, great-expectations, delta-lake, concept]
+tags: [data-quality, dbt, lakehouse, concept]
 description: "데이터 품질 검사를 수집, 적재, 적재 후 세 단계로 나누고 각 단계에서 무엇을 묻고 실패하면 어떻게 할지를 dbt Core와 GX Core 예시로 정리한다."
 ---
 

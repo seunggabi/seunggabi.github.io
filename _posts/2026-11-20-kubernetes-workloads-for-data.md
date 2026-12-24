@@ -2,7 +2,7 @@
 title: "Pod가 사라졌을 때를 기준으로 쿠버네티스 워크로드 고르기"
 date: 2026-11-20 05:13:00 +0900
 categories: [Platform & Infra, Kubernetes]
-tags: [kubernetes, helm, statefulset, cronjob, jvm, concept]
+tags: [kubernetes, concept]
 description: "Pod 하나로 띄운 릴레이는 노드가 죽으면 돌아오지 않는다. Pod가 사라졌을 때 누가 다시 만드는지를 기준으로 Deployment, StatefulSet, Job, CronJob을 고르는 방법을 정리한다."
 ---
 

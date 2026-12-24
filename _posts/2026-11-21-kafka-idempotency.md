@@ -2,7 +2,7 @@
 title: "Kafka 멱등 프로듀서는 어떤 중복까지 막을까"
 date: 2026-11-21 05:03:00 +0900
 categories: [Streaming, Kafka]
-tags: [kafka, idempotence, transactions, exactly-once, outbox, concept]
+tags: [kafka, streaming, concept]
 description: "Kafka 멱등 프로듀서가 막는 중복의 범위와 한계를 설명하고, 트랜잭션과 Kafka 밖 sink의 멱등 키, outbox까지 중복을 막는 세 층을 정리한다."
 ---
 

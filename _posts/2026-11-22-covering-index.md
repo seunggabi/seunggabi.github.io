@@ -2,7 +2,7 @@
 title: "커버링 인덱스가 테이블을 건너뛰는 조건과 대가"
 date: 2026-11-22 12:30:00 +0900
 categories: [Batch & Query, SQL]
-tags: [index, covering-index, mysql, innodb, query-plan, pagination, mvcc, concept]
+tags: [sql, mysql, concept]
 description: "OFFSET이 커질수록 느려지는 backfill 쿼리를 예로, 커버링 인덱스가 테이블 행 조회를 건너뛰는 조건과 인덱스를 키우는 대가를 MySQL InnoDB 기준으로 실측과 함께 다룬다."
 ---
 

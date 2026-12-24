@@ -2,7 +2,7 @@
 title: "rename 없는 S3에서 결과를 커밋하는 법"
 date: 2026-11-21 06:15:00 +0900
 categories: [Platform & Infra, AWS]
-tags: [s3, object-storage, s3a, output-committer, multipart-upload, conditional-writes, s3-express, concept]
+tags: [s3, concept]
 description: "S3에는 rename이 없어 Spark 잡의 마지막 커밋 단계가 오래 걸리고 중간에 죽으면 일부 파일만 남는다. 이 차이가 커밋 방식, 요청 설계, 동시 쓰기에 미치는 영향을 따라간다."
 ---
 

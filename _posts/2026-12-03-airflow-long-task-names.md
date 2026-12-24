@@ -2,7 +2,7 @@
 title: "Airflow 그리드에서 긴 task 이름이 전부 똑같아 보일 때"
 date: 2026-12-03 06:00:00 +0900
 categories: [Orchestration, Airflow]
-tags: [open-source, airflow, react, css, frontend]
+tags: [open-source, airflow, frontend]
 description: "앞부분이 같은 긴 task id는 Airflow UI에서 끝이 잘려 모두 같은 글자로 보인다. CSS 말줄임으로 가운데를 줄여 끝 12자를 남긴 PR 77649와, 줄이는 방식을 고르게 하려다 닫은 PR 77650을 적었다."
 image:
   path: /assets/img/posts/airflow-long-task-names/thumb.webp

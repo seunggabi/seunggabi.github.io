@@ -2,7 +2,7 @@
 title: "배치가 채우는 읽기 API 캐시는 언제 버려야 할까"
 date: 2026-11-20 05:14:00 +0900
 categories: [BI & Serving, Caching]
-tags: [caching, http, spring, django, redis, concept]
+tags: [cache, java, python, redis, concept]
 description: "새벽 배치가 지표 테이블을 다시 썼는데 대시보드는 어제 숫자를 보여 주는 문제를 계기로, 읽기 API 캐시를 둘 자리와 언제 버릴지를 정리한다."
 ---
 

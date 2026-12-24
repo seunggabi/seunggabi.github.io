@@ -2,7 +2,7 @@
 title: "oh-my-claudecode에 보낸 PR: 상태 줄 두 가지와 별 질문 건너뛰기"
 date: 2026-12-02 04:30:00 +0900
 categories: [AI & Tooling, Claude Code]
-tags: [open-source, claude-code, typescript, cli, github]
+tags: [open-source, claude-code, frontend]
 description: "Claude Code 플러그인 oh-my-claudecode에 상태 줄의 저장소·브랜치 표시, 버전·업데이트 알림, 이미 별을 누른 사람에게는 별 질문을 건너뛰는 설치 단계를 보낸 PR 네 개가 머지됐다. 각 값을 어디서 읽는지, 별 질문을 어디에 두었는지 적었다."
 image:
   path: /assets/img/posts/oh-my-claudecode-prs/thumb.webp

@@ -2,7 +2,7 @@
 title: "범위로 나눌까 해시로 나눌까, 파티셔닝과 샤딩"
 date: 2026-11-21 06:04:00 +0900
 categories: [Platform & Infra, Distributed Systems]
-tags: [partitioning, sharding, consistent-hashing, cassandra, dynamodb, redis, concept]
+tags: [partitioning, aws, redis, concept]
 description: "범위 파티셔닝과 해시 파티셔닝이 노드 증설, 핫 키, 보조 인덱스에서 어떻게 갈리는지 Cassandra, DynamoDB, Redis Cluster 등 여러 시스템을 놓고 비교한다."
 ---
 

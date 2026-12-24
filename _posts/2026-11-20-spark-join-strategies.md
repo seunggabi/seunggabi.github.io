@@ -2,7 +2,7 @@
 title: "Spark 조인 전략은 크기 추정과 조인 조건으로 정해진다"
 date: 2026-11-20 06:04:00 +0900
 categories: [Batch & Query, Spark]
-tags: [spark, spark-sql, join, broadcast-join, aqe, bucketing, concept]
+tags: [spark, sql, partitioning, concept]
 description: "같은 조인이 BroadcastHashJoin이 될지 SortMergeJoin이 될지는 크기 추정, 조인 조건, 힌트로 정해진다. Spark의 물리 조인 전략과 선택 순서를 정리한다."
 ---
 

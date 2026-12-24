@@ -2,7 +2,7 @@
 title: "Iceberg의 행 단위 변경은 쓰기 비용을 읽기로 미룬다"
 date: 2026-11-20 06:01:00 +0900
 categories: [Lakehouse & Storage, Iceberg]
-tags: [iceberg, merge-on-read, compaction, spark, cdc, concept]
+tags: [iceberg, compaction, spark, cdc, concept]
 description: "Iceberg의 merge-on-read 행 단위 변경이 쓰기 비용을 읽기 쪽으로 미루는 방식과, delete 파일이 쌓일 때 조회가 느려지는 이유를 설명한다."
 ---
 

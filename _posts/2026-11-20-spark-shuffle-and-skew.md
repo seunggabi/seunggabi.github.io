@@ -2,7 +2,7 @@
 title: "Spark AQE가 셔플 뒤 실제 크기로 다시 정하는 것들"
 date: 2026-11-20 04:50:00 +0900
 categories: [Batch & Query, Spark]
-tags: [spark, spark-sql, shuffle, data-skew, aqe, broadcast-join, window-function, concept]
+tags: [spark, sql, concept]
 description: "stage에서 몇몇 태스크만 오래 걸리는 원인인 셔플 파티션 쏠림을 중심으로, Exchange가 생기는 지점과 AQE가 셔플 뒤 실제 크기로 다시 정하는 것들을 정리한다."
 ---
 

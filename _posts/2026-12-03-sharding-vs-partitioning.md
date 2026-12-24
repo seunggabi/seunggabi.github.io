@@ -2,7 +2,7 @@
 title: "한 서버 안에서 나누기와 서버째 나누기, 파티셔닝과 샤딩의 차이"
 date: 2026-12-03 04:00:00 +0900
 categories: [Platform & Infra, Distributed Systems]
-tags: [partitioning, sharding, mysql, postgresql, vitess, citus, concept]
+tags: [partitioning, mysql, postgresql, concept]
 description: "주문 테이블이 커졌을 때 MySQL·PostgreSQL 파티셔닝으로 한 서버 안에서 나누는 것과, Vitess·Citus 같은 샤딩으로 서버째 나누는 것이 무엇을 해결하고 어떤 대가를 치르는지 비교한다."
 ---
 

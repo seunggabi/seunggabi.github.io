@@ -2,7 +2,7 @@
 title: "CDC 없이 바뀐 행만 가져오는 증분 적재와 MERGE"
 date: 2026-11-21 05:28:00 +0900
 categories: [Ingestion & CDC, Batch Ingestion]
-tags: [incremental-load, merge-into, spark, iceberg, mysql, batch, concept]
+tags: [idempotency, spark, iceberg, mysql, concept]
 description: "updated_at 워터마크만 쓰는 증분 적재가 늦게 커밋된 행을 놓치는 이유와, lookback으로 겹쳐 읽고 MERGE INTO로 키 기준 한 벌로 반영하는 방법을 정리한다."
 ---
 

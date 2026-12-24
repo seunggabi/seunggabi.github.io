@@ -2,7 +2,7 @@
 title: "KST 날짜 파티션이 9시간 밀리는 타임스탬프 타입"
 date: 2026-11-21 06:12:00 +0900
 categories: [Batch & Query, SQL]
-tags: [timestamp, timezone, spark, trino, parquet, iceberg, hive, athena, mysql, debezium, concept]
+tags: [trino, parquet, hive, athena, mysql, debezium, concept]
 description: "MySQL DATETIME의 한국 시각을 UTC로 읽어 Iceberg timestamptz에 쌓으면 KST 날짜 파티션이 9시간 밀린다. 엔진과 포맷별 타임스탬프 타입의 차이를 정리한다."
 ---
 

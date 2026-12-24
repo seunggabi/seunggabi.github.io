@@ -2,7 +2,7 @@
 title: "클라우드 웨어하우스는 저장과 계산을 어떻게 나눌까"
 date: 2026-11-21 06:14:00 +0900
 categories: [Batch & Query, Data Warehouse]
-tags: [snowflake, bigquery, redshift, data-warehouse, lakehouse, iceberg, elt, concept]
+tags: [data-modeling, lakehouse, iceberg, concept]
 description: "Snowflake, BigQuery, Redshift가 저장과 계산을 분리하는 방식과 레이크하우스, ELT와의 차이를 정리해 어떤 웨어하우스 구조가 맞는지 비교한다."
 ---
 

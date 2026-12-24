@@ -2,7 +2,7 @@
 title: "Iceberg, Delta, Hudi는 커밋을 어디에 적는가"
 date: 2026-11-21 05:01:00 +0900
 categories: [Lakehouse & Storage, Iceberg]
-tags: [iceberg, delta-lake, hudi, hive, lakehouse, catalog, concept]
+tags: [iceberg, lakehouse, hive, concept]
 description: "Iceberg, Delta Lake, Hudi는 모두 ACID 커밋을 지원하지만 테이블 상태를 적는 위치와 동시 커밋 충돌을 다루는 방식이 다르다. 세 포맷의 메타데이터 구조를 비교한다."
 ---
 

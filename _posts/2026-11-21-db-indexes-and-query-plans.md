@@ -2,7 +2,7 @@
 title: "인덱스가 있는데 옵티마이저가 풀 스캔을 고르는 이유"
 date: 2026-11-21 06:10:00 +0900
 categories: [Batch & Query, SQL]
-tags: [index, query-plan, explain, mysql, innodb, postgresql, join, concept]
+tags: [sql, mysql, postgresql, concept]
 description: "MySQL orders 테이블에 인덱스가 있는데도 DATE 함수 조건 때문에 풀 스캔이 되는 사례로, InnoDB와 PostgreSQL의 인덱스 구조와 옵티마이저의 실행 계획 선택을 설명한다."
 ---
 

@@ -2,7 +2,7 @@
 title: "더하고 다시 돌릴 수 있게 지표 테이블의 한 행 정하기"
 date: 2026-11-20 05:03:00 +0900
 categories: [Transformation & Modeling, Data Modeling]
-tags: [data-modeling, kimball, mysql, iceberg, idempotency, concept]
+tags: [data-modeling, mysql, iceberg, idempotency, concept]
 description: "일간 활성 사용자 7행을 더하면 주간 수치와 어긋나는 이유를 출발점으로, 더하고 다시 돌릴 수 있도록 지표 테이블의 한 행(grain)을 정하는 기준을 정리한다."
 ---
 

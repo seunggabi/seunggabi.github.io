@@ -2,7 +2,7 @@
 title: "Avro 스키마 진화는 읽는 쪽이 쓴 쪽의 스키마를 알 때만 동작한다"
 date: 2026-11-20 04:51:00 +0900
 categories: [Ingestion & CDC, Avro]
-tags: [avro, schema-registry, kafka, schema-evolution, iceberg, concept]
+tags: [schema-evolution, kafka, iceberg, concept]
 description: "Avro 필드를 바꿨을 때 컨슈머가 왜 깨지는지, 호환성 모드와 배포 순서가 어디까지 막아 주는지를 예시로 정리한다."
 ---
 

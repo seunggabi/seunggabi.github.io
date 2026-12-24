@@ -2,7 +2,7 @@
 title: "네트워크가 끊기면 분산 저장소는 무엇을 내주나"
 date: 2026-11-21 06:02:00 +0900
 categories: [Platform & Infra, Distributed Systems]
-tags: [cap, pacelc, consistency, quorum, raft, zookeeper, cassandra, s3, concept]
+tags: [s3, concept]
 description: "네트워크 분할 때 분산 저장소가 내주는 것을 CAP와 PACELC, 일관성 모델, 쿼럼과 합의로 설명하고 Cassandra, HBase, ZooKeeper, S3 사례로 비교한다."
 ---
 
