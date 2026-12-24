@@ -4,7 +4,7 @@ date: 2026-11-26 05:10:00 +0900
 categories: [Orchestration, Airflow]
 tags: [open-source, airflow, scheduler, concurrency, postgresql]
 mermaid: true
-description: "depends_on_past와 max_active_runs=1을 쓰는 Airflow DAG가 run을 다시 큐에 넣은 뒤 멈추는 원인 두 가지(queued run 정렬 키, 다중 스케줄러 경쟁)와 각각을 고친 PR 77603, 77604, 그리고 같은 정렬 문제를 지적한 PR 64109 코멘트를 다룬다."
+description: "depends_on_past와 max_active_runs=1을 쓰는 Airflow DAG가 run을 다시 큐에 넣은 뒤 멈추는 원인 두 가지(queued run 정렬 키, 다중 스케줄러 경쟁)와 각각을 고친 PR 77603, 77604를 다룬다."
 image:
   path: /assets/img/posts/airflow-max-active-runs-deadlock/pr.webp
   alt: apache/airflow PR 77604 화면

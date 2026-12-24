@@ -34,11 +34,10 @@
     padding: .05rem .55rem; border-radius: 999px; font-size: .72rem; color: var(--text-muted-color, #6c757d);
     background: color-mix(in srgb, var(--text-muted-color, #6c757d) 14%, transparent);
   }
-  .read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--link-color, #2a7ae2); z-index: 1100; pointer-events: none; transition: width .08s linear; }
   #resume-toast { position: fixed; left: 1rem; bottom: 1rem; z-index: 1050; display: flex; align-items: center; gap: .25rem; padding: .25rem .4rem; border-radius: 999px; background: var(--card-bg, #fff); border: 1px solid var(--main-border-color, rgba(128,128,128,.3)); box-shadow: 0 4px 14px rgba(0,0,0,.25); }
   #resume-toast .toast-close { border: 0; background: none; padding: 0 .45rem; font-size: 1.1rem; line-height: 1; color: var(--text-muted-color, #6c757d); cursor: pointer; }
   @media print {
-    #sidebar, #topbar-wrapper, #panel-wrapper, #tail-wrapper, #back-to-top, #music-nudge, #music-side, #search-result-wrapper, #resume-toast, .read-progress, .read-toggle, .later-toggle, .post-stats, #comments, .giscus, giscus-widget { display: none !important; }
+    #sidebar, #topbar-wrapper, #panel-wrapper, #tail-wrapper, #back-to-top, #music-nudge, #music-side, #search-result-wrapper, #resume-toast, .read-toggle, .later-toggle, .post-stats, #comments, .giscus, giscus-widget { display: none !important; }
     body { background: #fff !important; color: #000 !important; }
   }
   .later-toggle { margin: .75rem 0 .75rem .5rem; }
@@ -107,13 +106,13 @@
   .post-meta .categories.chip { padding: 0 .45rem; border-radius: .6rem; font-size: .85em; }
   .card.categories.chip-card { border-left: 4px solid hsl(var(--h) 55% 55%) !important; }
   .card.categories.chip-card .card-header a { color: hsl(var(--h) 55% 32%); }
-  html[data-mode="dark"] .chip { background: hsl(var(--h) 25% 20%) !important; color: hsl(var(--h) 70% 80%) !important; border-color: hsl(var(--h) 30% 32%) !important; }
-  html[data-mode="dark"] a.chip:hover { background: hsl(var(--h) 25% 26%) !important; }
-  html[data-mode="dark"] .card.categories.chip-card .card-header a { color: hsl(var(--h) 70% 78%); }
+  html[data-bs-theme="dark"] .chip { background: hsl(var(--h) 25% 20%) !important; color: hsl(var(--h) 70% 80%) !important; border-color: hsl(var(--h) 30% 32%) !important; }
+  html[data-bs-theme="dark"] a.chip:hover { background: hsl(var(--h) 25% 26%) !important; }
+  html[data-bs-theme="dark"] .card.categories.chip-card .card-header a { color: hsl(var(--h) 70% 78%); }
   @media (prefers-color-scheme: dark) {
-    html:not([data-mode="light"]) .chip { background: hsl(var(--h) 25% 20%) !important; color: hsl(var(--h) 70% 80%) !important; border-color: hsl(var(--h) 30% 32%) !important; }
-    html:not([data-mode="light"]) a.chip:hover { background: hsl(var(--h) 25% 26%) !important; }
-    html:not([data-mode="light"]) .card.categories.chip-card .card-header a { color: hsl(var(--h) 70% 78%); }
+    html:not([data-bs-theme="light"]) .chip { background: hsl(var(--h) 25% 20%) !important; color: hsl(var(--h) 70% 80%) !important; border-color: hsl(var(--h) 30% 32%) !important; }
+    html:not([data-bs-theme="light"]) a.chip:hover { background: hsl(var(--h) 25% 26%) !important; }
+    html:not([data-bs-theme="light"]) .card.categories.chip-card .card-header a { color: hsl(var(--h) 70% 78%); }
   }
   #kbd-help { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.45); }
   #kbd-help[hidden] { display: none; }
