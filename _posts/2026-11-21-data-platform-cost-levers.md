@@ -32,7 +32,7 @@ EMR on EC2 노드 하나에는 EC2 요금과 EMR 요금이 같이 붙는다. 둘
 
 core는 on-demand로 두고 task만 spot으로 두는 이유는 데이터가 어디 있느냐다. core 노드는 HDFS 블록을 들고 있어서 회수되면 데이터가 사라질 수 있다. task 노드는 HDFS 데이터를 갖지 않으므로 회수돼도 잃는 것은 진행 중이던 태스크뿐이다. AWS도 데이터를 잃으면 안 되는 워크로드에 primary와 core는 on-demand, task는 spot을 권한다.
 
-하나 더 볼 것은 ApplicationMaster 위치다. EMR 6.x부터 YARN 노드 레이블이 기본으로 꺼져 있어서 AM이 task 노드에도 뜰 수 있다. cluster 모드에서는 driver가 AM 안에서 돌기 때문에, AM이 올라간 spot 노드가 회수되면 잡 전체가 죽는다. `yarn.node-labels.enabled`와 `yarn.node-labels.am.default-node-label-expression: 'CORE'`를 주면 AM을 core에만 둘 수 있다. driver가 AM 안에 들어가는 구조는 [Spark on YARN 글](/posts/spark-on-yarn-resources/)에 적었다.
+하나 더 볼 것은 ApplicationMaster 위치다. EMR 6.x부터 YARN 노드 레이블이 기본으로 꺼져 있어서 AM이 task 노드에도 뜰 수 있다. cluster 모드에서는 driver가 AM 안에서 돌기 때문에, AM이 올라간 spot 노드가 회수되면 그 애플리케이션 시도가 실패하고, 재시도가 허용돼 있어도 처음부터 다시 돈다. `yarn.node-labels.enabled`와 `yarn.node-labels.am.default-node-label-expression: 'CORE'`를 주면 AM을 core에만 둘 수 있다. driver가 AM 안에 들어가는 구조는 [Spark on YARN 글](/posts/spark-on-yarn-resources/)에 적었다.
 
 managed scaling에서는 `MaximumOnDemandCapacityUnits`까지 on-demand로 늘리고 나머지를 spot으로 채운다. 이 상한을 core 수와 같게 두면 늘어나는 노드는 모두 spot이 된다. 잡마다 `spark.yarn.maxAppAttempts`로 같은 클러스터에서 AM을 다시 띄우지 않게 하고, 재시도는 클러스터를 새로 만들어 하는 방법도 있다.
 

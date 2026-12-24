@@ -41,7 +41,7 @@ Hive 스타일 테이블(파티션을 `key=value` 폴더로 나누고, 파일 �
 |---|---|---|
 | `ALTER TABLE ADD PARTITION` | Glue에 등록한 항목 | 쓴 잡이 값을 알아야 한다 |
 | `MSCK REPAIR TABLE` | Glue에 등록한 항목 | 실행마다 테이블 위치 전체를 나열한다 |
-| 파티션 프로젝션 | 테이블 속성으로 계산 | Athena 밖의 엔진은 쓰지 못한다 |
+| 파티션 프로젝션 | 테이블 속성으로 계산 | 지원하지 않는 엔진(Spark, Redshift Spectrum 등)은 쓰지 못한다 |
 
 DDL과 파티션 관리 문은 쿼리 요금이 없으니, 등록 방식의 차이는 청구서보다 계획 시간과 운영에서 난다. 등록 단계와 MSCK가 Athena에서 추가만 한다는 점, 프로젝션의 제약은 [Hive 파티션 글](/posts/hive-partitions-and-metastore/)에 적었다.
 

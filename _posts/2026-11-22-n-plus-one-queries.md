@@ -241,8 +241,8 @@ Hibernate는 두 컬렉션이 `List`로 매핑돼 있으면 이 쿼리를 아예
 ORM마다 이 문제를 다르게 다룬다.
 
 - SQLAlchemy `joinedload()`는 `LIMIT`이 있으면 원래 쿼리를 서브쿼리로 감싸고 그 바깥에서 조인해 이 문제를 피한다.
-- Hibernate는 이 조합에서 SQL에 `LIMIT`을 넣지 않는다. 전체를 읽은 뒤 메모리에서 자르며 경고를 남긴다.
-- `hibernate.query.fail_on_pagination_over_collection_fetch`를 켜면 Hibernate가 경고 대신 예외를 낸다. 운영에서 조건에 맞는 결과 전체를 메모리로 올리는 일을 미리 막는다.
+- Hibernate 7.4부터는 서브쿼리 `LIMIT`을 지원하는 DB라면 SQL 안에서 부모 기준으로 자른다. 7.3까지, 또는 Sybase ASE나 `org.hibernate.limitInMemory` 힌트를 쓰면 전체를 읽은 뒤 메모리에서 자르며 경고를 남긴다.
+- 메모리에서 자르게 되는 경우에는 `hibernate.query.fail_on_pagination_over_collection_fetch`를 켜 경고 대신 예외를 낼 수 있다. 운영에서 조건에 맞는 결과 전체를 메모리로 올리는 일을 미리 막는다.
 
 해법은 두 단계로 나누는 것이다. 먼저 부모 키만 페이지로 고르고, 그 키로 부모와 자식을 읽는다.
 

@@ -109,7 +109,7 @@ description: "하루 20억 건, 피크 4배 가정에서 Kafka 파티션 수, �
 | 디스크 (3일, 복제 3, 60%) | 9 TB | 90 TB | 브로커를 늘리거나, tiered storage(RemoteStorageManager 플러그인 필요)로 오래된 세그먼트를 오브젝트 스토리지에 한 벌만 두고 로컬에는 몇 시간 치만 남긴다 |
 | 브로커당 나감 (3대) | 50 MB/s | 500 MB/s | 10 Gbps의 40%. 브로커를 늘려 나눈다 |
 
-10배에서 여유가 가장 적은 것은 파티션(60/64)이다. 디스크는 브로커당 30 TB가 되므로 장비 한 대가 감당할 용량을 넘는 순간 브로커를 늘리거나 tiered storage를 써야 한다. 네트워크는 40%라 아직 남지만, 브로커 하나가 죽으면 남은 두 대가 대당 600 MB/s를 내보내므로 여유는 이 숫자를 기준으로 본다.
+지금 장비를 기준으로 가장 먼저 모자라는 것은 디스크다(9 TB에서 90 TB). 브로커당 30 TB가 되므로 브로커를 늘리거나 tiered storage를 써야 한다. 디스크를 해결해도 파티션은 60/64로 여유가 거의 없다. 네트워크는 40%라 아직 남지만, 브로커 하나가 죽으면 남은 두 대가 대당 600 MB/s를 내보내므로 여유는 이 숫자를 기준으로 본다.
 
 ## 자주 틀리는 곳
 
@@ -140,4 +140,4 @@ Q. 컨슈머 하나 5 MB/s는 어디서 나온 숫자인가?
 
 ## English summary
 
-Kafka sizing uses two different numbers. Disk comes from the daily total, which follows the average rate: 2 billion events of 300 bytes is 600 GB a day, times 3 days of retention and a replication factor of 3 gives 5.4 TB before compression, or about 9 TB at 60% disk use. Partitions and network come from the peak: four times the average rounds up to 100,000 events a second, or 30 MB/s. At 5 MB/s per consumer that needs 6 partitions, but a keyed topic should start at 64 because adding partitions later moves keys. Network multiplies the peak by replication and by the number of consumer groups. At ten times the load, partitions have the least headroom (60 of 64), disk grows to 30 TB per broker and needs more brokers or tiered storage, and the network should be checked with one broker down.
+Kafka sizing uses two different numbers. Disk comes from the daily total, which follows the average rate: 2 billion events of 300 bytes is 600 GB a day, times 3 days of retention and a replication factor of 3 gives 5.4 TB before compression, or about 9 TB at 60% disk use. Partitions and network come from the peak: four times the average rounds up to 100,000 events a second, or 30 MB/s. At 5 MB/s per consumer that needs 6 partitions, but a keyed topic should start at 64 because adding partitions later moves keys. Network multiplies the peak by replication and by the number of consumer groups. At ten times the load, disk runs out first at 30 TB per broker and needs more brokers or tiered storage, partitions are close behind (60 of 64), and the network should be checked with one broker down.

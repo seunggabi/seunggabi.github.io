@@ -68,9 +68,9 @@ RM은 받은 요청을 그대로 쓰지 않는다. CapacityScheduler(YARN의 기
 
 8g 줄은 기본 최대 할당 8192MB를 넘는다. Spark는 제출 단계에서 RM이 알려 준 최대치와 합을 비교한다. 넘으면 `is above the max threshold`로 시작하지도 않는다.
 
-EMR은 `yarn.scheduler.minimum-allocation-mb`를 1로 두므로, 4g executor 컨테이너가 올림 없이 4505MB 안팎으로 잡힌다.
+EMR은 `yarn.scheduler.minimum-allocation-mb`를 1로 두므로, 올림이 거의 없다. overhead 기본 비율도 다를 수 있으니 클러스터의 `spark-defaults.conf`를 확인해야 한다.
 
-NM은 컨테이너 프로세스가 실제로 쓰는 물리 메모리를 감시한다(`yarn.nodemanager.pmem-check-enabled`, 기본 true). 힙은 남았는데 힙 바깥 사용량이 한도를 넘으면 NM이 컨테이너를 죽인다. 이때 Spark는 위의 `exceeding physical memory limits` 메시지 끝에 `Consider boosting spark.executor.memoryOverhead`를 붙인다.
+NM은 컨테이너 프로세스가 실제로 쓰는 물리 메모리를 감시한다(`yarn.nodemanager.pmem-check-enabled`, 기본 true). 힙은 남았는데 컨테이너 전체의 물리 메모리 사용량이 한도를 넘으면 NM이 컨테이너를 죽인다. 이때 Spark는 위의 `exceeding physical memory limits` 메시지 끝에 `Consider boosting spark.executor.memoryOverhead`를 붙인다.
 
 이 경우 `--executor-memory`를 늘려도 overhead는 10%만 따라 늘어난다. 힙 바깥이 모자란 것이니 직접 올릴 값은 overhead다.
 
