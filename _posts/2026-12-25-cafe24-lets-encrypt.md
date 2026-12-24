@@ -68,7 +68,13 @@ certbot renew --cert-name example.co.kr --non-interactive \
 
 `certbot renew`는 때가 되지 않았으면 아무것도 하지 않으므로 매일 돌려도 된다.
 
-{% comment %} TODO(test): --test(certbot renew --dry-run) 결과를 받으면 이 자리에 한 문단을 넣는다. {% endcomment %}
+CNAME을 넣고 몇 분 뒤 네임서버 네 곳에 모두 퍼진 것을 확인하고 시험 발급을 돌렸다. Let's Encrypt 연습 서버를 상대로 하는 `certbot renew --dry-run`이고, 두 이름 모두 성공했다.
+
+```text
+Congratulations, all simulated renewals succeeded
+```
+
+여기까지가 확인한 것이다. 실제 갱신은 아직 한 번도 돌지 않았다. 인증서를 받은 지 하루밖에 안 됐고 갱신할 때는 두 달쯤 뒤에 온다.
 
 ## 네임서버 네 곳의 답이 왜 다른가
 
@@ -198,4 +204,4 @@ curl -sI https://example.co.kr/ | grep -iE '^(HTTP|location)'                   
 
 ## English summary
 
-I put a free Let's Encrypt certificate on an old PHP site running on Cafe24 shared hosting, without buying the paid SSL product. HTTP-01 did not work because the front proxy intercepts the challenge path, so I used DNS-01. Cafe24 DNS has no API, so I delegated the two `_acme-challenge` names to acme-dns with CNAME records once, and a certbot hook now updates the TXT value through the acme-dns API. Installing the certificate also has no API, so an AppleScript drives a logged-in browser and stops if the page asks about payment or deletion. That install script has not yet run against the real page; the first renewal will be its first run. A launchd job runs every day, renews when one third of the lifetime is left, and raises alerts if the new certificate is not live. The setup depends on a public acme-dns server, on my own computer being on, and on the hosting page not changing.
+I put a free Let's Encrypt certificate on an old PHP site running on Cafe24 shared hosting, without buying the paid SSL product. HTTP-01 did not work because the front proxy intercepts the challenge path, so I used DNS-01. Cafe24 DNS has no API, so I delegated the two `_acme-challenge` names to acme-dns with CNAME records once, and a certbot hook now updates the TXT value through the acme-dns API. Installing the certificate also has no API, so an AppleScript drives a logged-in browser and stops if the page asks about payment or deletion. A dry run against the Let's Encrypt staging server succeeded for both names, but no real renewal has run yet, and the install script has not run against the real page; the first renewal will be its first run. A launchd job runs every day, renews when one third of the lifetime is left, and raises alerts if the new certificate is not live. The setup depends on a public acme-dns server, on my own computer being on, and on the hosting page not changing.
