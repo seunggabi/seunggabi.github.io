@@ -18,8 +18,8 @@ image:
   <p class="pf-lead">데이터가 흐르는 길을 끝까지 따라가는 데이터 엔지니어</p>
   <p class="pf-sub">10년 차 개발자, 데이터 엔지니어링 8년 이상. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계하고 운영합니다. 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.</p>
   <p class="pf-actions">
-    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261225r1" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
-    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261225r1" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
+    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261225r2" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
+    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261225r2" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
     <a class="pf-btn" href="/resume/">Resume</a>
     <a class="pf-btn" href="/portfolio/">Portfolio</a>
   </p>
