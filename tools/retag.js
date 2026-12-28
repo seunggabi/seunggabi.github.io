@@ -33,15 +33,16 @@ const G={
  cache:'caching cache-invalidation',
  'schema-evolution':'avro schema-registry protobuf',
  jetbrains:'intellij',
+ tls:'lets-encrypt certbot acme-dns',
 };
 const map={};for(const[k,v]of Object.entries(G))for(const t of v.split(' '))if(!map[t])map[t]=k;
 const files=fs.readdirSync(dir).filter(f=>f.endsWith('.md'));
-const posts=files.map(f=>{const s=fs.readFileSync(dir+'/'+f,'utf8');const m=s.match(/^tags:\s*\[(.*)\]\s*$/m);
+const posts=files.map(f=>{const s=fs.readFileSync(dir+'/'+f,'utf8');const m=s.match(/^tags:[ \t]*\[(.*)\][ \t]*$/m);
   const old=m[1].split(',').map(x=>x.trim().replace(/^["']|["']$/g,'')).filter(Boolean);
   const merged=[];for(const t of old){const n=map[t]||t;if(!merged.includes(n))merged.push(n);}
   return{f,s,line:m[0],old,merged};});
 const cnt={};for(const p of posts)for(const t of p.merged)cnt[t]=(cnt[t]||0)+1;
-const EXEMPT=new Set(['hbase','kubernetes']); // small but each is the whole subject of its posts
+const EXEMPT=new Set(['hbase','kubernetes','tls']); // small but each is the whole subject of its posts
 let keep=new Set(Object.keys(cnt).filter(t=>cnt[t]>=MIN||EXEMPT.has(t)));
 const FALLBACK={'2026-11-20-google-drive-cannot-set-expiration.md':['automation'],'2026-11-20-opening-this-blog.md':['essay']};
 function pass(){

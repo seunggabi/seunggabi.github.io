@@ -2,15 +2,15 @@
 title: "카페24 공유 호스팅에 Let's Encrypt 인증서를 넣고 갱신까지 자동으로 돌리기"
 date: 2026-12-25 01:00:00 +0900
 categories: [Platform & Infra, Security]
-tags: [lets-encrypt, tls, certbot, acme-dns, cafe24, launchd, applescript]
-description: "카페24 공유 웹호스팅의 오래된 PHP 사이트에 유료 SSL 없이 Let's Encrypt 인증서를 넣었다. HTTP-01이 막혀 DNS-01로 갔고, DNS API가 없어 acme-dns로 위임했고, 설치 API가 없어 브라우저를 스크립트로 조작했다. 남은 위험도 함께 적었다."
+tags: [tls, automation]
+description: "카페24 공유 호스팅의 PHP 사이트에 유료 SSL 없이 Let's Encrypt 인증서를 넣었다. HTTP-01이 막혀 DNS-01로 갔고, DNS API가 없어 acme-dns로 위임했고, 설치 API가 없어 브라우저를 스크립트로 조작했다. 남은 위험도 적었다."
 ---
 
 카페24 공유 웹호스팅에 올라가 있는 오래된 PHP 사이트를 https로 옮겼다. 호스팅 연장은 1년에 1만 원대인데 SSL 상품은 따로 사야 한다. 그런데 카페24 관리 화면에 이런 안내가 있다.
 
 > SSL Basic 상품 구매 없이도 Let's Encrypt 인증서의 발급, 설치 및 연장 작업을 직접 수행할 수 있습니다
 
-직접 해 보기로 했다. 2026년 12월에 첫 인증서를 받아 설치했고, 이어서 갱신을 자동으로 돌리는 스크립트를 만들었다. 막힌 곳이 세 군데였다. 하나는 앞단 프록시였고, 둘은 API가 없어서였다. 이 글은 그 순서대로 적는다. 도메인은 `example.com`로 바꿔 적었다.
+직접 해 보기로 했다. 2026년 12월에 첫 인증서를 받아 설치했고, 이어서 갱신을 자동으로 돌리는 스크립트를 만들었다. 막힌 곳이 세 군데였다. 하나는 앞단 프록시였고, 둘은 API가 없어서였다. 이 글은 그 순서대로 적는다. 도메인은 `example.com`으로 바꿔 적었다.
 
 ## 확인 파일을 올리면 끝나지 않나
 
