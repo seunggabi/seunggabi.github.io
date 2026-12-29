@@ -45,11 +45,11 @@ Data Engineering Team Lead · 1인 팀으로 데이터 플랫폼 담당
 {: .pf-role}
 
 - 수집부터 저장·처리·서빙·관측·CI까지 구성요소 25개를 혼자 설계·운영 ([플랫폼 지도](/posts/data-platform-map/)). 관측 도구 SigNoz의 서버만 DevOps가 관리
-- **CDC**: [Debezium·MSK Connect로 MySQL 변경분을 Iceberg에 upsert](/posts/cdc-connectors-to-iceberg/)해 분석 쿼리를 운영 DB에서 분리. 커밋이 잦으면 작은 파일과 정리 비용이 늘고 뜸하면 데이터가 늦게 보여, 분석에 충분한 3분을 커밋 주기로 정하고 작은 파일은 EMR 잡으로 병합. 원천에 추가된 컬럼은 Schema Registry와 스키마 진화로 자동 반영, 하루 한 번이면 되는 테이블은 일 덤프로 분리
+- **CDC**: [Debezium·MSK Connect로 MySQL 변경분을 Iceberg에 upsert](/posts/cdc-connectors-to-iceberg/)해 무거운 분석 쿼리부터 운영 DB에서 분리. 커밋이 잦으면 작은 파일과 정리 비용이 늘고 뜸하면 데이터가 늦게 보여, 분석에 충분한 3분을 커밋 주기로 정하고 작은 파일은 EMR 잡으로 병합. 원천에 추가된 컬럼은 Schema Registry와 스키마 진화로 자동 반영, 하루 한 번이면 되는 테이블은 일 덤프로 분리
 - **장애 해결**: 커넥터가 테이블 이름도 없이 NullPointerException으로 멈춤 → 테이블을 절반씩 빼며 범위를 좁혀 설정과 컬럼 이름의 대소문자 차이가 원인임을 확인 → DDL로 먼저 복구 → 커넥터 코드가 옮겨 간 [Apache Iceberg에 수정을 올려 머지](/posts/iceberg-kafka-connect-mixed-case/)
 - **데이터 신뢰성**: lag가 0이어도 데이터가 멈추는 [CDC source 정지를 별도 알람](/posts/data-platform-alarms/)으로 감지. 가공 전 Avro 원본을 S3에 남겨 마트를 다시 만들 수 있게 하고, 최근 N일을 다시 계산하는 DAG 370여 개와 Iceberg 중복 제거 배치 운영
 - **스트리밍**: 앱 이벤트 로그(하루 약 170만 건)를 Avro·Kafka·Flink로 Iceberg에 적재. Kafka 장애 때는 [수집 서버가 파일로 받아 재전송](/posts/log-server-kafka-fallback/)
-- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 2~4대로 운영(DAG 팩토리 18종). 여러 대로 나눌 만큼 큰 변환만 [일회성 EMR Spark](/posts/transient-emr-from-airflow/)로 보내고, 통계 SQL은 원천 DB, 짧은 조회는 Athena에서 처리
+- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 2~4대로 운영(DAG 팩토리 18종). 여러 대로 나눌 만큼 큰 변환만 [일회성 EMR Spark](/posts/transient-emr-from-airflow/)로 보내고, 통계 SQL은 pool로 동시 실행 수를 제한한 읽기 DB, 짧은 조회는 Athena에서 처리
 - **외부 연동**: 외부 결제·교통카드 연동 서버 API 개발, Google Places API 비동기 호출로 가맹점 위치 매칭
 - **서빙·자동화**: DataHub 카탈로그 도입, Superset 운영 참여(대시보드 100여 개), 사내 KPI 대시보드 개발, 알람은 Terraform 모듈로, 리뷰·릴리스는 GitHub Actions 26개로 관리
 </div>
