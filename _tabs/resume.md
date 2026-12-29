@@ -19,10 +19,18 @@ image:
 Data Engineering Team Lead
 {: .cv-title}
 
-데이터 반영 주기를 1시간에서 3분으로 줄이고, EMR 비용을 40% 절감한 데이터 엔지니어입니다. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계·운영합니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 문제의 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.
+CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 혼자 맡아 설계·운영하는 데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 2025년에 투자자산운용사 자격을 취득했습니다.
 
 {% include cv-contact.html lang="ko" %}
 </div>
+
+## 핵심 역량
+
+- **스트리밍·CDC**: MySQL 테이블 약 200개를 Iceberg에 적재하는 CDC를 단독 설계·운영, 반영 주기를 1시간에서 3분으로 단축
+- **대규모 처리**: 하루 수억 건을 처리하는 NAVER 음악 서비스 로그 시스템을 한국·일본으로 확장하고, 6명 팀의 기술 리드로 과제를 이끎
+- **배치·메타데이터**: Airflow DAG 1,200여 개와 DataHub 카탈로그 운영
+- **비용 최적화**: 스팟 인스턴스, Spark dynamic allocation, 파티셔닝 조정으로 EMR 비용 40% 절감
+- **근본 원인 해결**: 장애 원인을 오픈소스 코드에서 찾아 Apache Iceberg 등 업스트림에 직접 수정
 
 ## 경력
 
@@ -36,13 +44,14 @@ Data Engineering Team Lead
 Data Engineering Team Lead · 1인 팀으로 데이터 플랫폼 담당
 {: .pf-role}
 
-- 수집부터 저장·처리·서빙·관측·CI까지 데이터 플랫폼 구성요소 25개를 혼자 설계·운영 ([플랫폼 지도](/posts/data-platform-map/))
-- **CDC**: MySQL 테이블 약 200개를 [Debezium·MSK Connect로 Iceberg에 3분마다 커밋](/posts/cdc-connectors-to-iceberg/)해 반영 주기를 1시간에서 3분으로 단축, 무거운 분석 쿼리부터 운영 DB에서 분리. 분 단위 반영이 필요한 테이블만 CDC로 두고 나머지는 일 덤프
-- **스트리밍**: 앱 이벤트 로그(하루 약 170만 건)를 Kafka·Flink로 Iceberg에 적재. Kafka 장애 때는 [수집 서버가 파일로 받아 재전송](/posts/log-server-kafka-fallback/)
-- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 2~4대로 운영(DAG 팩토리 18종), EMR Spark는 일회성 클러스터로 실행
-- **관측**: consumer lag로는 보이지 않는 [CDC source 정지](/posts/data-platform-alarms/)를 별도 알람으로 감지, MSK·EMR 알람을 Terraform 모듈로 관리
-- **서빙**: DataHub 카탈로그 도입, Superset 운영 참여(대시보드 100여 개), 사내 KPI 대시보드 개발
-- **개발**: 외부 결제·교통카드 연동 서버 API 개발, GitHub Actions 26개로 리뷰·릴리스 자동화
+- 수집부터 저장·처리·서빙·관측·CI까지 구성요소 25개를 혼자 설계·운영 ([플랫폼 지도](/posts/data-platform-map/)). 관측 도구 SigNoz의 서버만 DevOps가 관리
+- **CDC**: [Debezium·MSK Connect로 MySQL 변경분을 Iceberg에 upsert](/posts/cdc-connectors-to-iceberg/)해 무거운 분석 쿼리부터 운영 DB에서 분리. 커밋이 잦으면 작은 파일과 정리 비용이 늘고 뜸하면 데이터가 늦게 보여, 분석에 충분한 3분을 커밋 주기로 정하고 작은 파일은 EMR 잡으로 병합. 원천에 추가된 컬럼은 Schema Registry와 스키마 진화로 자동 반영, 하루 한 번이면 되는 테이블은 일 덤프로 분리
+- **장애 해결**: 커넥터가 테이블 이름도 없이 NullPointerException으로 멈춤 → 테이블을 절반씩 빼며 범위를 좁혀 설정과 컬럼 이름의 대소문자 차이가 원인임을 확인 → DDL로 먼저 복구 → 커넥터 코드가 옮겨 간 [Apache Iceberg에 수정을 올려 머지](/posts/iceberg-kafka-connect-mixed-case/)
+- **데이터 신뢰성**: lag가 0이어도 데이터가 멈추는 [CDC source 정지를 별도 알람](/posts/data-platform-alarms/)으로 감지. 가공 전 Avro 원본을 S3에 남겨 마트를 다시 만들 수 있게 하고, 최근 N일을 다시 계산하는 DAG 370여 개와 Iceberg 중복 제거 배치 운영
+- **스트리밍**: 앱 이벤트 로그(하루 약 170만 건)를 Avro·Kafka·Flink로 Iceberg에 적재. Kafka 장애 때는 [수집 서버가 파일로 받아 재전송](/posts/log-server-kafka-fallback/)
+- **배치**: [Airflow DAG 1,200여 개](/posts/airflow-1000-dags/)를 스케줄러 2~4대로 운영(DAG 팩토리 18종). 여러 대로 나눌 만큼 큰 변환만 [일회성 EMR Spark](/posts/transient-emr-from-airflow/)로 보내고, 통계 SQL은 pool로 동시 실행 수를 제한한 읽기 DB, 짧은 조회는 Athena에서 처리
+- **외부 연동**: 외부 결제·교통카드 연동 서버 API 개발, Google Places API 비동기 호출로 가맹점 위치 매칭
+- **서빙·자동화**: DataHub 카탈로그 도입, Superset 운영 참여(대시보드 100여 개), 사내 KPI 대시보드 개발, 알람은 Terraform 모듈로, 리뷰·릴리스는 GitHub Actions 26개로 관리
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -57,7 +66,7 @@ Data Engineer
 
 - 모노 레포와 공용 core 모듈을 제안·적용해 배치 잡 수십 개를 통합, 신규 잡 개발 기간을 3일에서 몇 시간으로 단축
 - 스팟 인스턴스, Spark dynamic allocation, 파티셔닝 조정으로 EMR 비용 40% 절감
-- 2천만 건을 복호화해 다시 저장하는 코루틴 잡 등 Kotlin 배치 잡 개발
+- 복호화 API를 호출해 2천만 건을 다시 저장하는 Kotlin 코루틴 잡 등 배치 잡 개발
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -91,30 +100,24 @@ Front End Developer → Data Engineer → Data Engineering TL
 </div>
 
 ## 오픈소스
-{: .cv-break}
 
 <dl class="pf-stats">
-  <div><dt>머지된 PR (2018년부터)</dt><dd>132개</dd></div>
-  <div><dt>그중 Apache Superset</dt><dd>39개</dd></div>
+  <div><dt>머지된 PR (2018년부터)</dt><dd>144개</dd></div>
+  <div><dt>그중 Apache Superset</dt><dd>42개</dd></div>
 </dl>
 
-- **Apache Superset**: 다운로드 사유 기록 기능을 [SIP-230으로 제안](/posts/superset-download-reason-sip/)해 dev@ 투표(binding +1 네 표) 통과 후 머지, 시간 포맷 [`epoch_us`](/posts/superset-epoch-us/), `superset doctor` 캐시 점검 명령
+- **Apache Superset**: 다운로드 사유 기록 기능을 [SIP-230으로 제안](/posts/superset-download-reason-sip/)해 dev@ 투표(binding +1 네 표) 통과 후 머지. MCP 서버에 [차트 캐시 타임아웃 조회 도구](https://github.com/apache/superset/pull/47185)를 추가하고 [API 키 권한 범위](/posts/superset-api-key-scopes/) 수정
 - **Apache Spark**: [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/) 추가, 3.4.0 포함
-- **Apache Iceberg**: Kafka Connect [`id-columns` 대소문자 처리](/posts/iceberg-kafka-connect-mixed-case/) 수정
-- **Apache Airflow**: [`TableauOperator` 템플릿 필드](/posts/airflow-tableau-template-fields/), [긴 task 이름 표시](/posts/airflow-long-task-names/) 수정. 커뮤니티 Helm 차트의 [release 이름 길이 검증](/posts/airflow-helm-release-name/) 수정
+- **Apache Iceberg**: Kafka Connect [`id-columns` 대소문자 처리](/posts/iceberg-kafka-connect-mixed-case/) 수정(#19042, 2026-12 머지)
+- **Apache Airflow**: [긴 task 이름 표시](/posts/airflow-long-task-names/) 수정, [스케줄러 멈춤](/posts/airflow-max-active-runs-deadlock/) 수정(리뷰 중)
 - **PyAthena**: [복합 타입(MAP·ARRAY·STRUCT) 파싱](/posts/pyathena-complex-types/) 수정
-- **CI·문서 유지보수**: 이음오피스의 테스트를 병렬 러너로 나눠 [CI 소요 중앙값을 53분에서 27분으로 단축](https://github.com/pblsketch/ieumoffice/pull/944), Apache Beam·OpenDAL·Paimon·Pinot 등의 [CI 캐시 한도 초과](/posts/ci-cache-limit/), 깨진 빌드, 문서 링크 수정
-- **진행 중**: Apache Airflow [스케줄러 멈춤](/posts/airflow-max-active-runs-deadlock/) 수정(리뷰 중), Apache Flink [원격 잡 JAR 실행](/posts/flink-cli-remote-jar/)(FLINK-6405, 논의 중)
 
-[더 많은 기여는 Portfolio에 정리했습니다.](/portfolio/)
+[그 외 기여는 Portfolio에 정리했습니다.](/portfolio/)
 
 ## 사이드 프로젝트
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): Claude Code 세션을 k9s처럼 관리하는 터미널 UI (Go)
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE 창 탭에 브랜치와 에이전트 상태를 표시하는 플러그인 (Java)
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): AI 에이전트가 카카오톡 데스크톱 앱으로 메시지를 읽고 보내는 CLI·MCP 서버 (Python)
-- 웨일 브라우저 확장 3종: 누적 사용자 6만 명 이상(2024-11 기준)
-- [기술 블로그](/): CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인
 
 ## 기술
 
@@ -130,4 +133,3 @@ Front End Developer → Data Engineer → Data Engineering TL
 
 - **명지대학교** 컴퓨터공학 학사 (학점 4.18/4.5)
 - 투자자산운용사(2025), 정보처리기사(2016), OCP 11g Administration(2016), 리눅스마스터 2급(2013), 전산회계 2급(2010)
-- 초·중학교 재학 중 IT 자격증 8개 취득(2004–2007)
