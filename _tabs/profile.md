@@ -16,10 +16,10 @@ image:
   <a class="pf-avatar" href="https://github.com/seunggabi" aria-label="김승갑 GitHub 프로필"><img src="{{ site.avatar }}" alt="" width="120" height="120"></a>
   <p class="pf-name">김승갑 <span>Seunggab Kim</span></p>
   <p class="pf-lead">데이터가 흐르는 길을 끝까지 따라가는 데이터 엔지니어</p>
-  <p class="pf-sub">10년 차 개발자, 데이터 엔지니어링 8년 이상. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계하고 운영합니다. 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.</p>
+  <p class="pf-sub">10년 차 개발자, 데이터 엔지니어링 8년 넘게. CDC부터 스트리밍, 레이크하우스까지 데이터 플랫폼을 설계하고 운영합니다. 원인이 오픈소스에 있으면 업스트림에 직접 고쳐서 올립니다.</p>
   <p class="pf-actions">
-    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261229r1" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
-    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261229r1" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
+    <a class="pf-btn pf-btn-main" href="/assets/pdf/seunggabi-resume-ko.pdf?v=20261229r2" aria-label="한국어 이력서 PDF KO"><i class="fas fa-download" aria-hidden="true"></i> PDF KO</a>
+    <a class="pf-btn" href="/assets/pdf/seunggabi-resume-en.pdf?v=20261229r2" aria-label="English resume PDF EN"><i class="fas fa-download" aria-hidden="true"></i> PDF EN</a>
     <a class="pf-btn" href="/resume/">Resume</a>
     <a class="pf-btn" href="/portfolio/">Portfolio</a>
   </p>
@@ -50,7 +50,7 @@ image:
     <p class="pf-when">2022.10 – 2023.10</p>
     <p class="pf-title" role="heading" aria-level="3">티맵모빌리티</p>
     <p class="pf-role">Data Engineer</p>
-    <p>EMR 비용을 40% 줄이고, 모노 레포와 공용 모듈로 신규 배치 잡 개발 기간을 3일에서 몇 시간으로 단축했습니다.</p>
+    <p>EMR 비용을 40% 줄이고, 모노레포와 공용 모듈로 신규 배치 잡 개발 기간을 3일에서 몇 시간으로 단축했습니다.</p>
   </div>
   <div class="pf-card pf-tint" style="--h: 215">
     <p class="pf-when">2022.04 – 2022.10</p>
@@ -62,8 +62,8 @@ image:
   <div class="pf-card pf-wide pf-tint" style="--h: 155">
     <p class="pf-when">2016.12 – 2022.04</p>
     <p class="pf-title" role="heading" aria-level="3">NAVER</p>
-    <p class="pf-role">Front End Developer → Data Engineer → Data Engineering TL</p>
-    <p>VIBE·LINE MUSIC·NOW의 하루 수억 건 로그 시스템을 한국·일본으로 확장하고, 6명 팀의 기술 리드를 맡았습니다.</p>
+    <p class="pf-role">Front End Developer → Data Engineer → Data Engineering Tech Lead</p>
+    <p>VIBE·LINE MUSIC·NOW의 하루 수억 건 로그 시스템을 한국·일본으로 확장하고, 6명 팀의 기술 리드로 서비스별 로그를 한 파이프라인으로 통합했습니다.</p>
     <p class="pf-links"><a href="/posts/log-collection-api/">로그 수집 API</a> <a href="/posts/spark-streaming-to-hive/">스트리밍 적재</a> <a href="/posts/year-end-recap-spark/">연말 결산</a></p>
   </div>
 </div>
