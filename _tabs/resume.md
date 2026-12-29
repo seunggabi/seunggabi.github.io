@@ -47,7 +47,7 @@ Data Engineering Team Lead · 1인 팀으로 데이터 플랫폼 담당
 - 수집부터 저장·처리·서빙·관측·CI까지 구성요소 25개를 혼자 설계·운영 ([플랫폼 지도](/posts/data-platform-map/)). 관측 도구 SigNoz의 서버만 DevOps가 관리
 - **CDC**: [Debezium·MSK Connect로 MySQL 변경분을 Iceberg에 upsert](/posts/cdc-connectors-to-iceberg/)해 무거운 분석 쿼리부터 운영 DB에서 분리. Apache Iceberg의 sink는 append만 해서 upsert를 지원하는 databricks 커넥터를 선택. 원천에 추가된 컬럼은 Schema Registry와 스키마 진화로 자동 반영
 - **커밋 주기**: 커밋이 끝나야 데이터가 조회됨. 잦으면 작은 파일과 정리 비용이 늘고 뜸하면 데이터가 늦게 보여, 분석에 충분한 3분으로 정하고 작은 파일은 EMR 잡으로 병합
-- **데이터 정확성**: 하루 한 번 덤프하던 결제 테이블이 최대 29시간 늦고 이후 취소도 빠짐 → [최근 7일은 CDC로 받은 Iceberg, 이전 이력은 Hive](/posts/hive-vs-iceberg-partition-pruning/)에서 읽고, 7일이 지나 취소된 건은 원거래 날짜 파티션을 매일 다시 덤프 → 변경이 약 3분 만에 보임. 취소의 99.78%가 7일 안에 들어오는 것을 확인해 보존 기간을 정함
+- **데이터 정확성**: 하루 한 번 덤프하던 결제 테이블은 다음 날에야 보이고 이후 취소도 빠짐 → [최근 7일은 CDC로 받은 Iceberg, 이전 이력은 Hive](/posts/hive-vs-iceberg-partition-pruning/)에서 읽고, 7일이 지나 취소된 건은 원거래 날짜 파티션을 매일 다시 덤프 → 변경이 약 3분 만에 보임. 취소의 99.78%가 7일 안에 들어오는 것을 확인해 보존 기간을 정함
 - **장애 해결**: 커넥터가 로그에 테이블 이름도 남기지 않고 NullPointerException으로 멈춤 → 테이블을 절반씩 빼며 범위를 좁혀 설정과 컬럼 이름의 대소문자 차이가 원인임을 확인 → DDL로 복구 → 커넥터 코드가 옮겨 간 [Apache Iceberg에 남아 있던 대소문자 문제를 고쳐 머지](/posts/iceberg-kafka-connect-mixed-case/)
 - **데이터 신뢰성**: lag가 0이어도 데이터가 멈추는 [CDC source 정지를 별도 알람](/posts/data-platform-alarms/)으로 감지. 가공 전 Avro 원본을 S3에 남겨 마트를 다시 만들 수 있게 하고, 최근 N일을 다시 계산하는 DAG 370여 개와 Iceberg 중복 제거 배치 운영
 - **스트리밍**: 앱 이벤트 로그(하루 약 170만 건)를 Avro·Kafka·Flink로 Iceberg에 적재. Kafka 장애 때는 [수집 서버가 파일로 받아 재전송](/posts/log-server-kafka-fallback/)
