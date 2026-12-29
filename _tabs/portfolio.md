@@ -11,10 +11,10 @@ image:
   alt: "김승갑, Data Engineering Team Lead"
 ---
 
-데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 1인 팀으로 설계·운영합니다. Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
+데이터 엔지니어입니다. 10년 차 개발자이고, 그중 8년 넘게 데이터 엔지니어링을 했습니다. 현직에서는 Data Engineering Team Lead로 데이터 플랫폼 구성요소 25개를 1인 팀으로 설계·운영합니다(SigNoz 서버만 DevOps가 관리). Kafka, Flink, Iceberg, Athena, Superset으로 이어지는 파이프라인에서 생긴 문제를 끝까지 따라가 원인을 찾고, 원인이 오픈소스에 있으면 그 프로젝트에 직접 고쳐서 올립니다.
 
 - 이메일: [seunggabi@gmail.com](mailto:seunggabi@gmail.com)
-- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261229r1) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261229r1)
+- 이력서: [한국어](/resume/) · [English](/resume-en/) · PDF [한국어](/assets/pdf/seunggabi-resume-ko.pdf?v=20261229r2) · [English](/assets/pdf/seunggabi-resume-en.pdf?v=20261229r2)
 - GitHub: [seunggabi](https://github.com/seunggabi)
 - LinkedIn: [seunggabi](https://www.linkedin.com/in/seunggabi/)
 
@@ -23,8 +23,8 @@ image:
 | 분야 | 한 일 | 기술 | 글 |
 |---|---|---|---|
 | 결제 서비스 데이터 플랫폼 (현재) | MySQL 테이블 약 200개를 CDC로 Iceberg 레이크하우스에 3분 커밋 주기로 반영, 앱 이벤트 로그 하루 약 170만 건(Kafka·Flink), Airflow DAG 1,200여 개(DAG 팩토리 18종)와 EMR Spark 배치, Superset 대시보드 100여 개·DataHub 운영 | Debezium, Kafka Connect, Amazon MSK, Iceberg, Flink, Spark, Airflow, Athena, Superset, DataHub, Terraform | [플랫폼 지도](/posts/data-platform-map/), [로그 수집 서버](/posts/log-server-kafka-fallback/), [일회성 EMR](/posts/transient-emr-from-airflow/), [알람](/posts/data-platform-alarms/), [CDC](/posts/cdc-connectors-to-iceberg/), [Flink](/posts/flink-realtime-log-and-poi/), [개발 자동화](/posts/solo-data-team-automation/), [Airflow DAG 운영](/posts/airflow-1000-dags/) |
-| 모빌리티 서비스 데이터 배치 | 모노 레포와 공용 core 모듈로 배치 잡 수십 개를 통합해 신규 잡 개발 기간을 3일에서 몇 시간으로 단축, Airflow DAG 버전 관리 개선, 2천만 건을 복호화 API로 풀어 다시 저장하는 코루틴 잡, Hive·DynamoDB·S3를 오가는 Kotlin 배치 잡 | Kotlin, Airflow, Hive, DynamoDB, S3, Athena | - |
-| 커머스 광고 데이터 | 광고 리포트 배치(Spark 잡과 Spring Batch), 서비스 아홉 개의 빌드·배포 구조(배포 워크플로 21개), OLAP 동기화를 Kafka 비동기로 바꿔 배포 중 변경 누락 해소, 모노레포로 저장소를 하나로 합치고 core 모듈로 MySQL·Redis 설정을 공유해 서비스 3~5개가 각각 6개씩 따로 발급받던 MySQL·Redis 인스턴스를 공유 | Kotlin, Spring Boot, Spring Batch, Spark on EMR, Kafka, MySQL, GitHub Actions, Gradle | [Kafka 구독 전환](/posts/api-sync-to-kafka-subscribe/) |
+| 모빌리티 서비스 데이터 배치 | 모노레포와 공용 core 모듈로 배치 잡 수십 개를 통합해 신규 잡 개발 기간을 3일에서 몇 시간으로 단축, Airflow DAG 버전 관리 개선, 2천만 건을 복호화 API로 풀어 다시 저장하는 코루틴 잡, Hive·DynamoDB·S3를 오가는 Kotlin 배치 잡 | Kotlin, Airflow, Hive, DynamoDB, S3, Athena | - |
+| 커머스 광고 데이터 | 광고 리포트 배치(Spark 잡과 Spring Batch), 서비스 아홉 개의 빌드·배포 구조(배포 워크플로 21개), OLAP 동기화를 Kafka 발행·구독으로 바꿔 배포 중 변경 누락 해소, 모노레포로 저장소를 하나로 합치고 core 모듈로 MySQL·Redis 설정을 공유해 서비스 3~5개가 각각 6개씩 따로 발급받던 MySQL·Redis 인스턴스를 공유 | Kotlin, Spring Boot, Spring Batch, Spark on EMR, Kafka, MySQL, GitHub Actions, Gradle | [Kafka 구독 전환](/posts/api-sync-to-kafka-subscribe/) |
 | 음악·오디오 서비스 데이터 | 하루 수억 건 로그의 수집 API부터 Hive·Spark 지표 배치 수십 개, 사용자 수백만 명의 연말 결산, 대시보드까지 | Spring Boot, Kafka, Spark Streaming, Spark SQL, PySpark, Hive, ORC, HBase, MySQL, Django, Vue, Celery, Zeppelin | [수집 API](/posts/log-collection-api/), [스트리밍 적재](/posts/spark-streaming-to-hive/), [지표 배치](/posts/pyspark-indicator-batch/), [연말 결산](/posts/year-end-recap-spark/), [대시보드 API](/posts/metrics-dashboard-api/) |
 
 ## 오픈소스 기여
@@ -98,16 +98,16 @@ image:
 | Delta Lake (delta-rs) | Python 문서에서 `DeltaTable`에 없는 메서드(`load_version`, `load_with_datetime`, `files`)를 실제 공개 메서드(`load_as_version`, `file_uris`)로 수정([#5231](https://github.com/delta-io/delta-rs/pull/5231)) | 2026-12 머지 | [#5231](https://github.com/delta-io/delta-rs/pull/5231) |
 | PyAthena | Athena 복합 타입(MAP, ARRAY, STRUCT) 값이 NULL로 사라지던 문제 수정. 리뷰를 거쳐 "완전히 파싱하거나 원본 그대로" 규칙으로 정리 | 2026-09 머지 | [글](/posts/pyathena-complex-types/) |
 | oh-my-claudecode | Claude Code 플러그인 HUD에 git 저장소·브랜치 표시([#258](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/258))와 버전·업데이트 알림([#527](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/527)) 추가, 설치 스킬이 이미 별을 누른 사용자에게는 묻지 않도록 수정([#803](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/803)), HUD 값을 `label:[value]`로 그려 더블클릭으로 값만 복사([#5307](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5307)), lint·경로 게이트 CI 잡을 Node 20에서 24로 옮겨 `npm ci` 약 60초를 10초 안쪽으로 단축([#5353](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/5353)) | 2026-02, 2026-12 머지 | [글](/posts/oh-my-claudecode-prs/) |
+| 이음오피스 (IeumOffice) | #944의 후속으로 CI를 더 단축: 빌드 16개를 4개씩 동시에 실행, 테스트 조각 배분 갱신, 모바일 Rust 캐시는 main에서만 저장. 포크에서 한 번씩 실행해 비교했을 때 가장 느린 작업이 26.6분에서 23.6분으로 줄어듦([#1130](https://github.com/pblsketch/ieumoffice/pull/1130)) | 2026-12 머지 | [#1130](https://github.com/pblsketch/ieumoffice/pull/1130) |
 
 진행 중인 제안도 있습니다.
 
 | 프로젝트 | 내용 | 상태 | 글 |
 |---|---|---|---|
 | Iceberg Kafka Connect | 대소문자 섞인 이름에서 싱크 태스크가 NPE로 죽던 문제 분석과 수정안. 위 #19042로 이어짐 | 저장소 이관으로 닫힘 | [글](/posts/iceberg-kafka-connect-mixed-case/) |
-| Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 문제 수정: 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 정렬 때문에 멈추는 다른 원인은 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | 리뷰 대기 | [글](/posts/airflow-max-active-runs-deadlock/) |
-| Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | 리뷰 대기 | [#47103](https://github.com/apache/superset/pull/47103) |
+| Apache Airflow | `max_active_runs=1`·`depends_on_past` DAG가 멈추는 문제 수정: 다중 스케줄러에서 DAG 행 잠금([#77604](https://github.com/apache/airflow/pull/77604)). 정렬 때문에 멈추는 다른 원인은 [#64109](https://github.com/apache/airflow/pull/64109)에 재현 테스트와 함께 코멘트 | draft | [글](/posts/airflow-max-active-runs-deadlock/) |
+| Apache Superset | 캐시 시리즈 나머지: 차트 속성에 최근 7일 캐시 사용 통계([#47103](https://github.com/apache/superset/pull/47103)) | draft | [#47103](https://github.com/apache/superset/pull/47103) |
 | Apache Superset | `superset doctor` 확장(SIP [#47258](https://github.com/apache/superset/issues/47258), 투표 중): 캐시 백엔드·timeout·정리 설정 점검([#47181](https://github.com/apache/superset/pull/47181)), 차트 데이터 로그로 피할 수 있는 캐시 미스에 엔진 시간을 많이 쓰는 차트 찾기([#47182](https://github.com/apache/superset/pull/47182)), 관리자 Doctor 화면·REST API·내보내기([#47183](https://github.com/apache/superset/pull/47183)), 제안한 `cache_timeout` 적용과 되돌리기([#47184](https://github.com/apache/superset/pull/47184)), 데이터셋·차트·DB 정의에서 사용자별 캐시 키를 만드는 설정 점검([#47188](https://github.com/apache/superset/pull/47188)), 적용한 변경의 전후 같은 길이 구간을 비교해 효과 측정([#47202](https://github.com/apache/superset/pull/47202)) | draft, SIP 투표 전까지 | [#47181](https://github.com/apache/superset/pull/47181) |
-| 이음오피스 (IeumOffice) | #944의 후속으로 CI를 더 단축: 빌드 16개를 4개씩 동시에 실행, 테스트 조각 배분 갱신, 모바일 Rust 캐시는 main에서만 저장. 포크에서 한 번씩 실행해 비교했을 때 가장 느린 작업이 26.6분에서 23.6분으로 줄어듦([#1130](https://github.com/pblsketch/ieumoffice/pull/1130)) | 2026-12 머지 | [#1130](https://github.com/pblsketch/ieumoffice/pull/1130) |
 | IntelliJ Platform | JetBrains가 만들고 있는 `.analysisignore` 매처에 `!` 부정, 문자 클래스, 이스케이프 추가(IJPL-252267) | 리뷰 대기 | [#3804](https://github.com/JetBrains/intellij-community/pull/3804) |
 | Apache Airflow | DAG 목록에서 태그와 검색어로 DAG를 제외하는 필터(`exclude_tags`, `-` 접두 검색어, [#77622](https://github.com/apache/airflow/pull/77622)) | 리뷰 대기 | [글](/posts/airflow-dag-list-exclude/) |
 | Apache Flink | `flink run`, `flink info`가 원격 URI(`s3://`, `hdfs://` 등)의 잡 JAR를 받아 캐시하도록([#30140](https://github.com/apache/flink/pull/30140), FLINK-6405). dev@ 논의 중 | 논의 중 | [글](/posts/flink-cli-remote-jar/) |

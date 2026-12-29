@@ -227,7 +227,7 @@
     .content .cv-job .pf-title { font-size: 11pt; }
     .content .cv-job .pf-role { margin: 0; font-size: 9.5pt; }
     .content .cv-job ul { margin-top: 1mm; }
-    body:has(.cv-head) .content li { margin: 0 0 .5mm; line-height: 1.5; break-inside: avoid; }
+    body:has(.cv-head) .content li { margin: 0 0 .5mm; line-height: 1.5; word-break: keep-all; break-inside: avoid; }
     body:has(.cv-head) .content :is(p, ul, .table-wrapper, .pf-stats) { margin-bottom: 1.5mm; }
     body:has(.cv-head) .pf-stats { margin-top: 1mm; }
     body:has(.cv-head) .pf-stats dd { font-size: 12pt; }

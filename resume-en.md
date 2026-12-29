@@ -26,10 +26,10 @@ Data engineer who designs and runs a data platform single-handedly, from CDC and
 
 ## Core Strengths
 
-- **Streaming and CDC**: sole designer and operator of CDC from about 200 MySQL tables into Iceberg, cutting the refresh cycle from 1 hour to 3 minutes
-- **Large-scale processing**: extended NAVER's music service log system (hundreds of millions of events a day) to Korea and Japan, then led it as tech lead in a team of 6
+- **Streaming and CDC**: sole owner of CDC from about 200 MySQL tables into Iceberg; refresh cycle cut from 1 hour to 3 minutes
+- **Large-scale processing**: extended NAVER's music service log system (hundreds of millions of events a day) across Korea and Japan, then, as tech lead in a team of 6, unified the separate service logs into one pipeline
 - **Batch and metadata**: run 1,200+ Airflow DAGs and a DataHub catalog
-- **Cost**: cut EMR costs by 40% with Spot instances, Spark dynamic allocation and partition tuning
+- **Cost**: cut EMR costs by 40% at TMAP Mobility
 - **Root causes**: trace failures into open source code and fix them upstream, including Apache Iceberg
 
 ## Experience
@@ -44,14 +44,16 @@ Orange Square (WOWPASS)
 Data Engineering Team Lead · one-person team running the data platform
 {: .pf-role}
 
-- Design and run 25 components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/)). Only the SigNoz server is managed by DevOps
-- **CDC**: [Upsert MySQL changes into Iceberg through Debezium and MSK Connect](/posts/cdc-connectors-to-iceberg/), moving heavy analytics queries off the production database first. Frequent commits add small files and cleanup cost, rare ones delay data, so I set a 3-minute commit cycle, enough for analytics, and merge small files with an EMR job. New source columns flow through Schema Registry and schema evolution; tables that only need a daily refresh stay as dumps
-- **Incident**: A connector died with a NullPointerException and no table name → removed half of the tables at a time and found a letter-case mismatch between config and column → restored service with a DDL change → [merged a fix into Apache Iceberg](/posts/iceberg-kafka-connect-mixed-case/), where the connector code now lives
-- **Data reliability**: A separate alarm catches a [stalled CDC source](/posts/data-platform-alarms/) that zero lag hides. Raw Avro files stay in S3 so marts can be rebuilt; 370+ replay DAGs recompute the last N days, and a batch removes duplicates in Iceberg
-- **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Avro, Kafka and Flink; the collector [falls back to local files](/posts/log-server-kafka-fallback/) when Kafka is down
-- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories). Only transforms big enough to need several machines go to [transient EMR Spark clusters](/posts/transient-emr-from-airflow/); statistics SQL runs on a read database with pool-limited concurrency, and short queries in Athena
-- **External integrations**: Build server APIs for payment and transit card integrations; match merchant locations with asynchronous Google Places API calls
-- **Serving and automation**: Introduced a DataHub catalog, built an internal KPI dashboard and co-operate Superset (100+ dashboards); manage alarms as Terraform modules and reviews and releases with 26 GitHub Actions workflows
+- Design and run 25 components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/)). Only the server for SigNoz, the observability tool, is managed by DevOps
+- **CDC**: [Upsert MySQL changes into Iceberg through Debezium and MSK Connect](/posts/cdc-connectors-to-iceberg/), taking analytics queries off the production database, starting with the heavy ones. Chose the Databricks sink connector for its upsert support, since the Apache Iceberg one only appends. New source columns flow through Schema Registry and schema evolution
+- **Commit cycle**: Data is visible only after a commit. Frequent commits add small files and cleanup cost, infrequent ones delay data, so I chose 3 minutes, enough for analytics, and merge small files with an EMR job
+- **Data accuracy**: A payment table dumped once a day was up to 29 hours late and missed later refunds → now [the last 7 days come from CDC in Iceberg and older history from Hive](/posts/hive-vs-iceberg-partition-pruning/), and partitions with refunds after 7 days are dumped again daily → changes show up in about 3 minutes. Chose 7 days because 99.78% of refunds arrive within it
+- **Incident**: A connector died with a NullPointerException and no table name in the log → removed half of the tables at a time and found that a column name used different letter case in the config and in the table → restored service with a DDL change → [fixed the letter-case problem that remained in Apache Iceberg](/posts/iceberg-kafka-connect-mixed-case/), where the connector code now lives (merged)
+- **Data reliability**: A separate alarm catches a [CDC source that has stalled](/posts/data-platform-alarms/) even though lag reads zero. Raw Avro files stay in S3 so marts can be rebuilt; 370+ replay DAGs recompute the last N days, and a batch removes duplicates in Iceberg
+- **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Avro, Kafka and Flink; when Kafka is down, the collector [writes to local files and resends them later](/posts/log-server-kafka-fallback/)
+- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories). About 750 statistics SQL DAGs need no Spark and run on a read database with pool-limited concurrency. Only heavy rewrites, such as raw log conversion and Iceberg deduplication, go to [transient EMR Spark clusters](/posts/transient-emr-from-airflow/); these take minutes to start, so short queries run in Athena
+- **External integrations**: Build payment and transit card integration APIs; match merchant locations with the Google Places API
+- **Serving and automation**: Introduced a DataHub catalog, built an internal KPI dashboard and run Superset (100+ dashboards); manage alarms with Terraform modules, and reviews and releases with 26 GitHub Actions workflows
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -79,9 +81,9 @@ Bucketplace (Ohouse)
 Data Engineer
 {: .pf-role}
 
-- Moved OLAP data sync from API calls to Kafka, removing the [changes lost while a receiving service was being deployed](/posts/api-sync-to-kafka-subscribe/)
-- Proposed and adopted a monorepo, and consolidated MySQL and Redis instances that each service had provisioned separately
-- Split ad report aggregation into Spark jobs and Spring Batch
+- Moved OLAP data sync from API calls to Kafka publish/subscribe, so [no changes are lost while a receiver is being deployed](/posts/api-sync-to-kafka-subscribe/)
+- Proposed and adopted a monorepo, and let services share MySQL and Redis instances through a core module
+- Split ad report aggregation into Spark jobs and Spring Batch; deployed Flink jobs to Kubernetes with Docker and Helm
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -94,8 +96,8 @@ NAVER
 Front End Developer → Data Engineer → Data Engineering Tech Lead
 {: .pf-role}
 
-- **Data Engineering Tech Lead** (Apr 2021 – Apr 2022): Tech lead in a team of 6 for the global log system in Korea and Japan (hundreds of millions of events a day) and 10+ global dashboards
-- **Data Engineer, incl. backend** (Oct 2018 – Apr 2021): Extended the [log system](/posts/log-collection-api/) for VIBE, LINE MUSIC and NOW; built [Spark Streaming ingestion](/posts/spark-streaming-to-hive/), dozens of [metric batches](/posts/pyspark-indicator-batch/), [year-end recap](/posts/year-end-recap-spark/) data for millions of users, and an HBase personalization API
+- **Data Engineering Tech Lead** (Apr 2021 – Apr 2022): As tech lead in a team of 6, led the work to unify separate logs from the Korean, Japanese and live-streaming services (hundreds of millions of events a day) into one pipeline, and 10+ global dashboards
+- **Data Engineer, incl. backend** (Oct 2018 – Apr 2021): Extended the [log system](/posts/log-collection-api/) for VIBE, LINE MUSIC and NOW across Korea and Japan; built [Spark Streaming ingestion](/posts/spark-streaming-to-hive/), dozens of [metric batches](/posts/pyspark-indicator-batch/), [year-end recap](/posts/year-end-recap-spark/) data for millions of users, and an HBase personalization API
 - **Front End Developer** (Dec 2016 – Sep 2018): Smart Editor components for Blog and Post (React, MobX)
 </div>
 
@@ -106,10 +108,10 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
   <div><dt>In Apache Superset</dt><dd>42</dd></div>
 </dl>
 
-- **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; in the MCP server, added a [tool that reports a chart's cache timeout](https://github.com/apache/superset/pull/47185) and fixed [API key scopes](/posts/superset-api-key-scopes/)
+- **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; added an MCP server [tool that reports a chart's cache timeout](https://github.com/apache/superset/pull/47185) and made the API key form [offer only the scopes a user can issue](/posts/superset-api-key-scopes/)
 - **Apache Spark**: added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
-- **Apache Iceberg**: [case-insensitive `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect (#19042, merged Dec 2026)
-- **Apache Airflow**: [readable long task names](/posts/airflow-long-task-names/); [stalled scheduling](/posts/airflow-max-active-runs-deadlock/) fix (in review)
+- **Apache Iceberg**: [letter-case handling for `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect (#19042, merged Dec 2026)
+- **Apache Airflow**: [readable long task names](/posts/airflow-long-task-names/); auto-refresh on the Pools page; draft fix for [DAG runs that block each other](/posts/airflow-max-active-runs-deadlock/)
 - **PyAthena**: [complex type (MAP, ARRAY, STRUCT) parsing](/posts/pyathena-complex-types/) fix
 
 [Other contributions are in the Portfolio (Korean).](/portfolio/)
