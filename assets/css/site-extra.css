@@ -213,7 +213,6 @@
     body:has(.cv-head) :is(#main-wrapper, #main-wrapper > .container, main, article) { margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
     body:has(.cv-head) .content { font-size: 9.5pt; line-height: 1.5; }
     body:has(.cv-head) .content h2 { margin: 4mm 0 2mm; padding-bottom: 1mm; border-bottom: 1px solid #ccc; font-family: inherit; font-size: 12.5pt; font-weight: 700; break-after: avoid; }
-    body:has(.cv-head) .content h2.cv-break { break-before: page; margin-top: 0; }
     body:has(.cv-head) .content ul { padding-left: 1.1rem; }
     body:has(.cv-head) .content code { padding: 0; background: none; font-size: 9pt; }
     .cv-contact :is(i, .cv-lang, .cv-pdf) { display: none !important; }

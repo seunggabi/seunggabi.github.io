@@ -19,10 +19,18 @@ Seunggab Kim
 Data Engineering Team Lead
 {: .cv-title}
 
-Data engineer who cut data latency from 1 hour to 3 minutes and EMR costs by 40%. I design and run data platforms from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. When the root cause is in open source, I fix it upstream.
+Data engineer who designs and runs a data platform single-handedly, from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. Certified Investment Manager (KOFIA, 2025).
 
 {% include cv-contact.html lang="en" %}
 </div>
+
+## Core Strengths
+
+- **Streaming and CDC**: sole designer and operator of CDC from about 200 MySQL tables into Iceberg, cutting the refresh cycle from 1 hour to 3 minutes
+- **Large-scale processing**: extended NAVER's music service log system (hundreds of millions of events a day) to Korea and Japan, then led it as tech lead in a team of 6
+- **Batch and metadata**: run 1,200+ Airflow DAGs and a DataHub catalog
+- **Cost**: cut EMR costs by 40% with Spot instances, Spark dynamic allocation and partition tuning
+- **Root causes**: trace failures into open source code and fix them upstream, including Apache Iceberg
 
 ## Experience
 
@@ -36,13 +44,14 @@ Orange Square (WOWPASS)
 Data Engineering Team Lead · one-person team running the data platform
 {: .pf-role}
 
-- Design and run 25 platform components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/))
-- **CDC**: Stream about 200 MySQL tables into Iceberg [through Debezium and MSK Connect on a 3-minute commit cycle](/posts/cdc-connectors-to-iceberg/) (previously hourly), moving heavy analytics queries off the production database first. Only tables that need minute-level freshness use CDC; the rest stay as daily dumps
-- **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Kafka and Flink; the collector [falls back to local files](/posts/log-server-kafka-fallback/) when Kafka is down
-- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories), with EMR Spark on transient clusters
-- **Observability**: A separate alarm catches a [stalled CDC source](/posts/data-platform-alarms/) that consumer lag cannot show; MSK and EMR alarms are Terraform modules
-- **Serving**: Introduced a DataHub catalog, built an internal KPI dashboard, and co-operate Superset (100+ dashboards)
-- **Development**: Build server APIs for payment and transit card integrations; automate reviews and releases with 26 GitHub Actions workflows
+- Design and run 25 components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/)). Only the SigNoz server is managed by DevOps
+- **CDC**: [Upsert MySQL changes into Iceberg through Debezium and MSK Connect](/posts/cdc-connectors-to-iceberg/), moving analytics queries off the production database. Frequent commits add small files and cleanup cost, rare ones delay data, so I set a 3-minute commit cycle, enough for analytics, and merge small files with an EMR job. New source columns flow through Schema Registry and schema evolution; tables that only need a daily refresh stay as dumps
+- **Incident**: A connector died with a NullPointerException and no table name → removed half of the tables at a time and found a letter-case mismatch between config and column → restored service with a DDL change → [merged a fix into Apache Iceberg](/posts/iceberg-kafka-connect-mixed-case/), where the connector code now lives
+- **Data reliability**: A separate alarm catches a [stalled CDC source](/posts/data-platform-alarms/) that zero lag hides. Raw Avro files stay in S3 so marts can be rebuilt; 370+ replay DAGs recompute the last N days, and a batch removes duplicates in Iceberg
+- **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Avro, Kafka and Flink; the collector [falls back to local files](/posts/log-server-kafka-fallback/) when Kafka is down
+- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories). Only transforms big enough to need several machines go to [transient EMR Spark clusters](/posts/transient-emr-from-airflow/); statistics SQL runs in the source database and short queries in Athena
+- **External integrations**: Build server APIs for payment and transit card integrations; match merchant locations with asynchronous Google Places API calls
+- **Serving and automation**: Introduced a DataHub catalog, built an internal KPI dashboard and co-operate Superset (100+ dashboards); manage alarms as Terraform modules and reviews and releases with 26 GitHub Actions workflows
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -57,7 +66,7 @@ Data Engineer
 
 - Proposed and adopted a monorepo with a shared core module for dozens of batch jobs, cutting new job development from 3 days to a few hours
 - Cut EMR costs by 40% with Spot instances, Spark dynamic allocation and partition tuning
-- Wrote Kotlin batch jobs, including a coroutine job that decrypts 20 million records and writes them back
+- Wrote Kotlin batch jobs, including a coroutine job that calls a decryption API and writes 20 million records back
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -91,30 +100,24 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 </div>
 
 ## Open Source
-{: .cv-break}
 
 <dl class="pf-stats">
-  <div><dt>Merged PRs since 2018</dt><dd>132</dd></div>
-  <div><dt>In Apache Superset</dt><dd>39</dd></div>
+  <div><dt>Merged PRs since 2018</dt><dd>144</dd></div>
+  <div><dt>In Apache Superset</dt><dd>42</dd></div>
 </dl>
 
-- **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; [`epoch_us`](/posts/superset-epoch-us/) time format; `superset doctor` cache check command
+- **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; in the MCP server, added a [tool that reports a chart's cache timeout](https://github.com/apache/superset/pull/47185) and fixed [API key scopes](/posts/superset-api-key-scopes/)
 - **Apache Spark**: added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
-- **Apache Iceberg**: [case-insensitive `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect
-- **Apache Airflow**: [`TableauOperator` template fields](/posts/airflow-tableau-template-fields/), [readable long task names](/posts/airflow-long-task-names/); [release name length check](/posts/airflow-helm-release-name/) in the community Helm chart
+- **Apache Iceberg**: [case-insensitive `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect (#19042, merged Dec 2026)
+- **Apache Airflow**: [readable long task names](/posts/airflow-long-task-names/); [stalled scheduling](/posts/airflow-max-active-runs-deadlock/) fix (in review)
 - **PyAthena**: [complex type (MAP, ARRAY, STRUCT) parsing](/posts/pyathena-complex-types/) fix
-- **CI and docs maintenance**: cut [median CI time from 53 to 27 minutes](https://github.com/pblsketch/ieumoffice/pull/944) in IeumOffice by splitting its tests across parallel runners; fixed [CI cache-limit overruns](/posts/ci-cache-limit/), broken builds and dead links in Apache Beam, OpenDAL, Paimon, Pinot and others
-- **In progress**: [stalled scheduling](/posts/airflow-max-active-runs-deadlock/) fixes in Apache Airflow (in review), [remote job JARs](/posts/flink-cli-remote-jar/) in Apache Flink (FLINK-6405, under discussion)
 
-[More contributions are in the Portfolio (Korean).](/portfolio/)
+[Other contributions are in the Portfolio (Korean).](/portfolio/)
 
 ## Side Projects
 
 - [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go)
 - [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and agent status in window tabs (Java)
-- [agent-kakao](https://github.com/seunggabi/agent-kakao): CLI and MCP server that lets AI agents read and send KakaoTalk messages through the desktop app (Python)
-- Three Whale browser extensions: 60,000+ users in total (as of Nov 2024)
-- [Tech blog](https://seunggabi.github.io/): CDC, Kafka Connect, Iceberg, Flink and Spark internals, system design
 
 ## Skills
 
