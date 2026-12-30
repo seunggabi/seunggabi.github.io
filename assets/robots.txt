@@ -8,4 +8,4 @@ User-agent: *
 Disallow: /norobots/
 
 Sitemap: {{ '/sitemap.xml' | absolute_url }}
-Sitemap: https://seunggabi.github.io/self-lawsuit-kr/sitemap.xml
+Sitemap: https://seunggabi.com/self-lawsuit-kr/sitemap.xml

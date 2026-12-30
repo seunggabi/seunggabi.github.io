@@ -1,6 +1,6 @@
 # seunggabi.github.io
 
-데이터 엔지니어링 블로그입니다. 주소는 <https://seunggabi.github.io/>입니다.
+데이터 엔지니어링 블로그입니다. 주소는 <https://seunggabi.com/>입니다.
 
 CDC, Kafka Connect, Iceberg, Flink·Spark 내부 동작, 시스템 디자인, 오픈소스 기여 과정을 적습니다.
 
