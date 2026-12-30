@@ -80,7 +80,7 @@ jobs:
       # The key is public by design (served at /<key>.txt). These steps never fail the deploy.
       - name: Save the live sitemap
         continue-on-error: true
-        run: curl -fsS --max-time 30 "https://seunggabi.github.io/sitemap.xml?t=${{ github.run_id }}-old" -o old.xml || rm -f old.xml
+        run: curl -fsS --max-time 30 "https://seunggabi.com/sitemap.xml?t=${{ github.run_id }}-old" -o old.xml || rm -f old.xml
 
       - name: Deploy to GitHub Pages
         id: deployment
@@ -91,7 +91,7 @@ jobs:
         env:
           INDEXNOW_KEY: a1154c5edbc2443a5ada224cc53bd0f2
         run: |
-          curl -fsS --max-time 30 "https://seunggabi.github.io/sitemap.xml?t=${{ github.run_id }}-new" -o new.xml
+          curl -fsS --max-time 30 "https://seunggabi.com/sitemap.xml?t=${{ github.run_id }}-new" -o new.xml
           python3 - <<'PY'
           import json, os, re, urllib.request
 
@@ -109,9 +109,9 @@ jobs:
               raise SystemExit(0)
           key = os.environ["INDEXNOW_KEY"]
           body = json.dumps({
-              "host": "seunggabi.github.io",
+              "host": "seunggabi.com",
               "key": key,
-              "keyLocation": "https://seunggabi.github.io/%s.txt" % key,
+              "keyLocation": "https://seunggabi.com/%s.txt" % key,
               "urlList": urls,
           }).encode()
           for endpoint in ("https://api.indexnow.org/indexnow", "https://searchadvisor.naver.com/indexnow"):
