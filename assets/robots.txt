@@ -1,0 +1,11 @@
+---
+permalink: /robots.txt
+# Overrides the theme file to list the sitemap of a project site on the same domain
+---
+
+User-agent: *
+
+Disallow: /norobots/
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: https://seunggabi.github.io/self-lawsuit-kr/sitemap.xml
