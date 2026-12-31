@@ -1,0 +1,20 @@
+{% if site.adsense.client %}
+<meta name="google-adsense-account" content="{{ site.adsense.client }}">
+{% if page.layout == 'post' and page.ads != false %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.adsense.client }}" crossorigin="anonymous"></script>
+{% if site.adsense.slot %}
+<script>
+  /* One ad after the post and its tags, away from the buttons. No line comments here: the theme compresses HTML onto one line. */
+  document.addEventListener('DOMContentLoaded', function () {
+    var post = document.querySelector('article');
+    if (!post) return;
+    var box = document.createElement('div');
+    box.className = 'post-ad';
+    box.innerHTML = '<p>광고</p><ins class="adsbygoogle" style="display:block" data-ad-client="{{ site.adsense.client }}" data-ad-slot="{{ site.adsense.slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins>';
+    post.after(box);
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  });
+</script>
+{% endif %}
+{% endif %}
+{% endif %}

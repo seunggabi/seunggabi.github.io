@@ -17,6 +17,11 @@
 - type: linkedin
   icon: "fab fa-linkedin"
   url: "https://www.linkedin.com/in/seunggabi/"
+
+- type: privacy
+  icon: "fas fa-user-shield"
+  url: "/privacy/"
+  noblank: true
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
