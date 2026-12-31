@@ -52,7 +52,7 @@ Data Engineering Team Lead · 1인 팀으로 데이터 플랫폼 담당
 - **혼합 구조와 7일의 근거**: 취소의 99.78%가 7일 안에 들어오고, 90일로 늘리면 비용이 약 10배. append만 할 때의 풀스캔과 전체 이력의 병합 비용도 피함
 - **Debezium·MSK Connect**: 조회 배치가 놓치던 삭제와 중간 변경까지 받고, 운영 DB 부하를 줄이려고 선택
 - **sink와 컬럼 변경**: 더는 관리되지 않는 부담을 감수하고 upsert가 되는 databricks 커넥터를 선택. 추가된 컬럼은 Schema Registry로 자동 반영
-- **커밋 주기 3분**: 데이터가 보이는 간격이라 분석 용도에 맞춰 결정. 작은 파일은 S3 Tables가 자동 병합
+- **커밋 주기 3분**: 데이터가 보이는 간격이라 분석 용도에 맞춰 결정. 작은 파일은 S3 Tables 자동 병합과 EMR 정리 잡으로 줄임
 
 **장애를 추적해 Apache Iceberg까지 수정** ([글](/posts/iceberg-kafka-connect-mixed-case/))
 

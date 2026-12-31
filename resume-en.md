@@ -52,7 +52,7 @@ Data Engineering Team Lead · one-person team running the data platform
 - **Why a hybrid, and why 7 days**: 99.78% of refunds arrive within a week, and keeping 90 days would cost about 10 times more. It also avoids full scans on append-only data and the cost of compacting the full history
 - **Debezium on MSK Connect**: captures the deletes and in-between changes that polling missed, with less load on the production database
 - **Sink and schema changes**: chose the Databricks connector for its upserts and accepted that it is no longer maintained. New columns flow through Schema Registry
-- **3-minute commits**: the commit cycle is how soon data becomes visible, so it is set for analytics. S3 Tables compacts the small files automatically
+- **3-minute commits**: the commit cycle is how soon data becomes visible, so it is set for analytics. Small files are reduced by S3 Tables compaction and an EMR maintenance job
 
 **An outage traced into Apache Iceberg** ([post, Korean](/posts/iceberg-kafka-connect-mixed-case/))
 
