@@ -239,3 +239,16 @@
 .home-intro { margin: 0 0 1.25rem; padding: 0 0 1rem; border-bottom: 1px solid var(--main-border-color); word-break: keep-all; }
 .home-intro p { margin: 0 0 .4rem; }
 .home-intro p:last-child { margin-bottom: 0; }
+
+/* English pages have long titles. On phones the theme puts the title in the 48px top bar,
+   where the default size wraps past the edge. Keep it to two lines that fit. */
+@media (max-width: 849px) {
+  html[lang='en'] #topbar-title {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+}
