@@ -223,7 +223,7 @@
     .content .cv-head .cv-name { font-size: 18pt; }
     .cv-job { display: grid; grid-template-columns: 1fr auto; margin: 0 0 3mm; padding: 0; background: none; border-radius: 0; break-inside: avoid; }
     .cv-job.pf-tint { display: block; break-inside: auto; }
-    .cv-job.pf-tint .pf-when { float: right; }
+    .content .cv-job.pf-tint .pf-when { text-align: right; line-height: 5mm; margin: 0 0 -5mm; } /* same line as the title, without float */
     .cv-job > p { break-after: avoid; }
     .content .cv-job .pf-when { grid-area: 1 / 2; font-size: 9pt; } /* grid, not float or absolute: those move the dates out of order in the PDF text */
     .cv-job :is(.pf-role, ul) { grid-column: 1 / -1; }
