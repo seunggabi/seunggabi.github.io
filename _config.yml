@@ -83,7 +83,7 @@ analytics:
 # The publisher ID is enough for the site review. With an ad unit number too, each post shows one ad at its end.
 # Keep Auto ads off in AdSense: that switch also covers the subdomains. A post opts out with `ads: false`.
 adsense:
-  client: # ca-pub-0000000000000000
+  client: ca-pub-1961488695260828
   slot: # "0000000000", in quotes
 
 # Page views settings
