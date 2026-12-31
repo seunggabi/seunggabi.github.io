@@ -122,17 +122,17 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 
 <dl class="pf-stats">
   <div><dt>Merged PRs since 2018</dt><dd>144</dd></div>
-  <div><dt>In Apache Superset</dt><dd>42</dd></div>
+  <div><dt>In Apache Superset</dt><dd>45</dd></div>
 </dl>
 
 - **Apache Iceberg** (4) · connector failures and repeated reads
   - Made the case-insensitive option in Kafka Connect [apply to key columns too](/posts/iceberg-kafka-connect-mixed-case/) ([#19042](https://github.com/apache/iceberg/pull/19042))
   - PyIceberg reads each manifest once when purging a table: 14,856 → 300 reads with 300 snapshots ([#5035](https://github.com/apache/iceberg-python/pull/5035))
   - Merging a 1,000-column schema went from 529 ms to 36 ms ([#5036](https://github.com/apache/iceberg-python/pull/5036), [#5038](https://github.com/apache/iceberg-python/pull/5038))
-- **Apache Spark** (2) · configuration API and test stability
+- **Apache Spark** (3) · configuration API and test stability
   - Added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
   - Fixed a code generation test that failed depending on the compiler ([#61407](https://github.com/apache/spark/pull/61407))
-- **Apache Superset** (42) · cache efficiency and query cost
+- **Apache Superset** (45) · cache efficiency and query cost
   - Download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/) and merged after a dev@ vote with four binding +1s
   - Filters with the same values in a different order now share a cache entry ([#47102](https://github.com/apache/superset/pull/47102))
   - Query cost estimates before running, for Snowflake, ClickHouse and Redshift ([#47179](https://github.com/apache/superset/pull/47179), [#47882](https://github.com/apache/superset/pull/47882), [#47890](https://github.com/apache/superset/pull/47890))

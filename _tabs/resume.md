@@ -122,17 +122,17 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 
 <dl class="pf-stats">
   <div><dt>머지된 PR (2018년부터)</dt><dd>144개</dd></div>
-  <div><dt>그중 Apache Superset</dt><dd>42개</dd></div>
+  <div><dt>그중 Apache Superset</dt><dd>45개</dd></div>
 </dl>
 
 - **Apache Iceberg** (4개) · 커넥터 장애와 반복 읽기
   - Kafka Connect에서 대소문자 무시 옵션이 [키 컬럼에는 적용되지 않던 문제](/posts/iceberg-kafka-connect-mixed-case/) 수정 ([#19042](https://github.com/apache/iceberg/pull/19042))
   - PyIceberg 테이블 삭제 때 매니페스트를 한 번씩만 읽게 함. 스냅샷 300개 기준 14,856회 → 300회 ([#5035](https://github.com/apache/iceberg-python/pull/5035))
   - 컬럼 1,000개 스키마 병합을 529ms → 36ms로 단축 ([#5036](https://github.com/apache/iceberg-python/pull/5036), [#5038](https://github.com/apache/iceberg-python/pull/5038))
-- **Apache Spark** (2개) · 설정 API와 테스트 안정화
+- **Apache Spark** (3개) · 설정 API와 테스트 안정화
   - [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/) 추가, 3.4.0 포함
   - 컴파일러에 따라 실패하던 코드 생성 테스트 수정 ([#61407](https://github.com/apache/spark/pull/61407))
-- **Apache Superset** (42개) · 캐시 효율과 쿼리 비용
+- **Apache Superset** (45개) · 캐시 효율과 쿼리 비용
   - 다운로드 사유 기록 기능을 [SIP-230으로 제안](/posts/superset-download-reason-sip/)해 dev@ 투표(binding +1 네 표) 통과 후 머지
   - 필터 값의 순서만 달라도 캐시를 따로 만들던 문제 수정 ([#47102](https://github.com/apache/superset/pull/47102))
   - Snowflake·ClickHouse·Redshift의 실행 전 쿼리 비용 추정 ([#47179](https://github.com/apache/superset/pull/47179), [#47882](https://github.com/apache/superset/pull/47882), [#47890](https://github.com/apache/superset/pull/47890))
