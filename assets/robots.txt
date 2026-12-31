@@ -1,0 +1,12 @@
+---
+permalink: /robots.txt
+# Overrides the theme's file to list the sitemap of agent-kakao too: it is a separate Pages site on this domain,
+# and search engines read robots.txt only at the root of the domain.
+---
+
+User-agent: *
+
+Disallow: /norobots/
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
+Sitemap: {{ '/agent-kakao/sitemap.xml' | absolute_url }}

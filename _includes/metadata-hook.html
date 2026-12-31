@@ -2,6 +2,7 @@
 <meta name="naver-site-verification" content="8efc0eff6a2bf86454c23900dabde1ec01fa429a">
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
 {% if page.url == '/resume/' or page.url == '/resume-en/' %}<link rel="alternate" hreflang="ko" href="{{ '/resume/' | absolute_url }}"><link rel="alternate" hreflang="en" href="{{ '/resume-en/' | absolute_url }}">{% endif %}
+{% if page.software %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":{{ page.software.name | jsonify }},"description":{{ page.description | jsonify }},"url":{{ page.url | absolute_url | jsonify }},"operatingSystem":{{ page.software.os | jsonify }},"applicationCategory":{{ page.software.category | jsonify }},"sameAs":{{ page.software.repo | jsonify }},"license":"https://opensource.org/licenses/MIT","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ site.author.url | jsonify }}}}</script>{% endif %}
 {% if page.type == 'tag' and page.posts.size < 2 %}<meta name="robots" content="noindex,follow">{% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/site-extra.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% assign featured = "data-platform-map,cdc-connectors-to-iceberg,data-platform-alarms,superset-download-reason-sip" | split: "," %}

@@ -96,12 +96,12 @@ image:
   <div class="pf-card">
     <p class="pf-title" role="heading" aria-level="3">claude-dashboard</p>
     <p>Claude Code 세션을 k9s처럼 관리하는 터미널 UI</p>
-    <p class="pf-links"><a href="https://github.com/seunggabi/claude-dashboard">GitHub</a> <a href="/posts/claude-dashboard/">소개 글</a></p>
+    <p class="pf-links"><a href="/claude-dashboard/">프로젝트</a> <a href="https://github.com/seunggabi/claude-dashboard">GitHub</a> <a href="/posts/claude-dashboard/">소개 글</a></p>
   </div>
   <div class="pf-card">
     <p class="pf-title" role="heading" aria-level="3">Agent Tabs</p>
     <p>JetBrains IDE 창 탭에 브랜치와 에이전트 상태를 보여 주는 플러그인</p>
-    <p class="pf-links"><a href="https://plugins.jetbrains.com/plugin/37068-agent-tabs">Marketplace</a> <a href="/posts/agent-tabs/">소개 글</a></p>
+    <p class="pf-links"><a href="/jetbrains-agent-tabs/">프로젝트</a> <a href="https://plugins.jetbrains.com/plugin/37068-agent-tabs">Marketplace</a> <a href="/posts/agent-tabs/">소개 글</a></p>
   </div>
   <div class="pf-card">
     <p class="pf-title" role="heading" aria-level="3">agent-kakao</p>
@@ -111,9 +111,11 @@ image:
   <div class="pf-card">
     <p class="pf-title" role="heading" aria-level="3">mac-ops</p>
     <p>지운 파일을 72시간 안에 되돌릴 수 있는 macOS 자동 정리 CLI</p>
-    <p class="pf-links"><a href="https://github.com/seunggabi/mac-ops">GitHub</a> <a href="/posts/mac-ops-and-mac-optimize/">소개 글</a></p>
+    <p class="pf-links"><a href="/mac-ops/">프로젝트</a> <a href="https://github.com/seunggabi/mac-ops">GitHub</a> <a href="/posts/mac-ops-and-mac-optimize/">소개 글</a></p>
   </div>
 </div>
+
+[공개한 도구와 서비스를 모두 모았습니다.](/projects/)
 
 ## 학력
 
