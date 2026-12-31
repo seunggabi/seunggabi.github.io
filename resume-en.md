@@ -19,18 +19,17 @@ Seunggab Kim
 Data Engineering Team Lead
 {: .cv-title}
 
-Data engineer who designs and runs a data platform single-handedly, from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. Certified Investment Manager (KOFIA, 2025).
+Data engineer who designs and runs a data platform, from CDC and streaming to a lakehouse. 10 years in software, 8+ of them in data engineering. Certified Investment Manager (KOFIA, 2025).
 
 {% include cv-contact.html lang="en" %}
 </div>
 
 ## Core Strengths
 
-- **Streaming and CDC**: sole owner of CDC from about 200 MySQL tables into Iceberg; refresh cycle cut from 1 hour to 3 minutes
-- **Large-scale processing**: extended NAVER's music service log system (hundreds of millions of events a day) across Korea and Japan, then, as tech lead in a team of 6, unified the separate service logs into one pipeline
-- **Batch and metadata**: run 1,200+ Airflow DAGs and a DataHub catalog
-- **Cost**: cut EMR costs by 40% at TMAP Mobility
-- **Root causes**: trace failures into open source code and fix them upstream, including Apache Iceberg
+- **Streaming and CDC**: design and run CDC from about 200 MySQL tables into Iceberg; replaced hourly batches with CDC that lands changes about every 3 minutes
+- **Data accuracy and root causes**: fixed payment data that was missing refunds, and traced an ingestion outage into open-source code and fixed it there
+- **Large-scale processing**: extended NAVER's music log system (hundreds of millions of events a day) across Korea and Japan, then unified it as tech lead in a team of 6
+- **Right tool, right cost**: choose between a single database, Athena and Spark by workload; cut EMR and S3 costs by 40% at TMAP Mobility (before I joined vs after tuning)
 
 ## Experience
 
@@ -44,16 +43,34 @@ Orange Square (WOWPASS)
 Data Engineering Team Lead · one-person team running the data platform
 {: .pf-role}
 
-- Design and run 25 components as the only data engineer, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/)). Only the server for SigNoz, the observability tool, is managed by DevOps
-- **CDC**: [Upsert MySQL changes into Iceberg through Debezium and MSK Connect](/posts/cdc-connectors-to-iceberg/), taking analytics queries off the production database, starting with the heavy ones. Chose the Databricks sink connector for its upsert support, since the Apache Iceberg one only appends. New source columns flow through Schema Registry and schema evolution
-- **Commit cycle**: Data is visible only after a commit. Frequent commits add small files and cleanup cost, infrequent ones delay data, so I chose 3 minutes, enough for analytics, and merge small files with an EMR job
-- **Data accuracy**: A payment table dumped once a day only showed up the next day and missed later refunds → now [the last 7 days come from CDC in Iceberg and older history from Hive](/posts/hive-vs-iceberg-partition-pruning/), and partitions with refunds after 7 days are dumped again daily → changes show up in about 3 minutes. Chose 7 days because 99.78% of refunds arrive within it
-- **Incident**: A connector died with a NullPointerException and no table name in the log → removed half of the tables at a time and found that a column name used different letter case in the config and in the table → restored service with a DDL change → [fixed the letter-case problem that remained in Apache Iceberg](/posts/iceberg-kafka-connect-mixed-case/), where the connector code now lives (merged)
-- **Data reliability**: A separate alarm catches a [CDC source that has stalled](/posts/data-platform-alarms/) even though lag reads zero. Raw Avro files stay in S3 so marts can be rebuilt; 370+ replay DAGs recompute the last N days, and a batch removes duplicates in Iceberg
-- **Streaming**: Load app event logs (about 1.7 million a day) into Iceberg through Avro, Kafka and Flink; when Kafka is down, the collector [writes to local files and resends them later](/posts/log-server-kafka-fallback/)
-- **Batch**: Run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) on 2 to 4 schedulers (18 DAG factories). About 750 statistics SQL DAGs need no Spark and run on a read database with pool-limited concurrency. Only heavy rewrites, such as raw log conversion and Iceberg deduplication, go to [transient EMR Spark clusters](/posts/transient-emr-from-airflow/); these take minutes to start, so short queries run in Athena
-- **External integrations**: Build payment and transit card integration APIs; match merchant locations with the Google Places API
-- **Serving and automation**: Introduced a DataHub catalog, built an internal KPI dashboard and run Superset (100+ dashboards); manage alarms with Terraform modules, and reviews and releases with 26 GitHub Actions workflows
+- Design and run the data platform, from ingestion and storage to processing, serving, observability and CI ([platform map](/posts/data-platform-map/)). Its components include Kafka, Debezium, Flink, Iceberg, Airflow, EMR, Athena, Superset and DataHub; the server for SigNoz, the observability tool, is managed by DevOps
+
+**Data accuracy and CDC design: payment data that was missing refunds** ([payment tables, Korean](/posts/hive-vs-iceberg-partition-pruning/), [CDC, Korean](/posts/cdc-connectors-to-iceberg/))
+
+- **Problem and cause**: payment history was dumped once a day, so it showed up only the next day, and late refunds were missed because the partition of the original payment date was never rebuilt
+- **Fix and result**: moved to a hybrid layout with the last 7 days in Iceberg (through CDC) and older history in Hive, and re-dump the affected partitions for later refunds. Changes appear in about 3 minutes, which made near-real-time analysis possible, and late refunds land on the right date
+- **Why a hybrid, and why 7 days**: 99.78% of refunds arrive within a week, and keeping 90 days would cost about 10 times more. It also avoids full scans on append-only data and the cost of compacting the full history
+- **Debezium on MSK Connect**: captures the deletes and in-between changes that polling missed, with less load on the production database
+- **Sink and schema changes**: chose the Databricks connector for its upserts and accepted that it is no longer maintained. New columns flow through Schema Registry
+- **3-minute commits**: the commit cycle is how soon data becomes visible, so it is set for analytics. S3 Tables compacts the small files automatically
+
+**An outage traced into Apache Iceberg** ([post, Korean](/posts/iceberg-kafka-connect-mixed-case/))
+
+- **Problem and cause**: a connector stopped with an error that named no table. Removing half of the tables at a time led to a column name whose letter case differed between the config and the table
+- **Fix and result**: restored service with a DDL change, then fixed the same problem in Apache Iceberg (merged)
+
+**When to use Spark, and when not to**
+
+- **Without Spark**: SQL aggregation, including the statistics shown to app users and partners, runs on a read database. Short queries go to Athena because an EMR cluster takes minutes to start
+- **With Spark**: heavy rewrites such as raw log conversion go to [transient EMR clusters](/posts/transient-emr-from-airflow/) that shut down after 20 idle minutes
+
+**Day-to-day platform**
+
+- **Gaps and late data**: an alarm catches a [CDC source that has stalled](/posts/data-platform-alarms/) even though lag reads zero; replay DAGs recompute the last N days
+- **Log ingestion**: about 1.7 million app events a day flow through Avro, Kafka and Flink, so logs from a new app release can be checked within minutes
+- **Failure handling**: collectors are redundant, and when Kafka is down they [write to files and resend them](/posts/log-server-kafka-fallback/). An hourly job finds Airflow tasks stuck for over 30 minutes and reruns them, and after an outage missed dates are processed in order
+- **External integrations**: built payment and transit card integration APIs; match merchant locations with the Google Places API
+- **Batch and serving**: run [1,200+ Airflow DAGs](/posts/airflow-1000-dags/) (including about 750 for SQL aggregation and 370 for replays) and 100+ Superset dashboards, introduced a DataHub catalog and built an internal KPI dashboard
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -66,9 +83,9 @@ TMAP Mobility
 Data Engineer
 {: .pf-role}
 
-- Proposed and adopted a monorepo with a shared core module for dozens of batch jobs, cutting new job development from 3 days to a few hours
-- Cut EMR costs by 40% with Spot instances, Spark dynamic allocation and partition tuning
-- Wrote Kotlin batch jobs, including a coroutine job that calls a decryption API and writes 20 million records back
+- **EMR and S3 costs down 40%**: moved from on-demand to Spot instances and combined Spark dynamic allocation, partition pruning and fewer small files
+- **Faster development**: proposed and adopted a monorepo with a shared core module for dozens of jobs, cutting new job development from 3 days to a few hours
+- **Rewriting 20 million records**: the job mostly waited on a decryption API, so I ran Kotlin coroutines inside the Spark job to make more concurrent calls
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -81,9 +98,9 @@ Bucketplace (Ohouse)
 Data Engineer
 {: .pf-role}
 
-- Moved OLAP data sync from API calls to Kafka publish/subscribe, so [no changes are lost while a receiver is being deployed](/posts/api-sync-to-kafka-subscribe/)
-- Proposed and adopted a monorepo, and let services share MySQL and Redis instances through a core module
-- Split ad report aggregation into Spark jobs and Spring Batch; deployed Flink jobs to Kubernetes with Docker and Helm
+- **No more lost changes**: moved OLAP data sync from API calls to Kafka publish/subscribe, so [no changes are lost while a receiver is being deployed](/posts/api-sync-to-kafka-subscribe/). New receivers can be added without touching the sender
+- **Monorepo and shared resources**: proposed and adopted a monorepo, and let services share MySQL and Redis instances
+- **Batch and containers**: split ad report aggregation into Spark jobs and Spring Batch; deployed Flink jobs to Kubernetes with Docker and Helm
 </div>
 
 <div class="pf-card cv-job" markdown="1">
@@ -96,8 +113,8 @@ NAVER
 Front End Developer → Data Engineer → Data Engineering Tech Lead
 {: .pf-role}
 
-- **Data Engineering Tech Lead** (Apr 2021 – Apr 2022): As tech lead in a team of 6, led the work to unify separate logs from the Korean, Japanese and live-streaming services (hundreds of millions of events a day) into one pipeline, and 10+ global dashboards
-- **Data Engineer, incl. backend** (Oct 2018 – Apr 2021): Extended the [log system](/posts/log-collection-api/) for VIBE, LINE MUSIC and NOW across Korea and Japan; built [Spark Streaming ingestion](/posts/spark-streaming-to-hive/), dozens of [metric batches](/posts/pyspark-indicator-batch/), [year-end recap](/posts/year-end-recap-spark/) data for millions of users, and an HBase personalization API
+- **Data Engineering Tech Lead** (Apr 2021 – Apr 2022): As tech lead in a team of 6, led the work to unify separate logs from the Korean, Japanese and live-streaming services (hundreds of millions of events a day) into one pipeline, and 10+ global dashboards. Designed the data systems, guided teammates' work, reviewed code and mentored
+- **Data Engineer, incl. backend** (Oct 2018 – Apr 2021): Extended the [log system](/posts/log-collection-api/) for VIBE, LINE MUSIC and NOW across Korea and Japan, replacing coordinates in location logs with encrypted region codes; built [Spark Streaming ingestion](/posts/spark-streaming-to-hive/), dozens of [metric batches](/posts/pyspark-indicator-batch/), [year-end recap](/posts/year-end-recap-spark/) data for millions of users, and an HBase personalization API
 - **Front End Developer** (Dec 2016 – Sep 2018): Smart Editor components for Blog and Post (React, MobX)
 </div>
 
@@ -108,18 +125,29 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
   <div><dt>In Apache Superset</dt><dd>42</dd></div>
 </dl>
 
-- **Apache Superset**: download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/), merged after a dev@ vote with four binding +1s; added an MCP server [tool that reports a chart's cache timeout](https://github.com/apache/superset/pull/47185) and made the API key form [offer only the scopes a user can issue](/posts/superset-api-key-scopes/)
-- **Apache Spark**: added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
-- **Apache Iceberg**: [letter-case handling for `id-columns`](/posts/iceberg-kafka-connect-mixed-case/) in Kafka Connect (#19042, merged Dec 2026)
-- **Apache Airflow**: [readable long task names](/posts/airflow-long-task-names/); auto-refresh on the Pools page; draft fix for [DAG runs that block each other](/posts/airflow-max-active-runs-deadlock/)
-- **PyAthena**: [complex type (MAP, ARRAY, STRUCT) parsing](/posts/pyathena-complex-types/) fix
+- **Apache Iceberg** (4) · connector failures and repeated reads
+  - Made the case-insensitive option in Kafka Connect [apply to key columns too](/posts/iceberg-kafka-connect-mixed-case/) ([#19042](https://github.com/apache/iceberg/pull/19042))
+  - PyIceberg reads each manifest once when purging a table: 14,856 → 300 reads with 300 snapshots ([#5035](https://github.com/apache/iceberg-python/pull/5035))
+  - Merging a 1,000-column schema went from 529 ms to 36 ms ([#5036](https://github.com/apache/iceberg-python/pull/5036), [#5038](https://github.com/apache/iceberg-python/pull/5038))
+- **Apache Spark** (2) · configuration API and test stability
+  - Added [`SparkSession.builder.config(Map)`](/posts/spark-session-config-map/), shipped in 3.4.0
+  - Fixed a code generation test that failed depending on the compiler ([#61407](https://github.com/apache/spark/pull/61407))
+- **Apache Superset** (42) · cache efficiency and query cost
+  - Download reason logging, [proposed as SIP-230](/posts/superset-download-reason-sip/) and merged after a dev@ vote with four binding +1s
+  - Filters with the same values in a different order now share a cache entry ([#47102](https://github.com/apache/superset/pull/47102))
+  - Query cost estimates before running, for Snowflake, ClickHouse and Redshift ([#47179](https://github.com/apache/superset/pull/47179), [#47882](https://github.com/apache/superset/pull/47882), [#47890](https://github.com/apache/superset/pull/47890))
+  - Added an MCP server [tool that reports a chart's cache timeout](https://github.com/apache/superset/pull/47185)
+  - Three more SIPs in discussion or voting: an admin page that finds and fixes chart cache problems ([SIP-251](https://github.com/apache/superset/discussions/48030)), pluggable multi-factor authentication ([SIP-252](https://github.com/apache/superset/discussions/48033)) and automatic deactivation of departed users ([SIP-253](https://github.com/apache/superset/discussions/48034))
+- **Apache Airflow** (3) · operations UI and integrations
+  - [Readable long task names](/posts/airflow-long-task-names/), [auto-refresh on the Pools page](/posts/airflow-pools-auto-refresh/) and [templated Tableau targets](/posts/airflow-tableau-template-fields/)
+- **PyAthena** (1) · silent data loss
+  - Fixed [complex values (MAP, ARRAY, STRUCT) that turned into NULL without an error](/posts/pyathena-complex-types/)
 
 [Other contributions are in the Portfolio (Korean).](/portfolio/)
 
 ## Side Projects
 
-- [claude-dashboard](https://github.com/seunggabi/claude-dashboard): k9s-style terminal UI for Claude Code sessions (Go)
-- [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): JetBrains IDE plugin showing the git branch and agent status in window tabs (Java)
+- [claude-dashboard](https://github.com/seunggabi/claude-dashboard) + [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): k9s-style terminal UI for Claude Code and Codex sessions (Go), paired with a JetBrains plugin that shows their status and git branch in project tabs (Java)
 
 ## Skills
 

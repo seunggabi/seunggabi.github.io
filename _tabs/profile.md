@@ -50,7 +50,7 @@ image:
     <p class="pf-when">2022.10 – 2023.10</p>
     <p class="pf-title" role="heading" aria-level="3">티맵모빌리티</p>
     <p class="pf-role">Data Engineer</p>
-    <p>EMR 비용을 40% 줄이고, 모노레포와 공용 모듈로 신규 배치 잡 개발 기간을 3일에서 몇 시간으로 단축했습니다.</p>
+    <p>EMR·S3 비용을 40% 줄이고, 모노레포와 공용 모듈로 신규 배치 잡 개발 기간을 3일에서 몇 시간으로 단축했습니다.</p>
   </div>
   <div class="pf-card pf-tint" style="--h: 215">
     <p class="pf-when">2022.04 – 2022.10</p>
