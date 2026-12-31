@@ -79,6 +79,13 @@ analytics:
   fathom:
     id: # fill in your Fathom Site ID
 
+# Google AdSense. Empty: no ad code, no ads.txt line and no ad paragraph on /privacy/.
+# The publisher ID is enough for the site review. With an ad unit number too, each post shows one ad at its end.
+# Keep Auto ads off in AdSense: that switch also covers the subdomains. A post opts out with `ads: false`.
+adsense:
+  client: # ca-pub-0000000000000000
+  slot: # "0000000000", in quotes
+
 # Page views settings
 pageviews:
   provider: # now only supports 'goatcounter'

@@ -1,0 +1,6 @@
+---
+# Google reads this file only at the root of the domain. It also covers the subdomains (talk, pro-se and the others).
+permalink: /ads.txt
+sitemap: false
+---
+{% if site.adsense.client %}google.com, {{ site.adsense.client | remove: 'ca-' }}, DIRECT, f08c47fec0942fa0{% endif %}
