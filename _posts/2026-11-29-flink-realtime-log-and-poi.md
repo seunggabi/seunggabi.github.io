@@ -38,7 +38,9 @@ flowchart LR
 
 ## 잡이 죽으면 어디서부터 다시 읽나
 
-체크포인트에는 Kafka 오프셋도 같이 들어간다. 잡을 다시 띄우면 마지막 체크포인트의 오프셋부터 다시 읽고, 그 사이에 썼지만 커밋하지 않은 파일은 버려진다. 체크포인트는 서버 디스크가 아니라 S3에 둔다. 서버 자체가 죽어도, 오프셋이 Kafka 보관 기간 안이면 새 서버에서 마지막 체크포인트로 복구해 빠진 구간 없이 이어진다.
+체크포인트에는 Kafka 오프셋도 같이 들어간다. 잡 안에서 장애가 나면 마지막 체크포인트의 오프셋부터 다시 읽고, 그 사이에 썼지만 커밋하지 않은 파일은 버려진다.
+
+체크포인트 저장소는 따로 정하지 않아 JobManager 메모리에 있다. 서버를 재부팅하면 체크포인트도 사라진다. 그때 두 잡은 컨슈머 그룹에 커밋된 오프셋부터 이어 읽는다. Kafka source는 체크포인트가 끝날 때 이 오프셋을 커밋한다. 오프셋이 Kafka 보관 기간 안이면 거기서부터 이어진다. 다만 테이블 커밋과 오프셋 커밋이 한 번에 묶이지는 않아서, 그 사이에 서버가 죽으면 일부가 겹치거나 빠질 수 있다. 하루치 집계는 배치 마트에서 본다.
 
 ## POI 매칭은 무엇을 하나
 
@@ -54,4 +56,4 @@ flowchart LR
 
 ## English summary
 
-Flink runs as a lightweight deployment. One job writes app logs into an Iceberg real-time table next to the daily batch path, and one matches merchant data in events to POIs. The Iceberg sink commits on each checkpoint, so the table is one checkpoint behind, and a restart resumes from the checkpointed Kafka offsets stored in S3. I kept the deployment small because the log volume is modest, and if the real-time table falls behind, the logs still wait in Kafka and the batch path runs on its own.
+Flink runs as a lightweight deployment. One job writes app logs into an Iceberg real-time table next to the daily batch path, and one matches merchant data in events to POIs. The Iceberg sink commits on each checkpoint, so the table is one checkpoint behind, and a failure inside the job resumes from the last checkpoint. Checkpoints live in JobManager memory, so after a server reboot both jobs resume from the offsets committed to the consumer group. I kept the deployment small because the log volume is modest, and if the real-time table falls behind, the logs still wait in Kafka and the batch path runs on its own.
