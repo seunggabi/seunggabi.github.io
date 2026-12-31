@@ -121,7 +121,7 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 ## Open Source
 
 <dl class="pf-stats">
-  <div><dt>Merged PRs since 2018</dt><dd>144</dd></div>
+  <div><dt>Merged PRs since 2018</dt><dd>150</dd></div>
   <div><dt>In Apache Superset</dt><dd>45</dd></div>
 </dl>
 

@@ -121,7 +121,7 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 ## 오픈소스
 
 <dl class="pf-stats">
-  <div><dt>머지된 PR (2018년부터)</dt><dd>144개</dd></div>
+  <div><dt>머지된 PR (2018년부터)</dt><dd>150개</dd></div>
   <div><dt>그중 Apache Superset</dt><dd>45개</dd></div>
 </dl>
 
