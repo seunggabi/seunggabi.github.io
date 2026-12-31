@@ -25,6 +25,11 @@ description: >- # used by seo meta and the atom feed
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 url: "https://seunggabi.com"
 
+# Author in the structured data (JSON-LD) of every page
+author:
+  name: 김승갑 (Seunggab Kim)
+  url: https://seunggabi.com/profile/
+
 github:
   username: seunggabi
 
@@ -211,6 +216,8 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+      seo:
+        type: WebPage # collection items have a date, so jekyll-seo-tag would call these BlogPosting
 
 sass:
   style: compressed
