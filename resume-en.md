@@ -147,7 +147,7 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 
 ## Side Projects
 
-- [claude-dashboard](https://github.com/seunggabi/claude-dashboard) + [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): k9s-style terminal UI for Claude Code and Codex sessions (Go), paired with a JetBrains plugin that shows their status and git branch in project tabs (Java)
+- [agent9s](https://github.com/seunggabi/agent9s) + [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): k9s-style terminal UI for Claude Code and Codex sessions (Go), paired with a JetBrains plugin that shows their status and git branch in project tabs (Java)
 
 ## Skills
 

@@ -147,7 +147,7 @@ Front End Developer → Data Engineer → Data Engineering Tech Lead
 
 ## 사이드 프로젝트
 
-- [claude-dashboard](https://github.com/seunggabi/claude-dashboard) + [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): Claude Code·Codex 세션을 k9s처럼 관리하는 터미널 UI (Go)와, 그 상태와 브랜치를 IDE 프로젝트 탭에 표시하는 JetBrains 플러그인 (Java)
+- [agent9s](https://github.com/seunggabi/agent9s) + [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs): Claude Code·Codex 세션을 k9s처럼 관리하는 터미널 UI (Go)와, 그 상태와 브랜치를 IDE 프로젝트 탭에 표시하는 JetBrains 플러그인 (Java)
 
 ## 기술
 
