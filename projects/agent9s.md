@@ -25,11 +25,11 @@ _The sessions in the recording run a stub in place of `claude`._
 ## Install
 
 ```bash
-brew install seunggabi/tap/claude-dashboard
+brew install seunggabi/tap/agent9s
 agent9s
 ```
 
-The Homebrew formula still has the old name. The old command `claude-dashboard` keeps working. It needs tmux and runs on macOS and Linux. The [README](https://github.com/seunggabi/agent9s#quick-start) also has an install script and a `go install` command.
+If you have claude-dashboard from Homebrew, run `brew upgrade seunggabi/tap/agent9s` once, with the full name. The old command `claude-dashboard` keeps working. It needs tmux and runs on macOS and Linux. The [README](https://github.com/seunggabi/agent9s#quick-start) also has an install script and a `go install` command.
 
 ## What it does
 

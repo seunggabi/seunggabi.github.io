@@ -148,7 +148,7 @@ Agent Tabs는 쓰던 JetBrains IDE를 그대로 두고, worktree도 요구하지
 
 1. JetBrains Marketplace에서 [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs)를 설치한다. Marketplace를 쓸 수 없으면 [GitHub 릴리스](https://github.com/seunggabi/jetbrains-agent-tabs/releases/latest)의 jar를 Settings → Plugins → ⚙ → Install Plugin from Disk로 설치한다. 2025.3 이상에서 동작한다.
 2. 프로젝트를 열면 시작 알림에 단축키 목록이 나온다.
-3. agent9s(옛 이름 claude-dashboard)가 없으면 알림의 Install을 누른다. 터미널 탭에서 `brew install seunggabi/tap/claude-dashboard && claude-dashboard setup`이 돈다. agent9s는 있는데 훅이 없으면 Run setup을 누른다.
+3. agent9s(옛 이름 claude-dashboard)가 없으면 알림의 Install을 누른다. 터미널 탭에서 `brew install seunggabi/tap/agent9s && agent9s setup`이 돈다. agent9s는 있는데 훅이 없으면 Run setup을 누른다.
 4. macOS라면 Settings → Tools → Agent Tabs → Open new project windows as tabs를 켜고 IDE를 다시 시작한다.
 
 누르기 전에는 아무것도 실행하지 않는다. 기능은 모두 Settings → Tools → Agent Tabs에서 끌 수 있다. 옛 Branch Tab Title을 쓰고 있었다면 Agent Tabs를 설치한 뒤 지우면 된다.

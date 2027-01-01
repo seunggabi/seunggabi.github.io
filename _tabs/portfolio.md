@@ -117,7 +117,7 @@ image:
 
 | 프로젝트 | 내용 | 기술 |
 |---|---|---|
-| [agent9s](https://github.com/seunggabi/agent9s) | Claude Code·Codex 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. 옛 이름 claude-dashboard, Homebrew로 배포, v0.28.0 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
+| [agent9s](https://github.com/seunggabi/agent9s) | Claude Code·Codex 세션을 k9s처럼 한 화면에서 보고 관리하는 터미널 UI. 옛 이름 claude-dashboard, Homebrew로 배포, v0.29.0 | Go, Bubble Tea, tmux ([글](/posts/claude-dashboard/)) |
 | [Agent Tabs](https://github.com/seunggabi/jetbrains-agent-tabs) | 프로젝트마다 Claude Code 에이전트를 돌리는 JetBrains IDE 창 탭에 브랜치와 에이전트 상태(⏳/❓/✓)를 띄우고, 탭 정렬·단축키·Project Tabs 패널·idle 프로젝트 잠재우기를 더한 플러그인. 옛 이름 Branch Tab Title, JetBrains Marketplace 등록, v1.6.2 | Java, IntelliJ Platform, tmux ([글](/posts/agent-tabs/)) |
 | [Index Ignore](https://github.com/seunggabi/jetbrains-index-ignore) | 프로젝트 루트의 `.indexignore`(`.gitignore` 문법) 파일로 인덱싱에서 뺄 폴더를 정하는 JetBrains IDE 플러그인. `.iml`을 건드리지 않고 exclude policy로 적용하고, JetBrains가 만들고 있는 `.analysisignore`도 함께 읽는다. [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/37071-index-ignore) 공개, v0.3.0 | Java, IntelliJ Platform ([글](/posts/jetbrains-index-ignore/)) |
 | [agent-kakao](https://github.com/seunggabi/agent-kakao) | AI 에이전트가 카카오톡 데스크톱 앱(Windows, macOS)으로 메시지를 읽고 보내는 CLI·MCP 서버. 허용 목록, 전송 제한, 확인 못 하면 누르지 않고 멈추는 픽셀 메뉴 인식, 접근성 트리 없는 Windows 앱에서 말풍선 색·4배 OCR로 인용 답장과 공감(v1.5.0), Windows·macOS CI, 6개 언어 README, 실험 기능 `login`·`listen`(외부 기여 머지). v1.8.0 | Python, Win32, Windows OCR, macOS Accessibility, MCP ([글](/posts/agent-kakao/), [답장·공감 글](/posts/agent-kakao-windows-reply-react/), [안전장치 글](/posts/agent-kakao-safety/)) |
