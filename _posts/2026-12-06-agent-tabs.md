@@ -12,7 +12,7 @@ image:
 ![Agent Tabs 데모](/assets/img/posts/agent-tabs/demo.gif){: width="1200" height="664" }
 _탭 상태가 바뀌고, 단축키로 탭을 오가고, Project Tabs 패널을 여는 장면_
 
-IntelliJ에 프로젝트를 10~15개 열어 두고 일한다. macOS에서는 프로젝트 창을 한 창의 탭으로 합칠 수 있어서, 창 하나에 탭이 여러 개 붙어 있는 모양이 된다. 탭마다 Claude Code 에이전트가 하나씩 돈다. 에이전트는 [claude-dashboard](https://github.com/seunggabi/claude-dashboard)로 tmux 세션 안에서 띄운다. 구조는 [claude-dashboard 글](/posts/claude-dashboard/)에 적었다.
+IntelliJ에 프로젝트를 10~15개 열어 두고 일한다. macOS에서는 프로젝트 창을 한 창의 탭으로 합칠 수 있어서, 창 하나에 탭이 여러 개 붙어 있는 모양이 된다. 탭마다 Claude Code 에이전트가 하나씩 돈다. 에이전트는 [claude-dashboard](https://github.com/seunggabi/agent9s)(지금 이름은 agent9s)로 tmux 세션 안에서 띄운다. 구조는 [claude-dashboard 글](/posts/claude-dashboard/)에 적었다.
 
 이렇게 쓰다 보니 탭 제목에 무엇이 보이느냐가 중요해졌다. 처음에는 git 브랜치만 띄우는 작은 플러그인 Branch Tab Title을 만들었다. 한 달이 채 안 돼 이름을 [Agent Tabs](https://github.com/seunggabi/jetbrains-agent-tabs)로 바꿨다. 그 사이에 무엇이 늘었고, 왜 이름까지 바꿨는지 적는다.
 
@@ -148,14 +148,14 @@ Agent Tabs는 쓰던 JetBrains IDE를 그대로 두고, worktree도 요구하지
 
 1. JetBrains Marketplace에서 [Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs)를 설치한다. Marketplace를 쓸 수 없으면 [GitHub 릴리스](https://github.com/seunggabi/jetbrains-agent-tabs/releases/latest)의 jar를 Settings → Plugins → ⚙ → Install Plugin from Disk로 설치한다. 2025.3 이상에서 동작한다.
 2. 프로젝트를 열면 시작 알림에 단축키 목록이 나온다.
-3. claude-dashboard가 없으면 알림의 Install을 누른다. 터미널 탭에서 `brew install seunggabi/tap/claude-dashboard && claude-dashboard setup`이 돈다. claude-dashboard는 있는데 훅이 없으면 Run setup을 누른다.
+3. agent9s(옛 이름 claude-dashboard)가 없으면 알림의 Install을 누른다. 터미널 탭에서 `brew install seunggabi/tap/claude-dashboard && claude-dashboard setup`이 돈다. agent9s는 있는데 훅이 없으면 Run setup을 누른다.
 4. macOS라면 Settings → Tools → Agent Tabs → Open new project windows as tabs를 켜고 IDE를 다시 시작한다.
 
 누르기 전에는 아무것도 실행하지 않는다. 기능은 모두 Settings → Tools → Agent Tabs에서 끌 수 있다. 옛 Branch Tab Title을 쓰고 있었다면 Agent Tabs를 설치한 뒤 지우면 된다.
 
 ## 스스로 묻고 답하기
 
-### claude-dashboard 없이도 쓸 수 있나
+### agent9s 없이도 쓸 수 있나
 
 쓸 수 있다. 셸이 터미널 제목을 `⏳ 브랜치` / `✓ 브랜치`로 바꾸게 하면 ⏳와 ✓가 나온다. Claude Code 훅에서 제목을 바꾸면 ❓도 나온다. README에 zsh, tmux, Claude Code 설정 예시가 있다. 다만 IDE를 다시 시작해도 에이전트가 살아 있게 하려면 tmux가 필요하다.
 
@@ -170,10 +170,10 @@ Air는 한 프로젝트 안에서 에이전트 세션 여러 개를 다루는 �
 ## 참고 자료
 
 - [seunggabi/jetbrains-agent-tabs](https://github.com/seunggabi/jetbrains-agent-tabs), [JetBrains Marketplace: Agent Tabs](https://plugins.jetbrains.com/plugin/37068-agent-tabs)
-- [seunggabi/claude-dashboard](https://github.com/seunggabi/claude-dashboard), [claude-dashboard 글](/posts/claude-dashboard/)
+- [seunggabi/agent9s](https://github.com/seunggabi/agent9s), [claude-dashboard 글](/posts/claude-dashboard/)
 - [JetBrains Marketplace: Branch Tab Title](https://plugins.jetbrains.com/plugin/35988-branch-tab-title)
 - [IntelliJ Platform Plugin SDK: Plugin Verifier](https://plugins.jetbrains.com/docs/intellij/verifying-plugin-compatibility.html)
 
 ## English summary
 
-I keep 10–15 projects open as macOS window tabs in IntelliJ, each running a Claude Code agent in tmux through claude-dashboard. A small plugin that added the git branch and a terminal ⏳/✓ to the window title grew into Agent Tabs: working, waiting and done states from claude-dashboard hooks, release branches sorted last, Cmd+1…9 and Cmd+' to jump to the agent that has waited longest, a Project Tabs panel with model, context, PR/CI and plan limits, and hibernation of idle projects to save memory. Because the features outgrew the old name, version 1.0.0 moved to a new plugin id, and the repository became jetbrains-agent-tabs since it runs in any JetBrains IDE. Along the way I kept to public APIs for the Marketplace, gated autostart and git calls on trusted projects, added 64 unit tests and automatic releases, and added Windows and Linux support that is not yet tested on real machines.
+I keep 10–15 projects open as macOS window tabs in IntelliJ, each running a Claude Code agent in tmux through claude-dashboard (now agent9s). A small plugin that added the git branch and a terminal ⏳/✓ to the window title grew into Agent Tabs: working, waiting and done states from claude-dashboard hooks, release branches sorted last, Cmd+1…9 and Cmd+' to jump to the agent that has waited longest, a Project Tabs panel with model, context, PR/CI and plan limits, and hibernation of idle projects to save memory. Because the features outgrew the old name, version 1.0.0 moved to a new plugin id, and the repository became jetbrains-agent-tabs since it runs in any JetBrains IDE. Along the way I kept to public APIs for the Marketplace, gated autostart and git calls on trusted projects, added 64 unit tests and automatic releases, and added Windows and Linux support that is not yet tested on real machines.

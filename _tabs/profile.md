@@ -94,9 +94,9 @@ image:
 
 <div class="pf-grid">
   <div class="pf-card">
-    <p class="pf-title" role="heading" aria-level="3">claude-dashboard</p>
-    <p>Claude Code 세션을 k9s처럼 관리하는 터미널 UI</p>
-    <p class="pf-links"><a href="/claude-dashboard/">프로젝트</a> <a href="https://github.com/seunggabi/claude-dashboard">GitHub</a> <a href="/posts/claude-dashboard/">소개 글</a></p>
+    <p class="pf-title" role="heading" aria-level="3">agent9s</p>
+    <p>Claude Code·Codex 세션을 k9s처럼 관리하는 터미널 UI (옛 이름 claude-dashboard)</p>
+    <p class="pf-links"><a href="/agent9s/">프로젝트</a> <a href="https://github.com/seunggabi/agent9s">GitHub</a> <a href="/posts/claude-dashboard/">소개 글</a></p>
   </div>
   <div class="pf-card">
     <p class="pf-title" role="heading" aria-level="3">Agent Tabs</p>

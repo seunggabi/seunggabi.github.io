@@ -14,7 +14,7 @@ description: 김승갑이 만들어 공개한 도구와 서비스. Claude Code �
 
 ## AI 코딩 도구
 
-- **[claude-dashboard](/claude-dashboard/):** 여러 Claude Code 세션을 표 하나로 보는 터미널 화면
+- **[agent9s](/agent9s/) (옛 claude-dashboard):** 여러 Claude Code·Codex 세션을 표 하나로 보는 터미널 화면
 - **[Agent Tabs](/jetbrains-agent-tabs/):** JetBrains IDE 프로젝트 탭에 브랜치와 에이전트 상태를 보여 주는 플러그인
 - **[Second Brain GitHub](/second-brain-github/):** Claude Code, Codex, Cursor가 함께 쓰는 기억. 내 비공개 GitHub 레포에 저장
 - **[agent-kakao](https://seunggabi.com/agent-kakao/):** AI 에이전트가 카카오톡을 읽고 보내게 하는 CLI·MCP 서버

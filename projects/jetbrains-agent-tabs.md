@@ -39,4 +39,4 @@ On macOS, project windows merge into tabs. On Windows and Linux each project sta
 
 ## Works with
 
-Agent state comes from [claude-dashboard](/claude-dashboard/), or from terminal titles when it is not installed.
+Agent state comes from [agent9s](/agent9s/), or from terminal titles when it is not installed.

@@ -1,9 +1,9 @@
 ---
-title: "Claude Code 세션을 k9s처럼 보는 TUI, claude-dashboard 구조"
+title: "Claude Code 세션을 k9s처럼 보는 TUI, agent9s(옛 claude-dashboard) 구조"
 date: 2026-11-20 02:45:00 +0900
 categories: [AI & Tooling, Claude Code]
 tags: [claude-code]
-description: "tmux에 띄운 여러 Claude Code 세션의 상태를 k9s처럼 한 표로 보여 주는 Go TUI, claude-dashboard의 동작 구조를 설명한다."
+description: "tmux에 띄운 여러 Claude Code 세션의 상태를 k9s처럼 한 표로 보여 주는 Go TUI, agent9s(옛 claude-dashboard)의 동작 구조를 설명한다."
 mermaid: true
 image:
   path: /assets/img/posts/claude-dashboard/cover.webp
@@ -13,9 +13,12 @@ image:
 ![claude-dashboard 데모](/assets/img/posts/claude-dashboard/demo.gif)
 _데모 녹화에서는 `claude` 대신 스텁 프로그램이 돈다_
 
+> 2027년 1월 1일: v0.28.0부터 이름이 agent9s로 바뀌었다. 옛 명령 `claude-dashboard`도 계속 쓸 수 있다. 이 글은 v0.15.0 때 쓴 것이라 옛 이름으로 적혀 있다.
+{: .prompt-info }
+
 Claude Code를 tmux 세션 여러 개에 띄워 두면 어느 세션이 일하는 중이고 어느 세션이 내 대답을 기다리는지 한눈에 안 보인다. 세션마다 들어가서 확인해야 한다.
 
-[claude-dashboard](https://github.com/seunggabi/claude-dashboard)는 이걸 k9s처럼 표 하나로 보여 주는 터미널 UI다. Go로 썼고, 2월에 처음 올린 뒤 지금 v0.15.0이다.
+[claude-dashboard](https://github.com/seunggabi/agent9s)는 이걸 k9s처럼 표 하나로 보여 주는 터미널 UI다. Go로 썼고, 2월에 처음 올린 뒤 지금 v0.15.0이다.
 
 ## tick마다 세션 목록을 새로 만든다
 
@@ -80,4 +83,4 @@ tmux 밖의 터미널 세션에서 `l`을 누르면 작업 경로를 이 규칙�
 
 ## English summary
 
-claude-dashboard is a terminal UI, written in Go with Bubble Tea, that lists Claude Code sessions running in tmux and in plain terminals. Every refresh it runs `ps` once, builds a process table, and uses tmux output and pane content to decide whether each session is active, waiting for input, or idle. It finds Claude sessions by name or by walking the process tree under each tmux pane. For sessions outside tmux, it reads Claude Code's JSONL conversation logs instead of a pane capture.
+claude-dashboard, called agent9s since v0.28.0, is a terminal UI, written in Go with Bubble Tea, that lists Claude Code sessions running in tmux and in plain terminals. Every refresh it runs `ps` once, builds a process table, and uses tmux output and pane content to decide whether each session is active, waiting for input, or idle. It finds Claude sessions by name or by walking the process tree under each tmux pane. For sessions outside tmux, it reads Claude Code's JSONL conversation logs instead of a pane capture.
