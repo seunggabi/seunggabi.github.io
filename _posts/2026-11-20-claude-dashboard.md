@@ -79,7 +79,7 @@ Claude Code는 대화를 `~/.claude/projects/` 아래 JSONL 파일로 남긴다.
 
 tmux 밖의 터미널 세션에서 `l`을 누르면 작업 경로를 이 규칙으로 바꿔 가장 최근에 수정된 `.jsonl` 파일을 찾고, 대화 내용을 보여 준다. tmux 세션에서 `l`을 누르면 pane 화면을 캡처해서 보여 준다. 터미널 세션은 tmux처럼 화면을 가져올 방법이 없어서 대화 기록을 읽는다.
 
-설치는 Homebrew(`brew install seunggabi/tap/claude-dashboard`), 설치 스크립트, `go install` 중 하나로 하면 된다. 처음 실행하면 보조 스크립트를 `~/.local/bin`에 깔고 `~/.tmux.conf`에 설정 블록을 덧붙인다. F12 마우스 토글, `Ctrl+S` pane 기록 저장, 상태 표시줄 버전 표시가 들어간다.
+설치는 Homebrew(`brew install seunggabi/tap/agent9s`), 설치 스크립트, `go install` 중 하나로 하면 된다. 처음 실행하면 보조 스크립트를 `~/.local/bin`에 깔고 `~/.tmux.conf`에 설정 블록을 덧붙인다. F12 마우스 토글, `Ctrl+S` pane 기록 저장, 상태 표시줄 버전 표시가 들어간다.
 
 ## English summary
 
